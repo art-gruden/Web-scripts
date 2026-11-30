@@ -258,6 +258,35 @@ export default function Home() {
     }
   }
 
+  // Wipe the dictionary before loading a new one. Word ids change on import,
+  // so the learned-word sets are cleared together with the words.
+  const [wiping, setWiping] = useState(false);
+
+  async function handleWipeDictionary() {
+    if (totalCount === 0) return;
+    const first = confirm(
+      `Удалить все слова из базы (${totalCount})?\n\n` +
+      "Вместе с ними будут сброшены отметки «выучено» у всех устройств — " +
+      "после импорта у слов новые идентификаторы, и старые отметки всё равно не совпадут.\n\n" +
+      "Действие необратимо."
+    );
+    if (!first) return;
+    if (!confirm("Точно удалить? Отменить будет нельзя.")) return;
+
+    setWiping(true);
+    try {
+      const res = await fetch("/api/words?all=1&progress=1", { method: "DELETE" });
+      const data = await res.json();
+      await Promise.all([loadWords(), loadDevices()]);
+      alert(`Удалено слов: ${data.deleted ?? 0}. Профилей очищено: ${data.clearedProfiles ?? 0}.`);
+    } catch (e) {
+      console.error(e);
+      alert("Не удалось очистить словарь — подробности в консоли.");
+    } finally {
+      setWiping(false);
+    }
+  }
+
   function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -538,6 +567,9 @@ export default function Home() {
                 importing={importing}
                 result={importResult}
                 fileRef={fileRef}
+                totalCount={totalCount}
+                wiping={wiping}
+                onWipe={handleWipeDictionary}
                 onTextChange={setImportText}
                 onFileUpload={handleFileUpload}
                 onImport={handleImport}
@@ -1072,12 +1104,16 @@ function AddWordView({
 
 // ─── Import view ──────────────────────────────────────────────────────────────────
 function ImportView({
-  text, importing, result, fileRef, onTextChange, onFileUpload, onImport, onClear,
+  text, importing, result, fileRef, totalCount, wiping, onWipe,
+  onTextChange, onFileUpload, onImport, onClear,
 }: {
   text: string;
   importing: boolean;
   result: { imported: number; skipped: number; errors: string[] } | null;
   fileRef: React.RefObject<HTMLInputElement | null>;
+  totalCount: number;
+  wiping: boolean;
+  onWipe: () => void;
   onTextChange: (t: string) => void;
   onFileUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onImport: () => void;
@@ -1202,6 +1238,48 @@ function ImportView({
         {importing ? <Loader2 size={15} style={{ animation: "spin 1s linear infinite" }} /> : <Upload size={15} />}
         {importing ? "Импортируем..." : "Импортировать"}
       </button>
+
+      {/* Danger zone: clear the dictionary before loading a different one */}
+      {totalCount > 0 && (
+        <div style={{
+          marginTop: 22,
+          background: "var(--surface)",
+          border: "1px dashed var(--red)",
+          borderRadius: 12,
+          padding: 16,
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+            <AlertCircle size={16} color="var(--red)" />
+            <b style={{ fontSize: ".88rem" }}>Очистить словарь</b>
+          </div>
+          <p style={{ fontSize: ".78rem", color: "var(--text3)", lineHeight: 1.6, marginBottom: 12 }}>
+            Удалит все слова из базы ({totalCount}) и сбросит отметки «выучено» у всех устройств.
+            Нужно, если загружаете словарь заново: импорт не заменяет старые слова, а добавляет новые,
+            и без очистки получатся дубликаты.
+          </p>
+          <button
+            onClick={onWipe}
+            disabled={wiping}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 7,
+              padding: "9px 18px",
+              background: "transparent",
+              border: "1px solid var(--red)",
+              borderRadius: 10,
+              color: "var(--red)",
+              cursor: wiping ? "not-allowed" : "pointer",
+              fontSize: ".83rem",
+              fontWeight: 600,
+              opacity: wiping ? 0.6 : 1,
+            }}
+          >
+            <Trash2 size={15} />
+            {wiping ? "Удаляем..." : `Удалить все слова (${totalCount})`}
+          </button>
+        </div>
+      )}
 
       {/* Result */}
       {result && (

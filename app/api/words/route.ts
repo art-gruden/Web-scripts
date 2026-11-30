@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { redis, KEYS, isValidUserId } from "@/lib/redis";
+import { redis, KEYS, isValidUserId, LEGACY_USER_ID } from "@/lib/redis";
 import { Word } from "@/lib/types";
 import { randomUUID } from "crypto";
 
@@ -84,10 +84,50 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ word });
 }
 
-// DELETE /api/words?id=...
+// DELETE /api/words?id=...            -> remove one word
+// DELETE /api/words?all=1&progress=1   -> wipe the whole dictionary
+//
+// Re-importing gives every word a fresh id, so the learned-word sets of each
+// device would otherwise keep pointing at words that no longer exist and the
+// counters would stay wrong. progress=1 clears those sets as well; the device
+// profiles themselves (ids and names) are kept.
 export async function DELETE(req: NextRequest) {
-  const id = new URL(req.url).searchParams.get("id");
-  if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
+  const { searchParams } = new URL(req.url);
+  const id = searchParams.get("id");
+  const all = searchParams.get("all");
+
+  if (all === "1") {
+    const wordIds = (await redis.zrange(KEYS.wordsList, 0, -1)) as string[];
+
+    for (let i = 0; i < wordIds.length; i += 200) {
+      const pipeline = redis.pipeline();
+      wordIds.slice(i, i + 200).forEach((wid) => pipeline.del(KEYS.word(wid)));
+      await pipeline.exec();
+    }
+    await redis.del(KEYS.wordsList);
+
+    let clearedProfiles = 0;
+    if (searchParams.get("progress") === "1") {
+      const users = ((await redis.hgetall(KEYS.users)) || {}) as Record<string, unknown>;
+      const userIds = Object.keys(users);
+      // the pre-fingerprint shared profile is not in users:all, so clear it too
+      const targets = userIds.includes(LEGACY_USER_ID) ? userIds : [...userIds, LEGACY_USER_ID];
+
+      if (targets.length) {
+        const pipeline = redis.pipeline();
+        targets.forEach((uid) => {
+          pipeline.del(KEYS.userKnown(uid));
+          pipeline.del(KEYS.userProgress(uid));
+        });
+        await pipeline.exec();
+      }
+      clearedProfiles = targets.length;
+    }
+
+    return NextResponse.json({ ok: true, deleted: wordIds.length, clearedProfiles });
+  }
+
+  if (!id) return NextResponse.json({ error: "id or all=1 required" }, { status: 400 });
 
   await redis.pipeline()
     .del(KEYS.word(id))
