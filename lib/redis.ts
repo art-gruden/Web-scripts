@@ -1,6 +1,55 @@
 import { Redis } from "@upstash/redis";
 
-export const redis = Redis.fromEnv();
+/**
+ * The Upstash database for this app is connected in Vercel with the VOCAB_
+ * prefix, so Redis.fromEnv() would silently pick up the older, unprefixed
+ * KV_* variables of a different database. Resolve the names explicitly,
+ * newest naming first, and fall back to the standard ones for local use.
+ */
+function pickEnv(...names: string[]): string | undefined {
+  for (const name of names) {
+    const value = process.env[name];
+    if (value && value.trim()) return value.trim();
+  }
+  return undefined;
+}
+
+function createClient(): Redis {
+  const url = pickEnv(
+    "VOCAB_KV_REST_API_URL",
+    "UPSTASH_REDIS_REST_URL",
+    "KV_REST_API_URL",
+  );
+  const token = pickEnv(
+    "VOCAB_KV_REST_API_TOKEN",
+    "UPSTASH_REDIS_REST_TOKEN",
+    "KV_REST_API_TOKEN",
+  );
+
+  if (!url || !token) {
+    throw new Error(
+      "Upstash is not configured: set VOCAB_KV_REST_API_URL and VOCAB_KV_REST_API_TOKEN " +
+      "(or UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN) in the environment.",
+    );
+  }
+
+  return new Redis({ url, token });
+}
+
+let client: Redis | null = null;
+
+/**
+ * Lazy singleton: the connection is built on first use, so a build without
+ * environment variables still succeeds and a missing variable surfaces as a
+ * readable error in the request logs instead of a crash at import time.
+ */
+export const redis: Redis = new Proxy({} as Redis, {
+  get(_target, prop, receiver) {
+    if (!client) client = createClient();
+    const value = Reflect.get(client as object, prop, receiver);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
 
 export const KEYS = {
   wordsList: "words:list",                     // ZSet: score=timestamp, member=wordId
