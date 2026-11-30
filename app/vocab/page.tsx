@@ -5,10 +5,13 @@ import {
   BookOpen, Upload, Plus, X, Check, ChevronLeft, ChevronRight,
   Trash2, Search, Filter, RotateCcw, Loader2, FileText,
   Brain, List, Eye, EyeOff, AlertCircle, CheckCircle2,
+  Fingerprint, Users, Copy, RefreshCw, Save, DownloadCloud,
 } from "lucide-react";
-import { WordWithProgress } from "@/lib/types";
-
-const USER_ID = "user1"; // In a real app, use auth
+import { WordWithProgress, DeviceUser } from "@/lib/types";
+import {
+  resolveDeviceIdentity, describeDevice, getDeviceName, setDeviceName,
+  overrideDeviceId, legacyAdoptOffered, markLegacyAdoptOffered, USER_ID_RE,
+} from "@/lib/fingerprint";
 
 type Tab = "flashcards" | "list" | "import" | "add";
 
@@ -19,6 +22,14 @@ export default function Home() {
   const [selectedTopic, setSelectedTopic] = useState("");
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+
+  // Device identity (browser fingerprint) — one progress profile per device
+  const [userId, setUserId] = useState<string>("");
+  const [deviceLabel, setDeviceLabel] = useState<string>("");
+  const [showDevices, setShowDevices] = useState(false);
+  const [devices, setDevices] = useState<DeviceUser[]>([]);
+  const [legacy, setLegacy] = useState<{ userId: string; knownCount: number } | null>(null);
+  const [devBusy, setDevBusy] = useState(false);
 
   // Flashcard state
   const [fcQueue, setFcQueue] = useState<WordWithProgress[]>([]);
@@ -38,11 +49,33 @@ export default function Home() {
   const [adding, setAdding] = useState(false);
   const [addSuccess, setAddSuccess] = useState(false);
 
-  // Load words
+  // Resolve this browser's fingerprint once, then register it as a profile
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const identity = await resolveDeviceIdentity();
+      if (cancelled) return;
+      setUserId(identity.id);
+      setDeviceLabel(identity.label);
+      try {
+        await fetch("/api/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: identity.id, label: identity.label }),
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  // Load the shared word list with this device's own progress attached
   const loadWords = useCallback(async () => {
+    if (!userId) return;
     setLoading(true);
     try {
-      const params = new URLSearchParams({ userId: USER_ID });
+      const params = new URLSearchParams({ userId });
       if (selectedTopic) params.set("topic", selectedTopic);
       const res = await fetch(`/api/words?${params}`);
       const data = await res.json();
@@ -53,9 +86,89 @@ export default function Home() {
     } finally {
       setLoading(false);
     }
-  }, [selectedTopic]);
+  }, [selectedTopic, userId]);
 
   useEffect(() => { loadWords(); }, [loadWords]);
+
+  // Profiles of all devices that train with this dictionary
+  const loadDevices = useCallback(async () => {
+    try {
+      const res = await fetch("/api/users");
+      const data = await res.json();
+      setDevices(data.users || []);
+      setLegacy(data.legacy || null);
+    } catch (e) {
+      console.error(e);
+    }
+  }, []);
+
+  useEffect(() => { if (userId) loadDevices(); }, [userId, loadDevices]);
+  useEffect(() => { if (showDevices) loadDevices(); }, [showDevices, loadDevices]);
+
+  const myKnownOnServer = devices.find((d) => d.userId === userId)?.knownCount ?? 0;
+  const showAdoptHint =
+    !!legacy && legacy.knownCount > 0 && myKnownOnServer === 0 &&
+    userId !== legacy.userId && !legacyAdoptOffered();
+
+  async function adoptLegacy() {
+    if (!legacy) return;
+    setDevBusy(true);
+    try {
+      await fetch("/api/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId, action: "adopt", from: legacy.userId, label: deviceLabel }),
+      });
+      markLegacyAdoptOffered();
+      await Promise.all([loadWords(), loadDevices()]);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setDevBusy(false);
+    }
+  }
+
+  async function resetMyProgress() {
+    if (!confirm("Сбросить прогресс этого устройства? Слова останутся, отметки «выучено» исчезнут.")) return;
+    setDevBusy(true);
+    try {
+      await fetch("/api/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId, action: "reset", label: deviceLabel }),
+      });
+      await Promise.all([loadWords(), loadDevices()]);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setDevBusy(false);
+    }
+  }
+
+  async function saveDeviceLabel(name: string) {
+    setDeviceName(name);
+    const label = name.trim() || describeDevice();
+    setDeviceLabel(label);
+    setDevBusy(true);
+    try {
+      await fetch("/api/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId, label }),
+      });
+      await loadDevices();
+    } finally {
+      setDevBusy(false);
+    }
+  }
+
+  function switchProfile(id: string) {
+    if (!overrideDeviceId(id.trim())) {
+      alert("ID должен быть из 3-64 символов: латиница, цифры, дефис, подчёркивание.");
+      return;
+    }
+    location.reload();
+  }
 
   // Build flashcard queue when words or filter change
   useEffect(() => {
@@ -74,7 +187,7 @@ export default function Home() {
     await fetch("/api/progress", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId: USER_ID, wordId, action }),
+      body: JSON.stringify({ userId, wordId, action }),
     });
     setWords((prev) =>
       prev.map((w) =>
@@ -240,6 +353,34 @@ export default function Home() {
               <span style={{ color: "var(--text3)" }}>∑ {totalCount}</span>
             </div>
           )}
+
+          {/* Device / profile chip — progress is stored per browser fingerprint */}
+          <button
+            onClick={() => setShowDevices((v) => !v)}
+            title="Профиль этого устройства"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 7,
+              background: showDevices ? "var(--surface3)" : "var(--surface)",
+              border: `1px solid ${showDevices ? "var(--accent)" : "var(--border)"}`,
+              borderRadius: 8,
+              padding: "5px 10px",
+              color: showDevices ? "var(--accent)" : "var(--text2)",
+              cursor: "pointer",
+              fontSize: ".74rem",
+              maxWidth: 230,
+              transition: "all .15s",
+            }}
+          >
+            <Fingerprint size={14} />
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {deviceLabel || "Устройство"}
+            </span>
+            <span style={{ fontFamily: "var(--mono)", color: "var(--text3)", fontSize: ".68rem" }}>
+              {userId ? shortId(userId) : "…"}
+            </span>
+          </button>
         </div>
 
         {/* Tabs */}
@@ -276,6 +417,51 @@ export default function Home() {
       </header>
 
       <main style={{ maxWidth: 900, margin: "0 auto", padding: "24px 16px 80px" }}>
+
+        {/* One-time offer: take over the progress of the old shared profile */}
+        {showAdoptHint && (
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            flexWrap: "wrap",
+            background: "var(--surface)",
+            border: "1px solid var(--accent2)",
+            borderRadius: 10,
+            padding: "12px 14px",
+            marginBottom: 16,
+            fontSize: ".82rem",
+          }}>
+            <DownloadCloud size={18} color="var(--accent2)" />
+            <span style={{ flex: 1, minWidth: 220, color: "var(--text2)" }}>
+              В старом общем профиле осталось{" "}
+              <b style={{ color: "var(--green)" }}>{legacy?.knownCount}</b>{" "}
+              выученных слов. Если это ваши отметки — перенести на это устройство?
+            </span>
+            <button onClick={adoptLegacy} disabled={devBusy} style={btnPrimary}>
+              {devBusy ? "…" : "Перенести"}
+            </button>
+            <button onClick={() => { markLegacyAdoptOffered(); setLegacy(null); }} style={btnGhost}>
+              Не нужно
+            </button>
+          </div>
+        )}
+
+        {showDevices && (
+          <DevicePanel
+            userId={userId}
+            deviceLabel={deviceLabel}
+            devices={devices}
+            busy={devBusy}
+            legacy={legacy}
+            onAdopt={adoptLegacy}
+            onClose={() => setShowDevices(false)}
+            onSaveName={saveDeviceLabel}
+            onReset={resetMyProgress}
+            onSwitch={switchProfile}
+            onRefresh={loadDevices}
+          />
+        )}
 
         {/* Topic filter bar */}
         <div style={{
@@ -1093,4 +1279,243 @@ function navBtnStyle(disabled: boolean): React.CSSProperties {
     cursor: disabled ? "not-allowed" : "pointer",
     opacity: disabled ? 0.4 : 1,
   };
+}
+
+// ─── Shared small button styles ────────────────────────────────────────────
+const btnPrimary: React.CSSProperties = {
+  padding: "6px 14px",
+  borderRadius: 7,
+  border: "none",
+  background: "var(--accent)",
+  color: "#000",
+  fontWeight: 600,
+  fontSize: ".78rem",
+  cursor: "pointer",
+};
+
+const btnGhost: React.CSSProperties = {
+  padding: "6px 12px",
+  borderRadius: 7,
+  border: "1px solid var(--border)",
+  background: "transparent",
+  color: "var(--text3)",
+  fontSize: ".78rem",
+  cursor: "pointer",
+};
+
+/** Short, readable form of a device id for chips and lists. */
+function shortId(id: string): string {
+  return id.replace(/^fp_/, "").slice(0, 6);
+}
+
+// ─── Device / profile panel ─────────────────────────────────────────────
+function DevicePanel({
+  userId, deviceLabel, devices, busy, legacy, onAdopt,
+  onClose, onSaveName, onReset, onSwitch, onRefresh,
+}: {
+  userId: string;
+  deviceLabel: string;
+  devices: DeviceUser[];
+  busy: boolean;
+  legacy: { userId: string; knownCount: number } | null;
+  onAdopt: () => void;
+  onClose: () => void;
+  onSaveName: (name: string) => void;
+  onReset: () => void;
+  onSwitch: (id: string) => void;
+  onRefresh: () => void;
+}) {
+  const [name, setName] = useState(getDeviceName());
+  const [otherId, setOtherId] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const me = devices.find((d) => d.userId === userId);
+  const others = devices.filter((d) => d.userId !== userId);
+
+  function copyId() {
+    navigator.clipboard?.writeText(userId).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    }).catch(() => undefined);
+  }
+
+  function fmtDate(ts: number) {
+    if (!ts) return "—";
+    return new Date(ts).toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit" });
+  }
+
+  return (
+    <div style={{
+      background: "var(--surface)",
+      border: "1px solid var(--border2)",
+      borderRadius: 12,
+      padding: 18,
+      marginBottom: 20,
+    }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+        <Users size={18} color="var(--accent)" />
+        <b style={{ fontSize: ".95rem", flex: 1 }}>Кто тренируется со словарём</b>
+        <button onClick={onRefresh} style={{ ...btnGhost, padding: "5px 9px" }} title="Обновить">
+          <RefreshCw size={13} />
+        </button>
+        <button onClick={onClose} style={{ ...btnGhost, padding: "5px 9px" }} title="Закрыть">
+          <X size={13} />
+        </button>
+      </div>
+
+      <p style={{ fontSize: ".78rem", color: "var(--text3)", marginBottom: 14, lineHeight: 1.5 }}>
+        Словарь общий для всех, а отметки «выучено» — у каждого свои. Устройство узнаётся по отпечатку браузера, без регистрации.
+      </p>
+
+      {/* This device */}
+      <div style={{
+        background: "var(--bg2)",
+        border: "1px solid var(--accent)",
+        borderRadius: 9,
+        padding: 14,
+        marginBottom: 14,
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, flexWrap: "wrap" }}>
+          <Fingerprint size={15} color="var(--accent)" />
+          <b style={{ fontSize: ".85rem" }}>{deviceLabel || "Это устройство"}</b>
+          <span style={{ fontSize: ".7rem", color: "var(--text3)" }}>— это вы</span>
+          <span style={{ flex: 1 }} />
+          <span style={{ fontFamily: "var(--mono)", fontSize: ".72rem", color: "var(--green)" }}>
+            ✓ {me?.knownCount ?? 0}
+          </span>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+          <code style={{
+            flex: 1,
+            fontFamily: "var(--mono)",
+            fontSize: ".72rem",
+            color: "var(--text2)",
+            background: "var(--surface2)",
+            borderRadius: 6,
+            padding: "5px 8px",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}>{userId || "…"}</code>
+          <button onClick={copyId} style={{ ...btnGhost, padding: "5px 9px" }} title="Скопировать ID">
+            {copied ? <Check size={13} color="var(--green)" /> : <Copy size={13} />}
+          </button>
+        </div>
+
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Имя (напр. «Дима — MacBook»)"
+            maxLength={40}
+            style={{
+              flex: 1,
+              minWidth: 180,
+              background: "var(--surface2)",
+              border: "1px solid var(--border)",
+              borderRadius: 7,
+              padding: "6px 10px",
+              color: "var(--text)",
+              fontSize: ".78rem",
+              fontFamily: "var(--sans)",
+            }}
+          />
+          <button onClick={() => onSaveName(name)} disabled={busy} style={btnPrimary}>
+            <Save size={12} style={{ marginRight: 5, verticalAlign: "-2px" }} />
+            Сохранить
+          </button>
+          <button onClick={onReset} disabled={busy} style={{ ...btnGhost, color: "var(--red)", borderColor: "var(--red)" }}>
+            Сбросить прогресс
+          </button>
+        </div>
+      </div>
+
+      {/* Other devices */}
+      {others.length > 0 ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14 }}>
+          {others.map((d) => (
+            <div key={d.userId} style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              background: "var(--bg2)",
+              border: "1px solid var(--border)",
+              borderRadius: 8,
+              padding: "9px 12px",
+              fontSize: ".8rem",
+            }}>
+              <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {d.label || d.userId}
+              </span>
+              <span style={{ fontFamily: "var(--mono)", fontSize: ".7rem", color: "var(--text3)" }}>
+                {shortId(d.userId)}
+              </span>
+              <span style={{ fontFamily: "var(--mono)", fontSize: ".72rem", color: "var(--green)" }}>
+                ✓ {d.knownCount}
+              </span>
+              <span style={{ fontFamily: "var(--mono)", fontSize: ".7rem", color: "var(--text3)" }}>
+                {fmtDate(d.lastSeen)}
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p style={{ fontSize: ".78rem", color: "var(--text3)", marginBottom: 14 }}>
+          Другие устройства пока не тренировались.
+        </p>
+      )}
+
+      {/* Take over the old shared profile, also available after dismissing the banner */}
+      {!!legacy && legacy.knownCount > 0 && legacy.userId !== userId && (
+        <div style={{
+          display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap",
+          background: "var(--bg2)", border: "1px dashed var(--border2)",
+          borderRadius: 8, padding: "9px 12px", marginBottom: 14, fontSize: ".78rem",
+        }}>
+          <DownloadCloud size={15} color="var(--accent2)" />
+          <span style={{ flex: 1, minWidth: 200, color: "var(--text2)" }}>
+            Старый общий профиль: {legacy.knownCount} выученных слов
+          </span>
+          <button onClick={onAdopt} disabled={busy} style={btnGhost}>
+            Перенести себе
+          </button>
+        </div>
+      )}
+
+      {/* Manual profile switch */}
+      <details>
+        <summary style={{ cursor: "pointer", fontSize: ".76rem", color: "var(--text3)" }}>
+          Продолжить под другим ID (объединить браузеры)
+        </summary>
+        <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
+          <input
+            value={otherId}
+            onChange={(e) => setOtherId(e.target.value)}
+            placeholder="fp_1a2b3c4d5e6f7a8b"
+            style={{
+              flex: 1,
+              minWidth: 200,
+              background: "var(--surface2)",
+              border: "1px solid var(--border)",
+              borderRadius: 7,
+              padding: "6px 10px",
+              color: "var(--text)",
+              fontSize: ".78rem",
+              fontFamily: "var(--mono)",
+            }}
+          />
+          <button
+            onClick={() => onSwitch(otherId)}
+            disabled={!USER_ID_RE.test(otherId.trim())}
+            style={{ ...btnPrimary, opacity: USER_ID_RE.test(otherId.trim()) ? 1 : .4 }}
+          >
+            Переключиться
+          </button>
+        </div>
+        <p style={{ fontSize: ".72rem", color: "var(--text3)", marginTop: 8, lineHeight: 1.5 }}>
+          Введите ID с другого своего устройства, чтобы тренироваться с тем же прогрессом. Страница перезагрузится.
+        </p>
+      </details>
+    </div>
+  );
 }

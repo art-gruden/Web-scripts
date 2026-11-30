@@ -1,13 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { redis, KEYS } from "@/lib/redis";
+import { redis, KEYS, isValidUserId } from "@/lib/redis";
 import { Word } from "@/lib/types";
 import { randomUUID } from "crypto";
 
 // GET /api/words?topic=...&userId=...
+// The word list is shared by everyone; `known` / `seenCount` are per userId
+// (= per browser fingerprint), so a word another device already learned still
+// shows up as unlearned here.
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const topic = searchParams.get("topic") || "";
-  const userId = searchParams.get("userId") || "default";
+  const userIdParam = searchParams.get("userId") || "";
+  const userId = isValidUserId(userIdParam) ? userIdParam : "";
 
   // Get all word IDs sorted by creation time (newest first)
   const wordIds = await redis.zrange(KEYS.wordsList, 0, -1, { rev: true }) as string[];
@@ -26,11 +30,13 @@ export async function GET(req: NextRequest) {
   // Filter by topic
   if (topic) words = words.filter((w) => w.topic === topic);
 
-  // Attach user progress
-  const knownSet = new Set(
-    ((await redis.smembers(KEYS.userKnown(userId))) as string[]) || []
+  // Attach progress of this device only
+  const knownSet = new Set<string>(
+    userId ? (((await redis.smembers(KEYS.userKnown(userId))) as string[]) || []) : []
   );
-  const progressHash = ((await redis.hgetall(KEYS.userProgress(userId))) || {}) as Record<string, string>;
+  const progressHash = (
+    userId ? ((await redis.hgetall(KEYS.userProgress(userId))) || {}) : {}
+  ) as Record<string, string>;
 
   const withProgress = words.map((w) => ({
     ...w,
