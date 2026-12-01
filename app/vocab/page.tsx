@@ -37,6 +37,11 @@ export default function Home() {
   const [revealed, setRevealed] = useState(false);
   const [fcFilter, setFcFilter] = useState<"all" | "unknown">("unknown");
   const [fcSession, setFcSession] = useState({ known: 0, seen: 0 });
+  // Очередь карточек пересобирается только по этой версии, а не по words:
+  // markProgress заменяет words на каждый ответ, и пересборка сбрасывала бы
+  // и позицию в колоде, и счётчик сессии.
+  const [queueVersion, setQueueVersion] = useState(0);
+  const wordsRef = useRef<WordWithProgress[]>([]);
 
   // Import state
   const [importText, setImportText] = useState("");
@@ -80,7 +85,9 @@ export default function Home() {
       const res = await fetch(`/api/words?${params}`);
       const data = await res.json();
       setWords(data.words || []);
+      wordsRef.current = data.words || [];
       setTopics(data.topics || []);
+      setQueueVersion((v) => v + 1);
     } catch (e) {
       console.error(e);
     } finally {
@@ -170,16 +177,20 @@ export default function Home() {
     location.reload();
   }
 
-  // Build flashcard queue when words or filter change
+  // Новая колода нужна только при загрузке слов, смене темы, смене фильтра
+  // или по кнопке «Заново» — ответы на карточки её не трогают.
   useEffect(() => {
+    const source = wordsRef.current;
     const filtered = fcFilter === "unknown"
-      ? words.filter((w) => !w.known)
-      : words;
+      ? source.filter((w) => !w.known)
+      : source;
     setFcQueue([...filtered].sort(() => Math.random() - 0.5));
     setFcIndex(0);
     setRevealed(false);
     setFcSession({ known: 0, seen: 0 });
-  }, [words, fcFilter]);
+  }, [queueVersion, fcFilter]);
+
+  wordsRef.current = words;
 
   const currentCard = fcQueue[fcIndex];
 
@@ -227,11 +238,7 @@ export default function Home() {
   }
 
   function restartFlashcards() {
-    const filtered = fcFilter === "unknown" ? words.filter((w) => !w.known) : words;
-    setFcQueue([...filtered].sort(() => Math.random() - 0.5));
-    setFcIndex(0);
-    setRevealed(false);
-    setFcSession({ known: 0, seen: 0 });
+    setQueueVersion((v) => v + 1);
   }
 
   // Import
