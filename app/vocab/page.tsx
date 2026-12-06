@@ -6,14 +6,22 @@ import {
   Trash2, Search, Filter, RotateCcw, Loader2, FileText,
   Brain, List, Eye, EyeOff, AlertCircle, CheckCircle2,
   Fingerprint, Users, Copy, RefreshCw, Save, DownloadCloud,
+  Clock, Bell, BellOff, Timer, Flame, CalendarClock,
 } from "lucide-react";
-import { WordWithProgress, DeviceUser } from "@/lib/types";
+import { WordWithProgress, DeviceUser, DueSummary } from "@/lib/types";
+import { formatInterval, newLimit, NEW_WORD_COST } from "@/lib/fsrs";
 import {
   resolveDeviceIdentity, describeDevice, getDeviceName, setDeviceName,
   overrideDeviceId, legacyAdoptOffered, markLegacyAdoptOffered, USER_ID_RE,
 } from "@/lib/fingerprint";
 
 type Tab = "flashcards" | "list" | "import" | "add";
+
+/**
+ * Режим колоды. «К повторению» — то, что назначил планировщик, и порядок
+ * внутри него по возрастанию R: сначала то, что вот-вот забудется.
+ */
+type FcMode = "due" | "new" | "unknown" | "all";
 
 export default function Home() {
   const [tab, setTab] = useState<Tab>("flashcards");
@@ -35,8 +43,23 @@ export default function Home() {
   const [fcQueue, setFcQueue] = useState<WordWithProgress[]>([]);
   const [fcIndex, setFcIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
-  const [fcFilter, setFcFilter] = useState<"all" | "unknown">("unknown");
-  const [fcSession, setFcSession] = useState({ known: 0, seen: 0 });
+  const [fcFilter, setFcFilter] = useState<FcMode>("due");
+  const [fcSession, setFcSession] = useState({
+    seen: 0,
+    known: 0,
+    timeMs: 0,
+    grades: [0, 0, 0, 0] as number[],
+  });
+
+  // Планировщик: сводка по срокам и времени
+  const [due, setDue] = useState<DueSummary | null>(null);
+  const [dailyBudget, setDailyBudget] = useState(120);
+  const [notifyOn, setNotifyOn] = useState(false);
+  const [notifyState, setNotifyState] = useState<NotificationPermission | "unsupported">("default");
+  // Сколько человек думал над текущей карточкой
+  const cardShownAt = useRef<number>(0);
+  const [elapsed, setElapsed] = useState(0);
+  const [lastResult, setLastResult] = useState<{ de: string; days: number; state: string; leech: boolean } | null>(null);
   // Очередь карточек пересобирается только по этой версии, а не по words:
   // markProgress заменяет words на каждый ответ, и пересборка сбрасывала бы
   // и позицию в колоде, и счётчик сессии.
@@ -112,6 +135,98 @@ export default function Home() {
   useEffect(() => { if (userId) loadDevices(); }, [userId, loadDevices]);
   useEffect(() => { if (showDevices) loadDevices(); }, [showDevices, loadDevices]);
 
+  // Сводка планировщика: что уже ждёт, что вернётся, сколько времени ушло
+  const loadDue = useCallback(async () => {
+    if (!userId) return;
+    try {
+      const params = new URLSearchParams({
+        userId,
+        tzOffsetMin: String(-new Date().getTimezoneOffset()),
+      });
+      const res = await fetch(`/api/review?${params}`);
+      if (!res.ok) return;
+      setDue(await res.json());
+    } catch (e) {
+      console.error(e);
+    }
+  }, [userId]);
+
+  useEffect(() => { if (userId) loadDue(); }, [userId, loadDue]);
+
+  // Бюджет карточек в день и согласие на напоминания живут на устройстве
+  useEffect(() => {
+    try {
+      const b = parseInt(localStorage.getItem("vocab:dailyBudget") || "");
+      if (b > 0) setDailyBudget(b);
+      setNotifyOn(localStorage.getItem("vocab:notify") === "1");
+    } catch { /* приватный режим без хранилища */ }
+    if (typeof Notification === "undefined") setNotifyState("unsupported");
+    else setNotifyState(Notification.permission);
+  }, []);
+
+  function saveBudget(value: number) {
+    const v = Math.max(10, Math.min(1000, Math.round(value) || 120));
+    setDailyBudget(v);
+    try { localStorage.setItem("vocab:dailyBudget", String(v)); } catch { /* ignore */ }
+  }
+
+  async function toggleNotify() {
+    if (typeof Notification === "undefined") return;
+    if (notifyOn) {
+      setNotifyOn(false);
+      try { localStorage.setItem("vocab:notify", "0"); } catch { /* ignore */ }
+      return;
+    }
+    let perm = Notification.permission;
+    if (perm === "default") perm = await Notification.requestPermission();
+    setNotifyState(perm);
+    if (perm !== "granted") return;
+    setNotifyOn(true);
+    try { localStorage.setItem("vocab:notify", "1"); } catch { /* ignore */ }
+  }
+
+  // Сообщаем о повторении: при заходе — если карточки уже ждут, и по таймеру —
+  // когда подойдёт срок ближайшей. Браузер шлёт такое, пока открыта вкладка.
+  useEffect(() => {
+    if (!notifyOn || notifyState !== "granted" || !due) return;
+
+    const notify = (body: string) => {
+      try {
+        new Notification("Deutsch Vokabeln", { body, tag: "vocab-due", icon: "/favicon.ico" });
+      } catch (e) {
+        console.error(e);
+      }
+    };
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    if (due.dueNow > 0) {
+      // не напоминать повторно чаще раза в три часа
+      const last = Number(localStorage.getItem("vocab:lastNotify") || 0);
+      if (Date.now() - last > 3 * 3600_000) {
+        notify(`К повторению ${due.dueNow} ${plural(due.dueNow, "карточка", "карточки", "карточек")}`);
+        try { localStorage.setItem("vocab:lastNotify", String(Date.now())); } catch { /* ignore */ }
+      }
+    } else if (due.nextDue) {
+      const wait = due.nextDue - Date.now();
+      // таймеры дольше шести часов не ставим: вкладку всё равно перезагрузят
+      if (wait > 0 && wait < 6 * 3600_000) {
+        timer = setTimeout(() => {
+          notify("Подошёл срок повторения — карточки ждут");
+          loadDue();
+        }, wait + 1000);
+      }
+    }
+
+    return () => { if (timer) clearTimeout(timer); };
+  }, [notifyOn, notifyState, due, loadDue]);
+
+  // Счётчик в заголовке вкладки, чтобы очередь была видна без переключения
+  useEffect(() => {
+    const n = due?.dueNow || 0;
+    document.title = n > 0 ? `(${n}) Deutsch Vokabeln` : "Deutsch Vokabeln";
+  }, [due?.dueNow]);
+
   const myKnownOnServer = devices.find((d) => d.userId === userId)?.knownCount ?? 0;
   const showAdoptHint =
     !!legacy && legacy.knownCount > 0 && myKnownOnServer === 0 &&
@@ -180,19 +295,51 @@ export default function Home() {
   // Новая колода нужна только при загрузке слов, смене темы, смене фильтра
   // или по кнопке «Заново» — ответы на карточки её не трогают.
   useEffect(() => {
-    const source = wordsRef.current;
-    const filtered = fcFilter === "unknown"
-      ? source.filter((w) => !w.known)
-      : source;
-    setFcQueue([...filtered].sort(() => Math.random() - 0.5));
+    setFcQueue(buildQueue(wordsRef.current, fcFilter, dailyBudget, due));
     setFcIndex(0);
     setRevealed(false);
-    setFcSession({ known: 0, seen: 0 });
-  }, [queueVersion, fcFilter]);
+    setFcSession({ seen: 0, known: 0, timeMs: 0, grades: [0, 0, 0, 0] });
+    setLastResult(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queueVersion, fcFilter, dailyBudget]);
 
   wordsRef.current = words;
 
   const currentCard = fcQueue[fcIndex];
+
+  // Отсчёт времени на карточку начинается, когда она показана
+  useEffect(() => {
+    cardShownAt.current = Date.now();
+    setElapsed(0);
+    if (!currentCard) return;
+    const id = setInterval(() => {
+      setElapsed(Math.floor((Date.now() - cardShownAt.current) / 1000));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [currentCard?.id]);
+
+  // Клавиатура: пробел — показать, 1..4 — оценка. Руки не уходят с цифр.
+  useEffect(() => {
+    if (tab !== "flashcards") return;
+    function onKey(e: KeyboardEvent) {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) return;
+      if (!currentCard) return;
+      if (!revealed && (e.code === "Space" || e.key === "Enter")) {
+        e.preventDefault();
+        setRevealed(true);
+        return;
+      }
+      if (revealed && e.key >= "1" && e.key <= "4") {
+        e.preventDefault();
+        handleGrade(Number(e.key) as 1 | 2 | 3 | 4);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab, revealed, currentCard?.id]);
+
 
   async function markProgress(wordId: string, action: "know" | "unsee" | "seen") {
     await fetch("/api/progress", {
@@ -213,18 +360,77 @@ export default function Home() {
     );
   }
 
-  async function handleKnow() {
+  /**
+   * Ответ на карточку оценкой 1..4. Время раздумий уходит на сервер вместе с
+   * оценкой: планировщику оно не нужно, а статистике и журналу — нужно.
+   */
+  async function handleGrade(grade: 1 | 2 | 3 | 4) {
     if (!currentCard) return;
-    await markProgress(currentCard.id, "know");
-    setFcSession((s) => ({ ...s, known: s.known + 1, seen: s.seen + 1 }));
-    nextCard();
-  }
+    const card = currentCard;
+    const durationMs = Date.now() - cardShownAt.current;
 
-  async function handleDontKnow() {
-    if (!currentCard) return;
-    await markProgress(currentCard.id, "seen");
-    setFcSession((s) => ({ ...s, seen: s.seen + 1 }));
+    setFcSession((prev) => {
+      const grades = [...prev.grades];
+      grades[grade - 1] += 1;
+      return {
+        seen: prev.seen + 1,
+        known: prev.known + (grade >= 3 ? 1 : 0),
+        timeMs: prev.timeMs + durationMs,
+        grades,
+      };
+    });
     nextCard();
+
+    try {
+      const res = await fetch("/api/review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId,
+          wordId: card.id,
+          grade,
+          durationMs,
+          kind: "RECOGNIZE",
+          tzOffsetMin: -new Date().getTimezoneOffset(),
+        }),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+
+      setLastResult({
+        de: card.de,
+        days: data.intervalDays,
+        state: data.state,
+        leech: !!data.leech,
+      });
+
+      // держим список в согласии с сервером, не перезагружая его целиком
+      setWords((prev) =>
+        prev.map((w) =>
+          w.id === card.id
+            ? {
+                ...w,
+                known: data.mature ? true : grade === 1 ? false : w.known,
+                seenCount: w.seenCount + 1,
+                card: {
+                  state: data.state,
+                  due: data.due,
+                  S: data.S,
+                  D: data.D,
+                  reps: data.reps,
+                  lapses: data.lapses,
+                  r: 1,
+                  timeMs: (w.card?.timeMs || 0) + durationMs,
+                  leech: !!data.leech,
+                },
+              }
+            : w
+        )
+      );
+      loadDue();
+    } catch (e) {
+      console.error(e);
+    }
   }
 
   function nextCard() {
@@ -337,6 +543,15 @@ export default function Home() {
     return !q || w.de.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q);
   });
 
+  // Сколько слов в каждом режиме колоды — для подписей на переключателе
+  const nowTs = Date.now();
+  const queueCounts = {
+    due: words.filter((w) => isCardDue(w, nowTs)).length,
+    new: words.filter((w) => !w.card).length,
+    unknown: words.filter((w) => !w.known).length,
+    all: words.length,
+  };
+
   const knownCount = words.filter((w) => w.known).length;
   const totalCount = words.length;
   const unknownCount = totalCount - knownCount;
@@ -388,6 +603,58 @@ export default function Home() {
               <span style={{ color: "var(--text3)" }}>·</span>
               <span style={{ color: "var(--text3)" }}>∑ {totalCount}</span>
             </div>
+          )}
+
+          {/* Очередь планировщика + напоминания */}
+          {due && (
+            <div
+              title={`Ждёт сейчас: ${due.dueNow}. Сегодня всего: ${due.dueToday}. Следующая: ${formatWhen(due.nextDue)}`}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                background: due.dueNow > 0 ? "var(--surface3)" : "var(--surface)",
+                border: `1px solid ${due.dueNow > 0 ? "var(--accent3)" : "var(--border)"}`,
+                borderRadius: 8,
+                padding: "5px 10px",
+                fontSize: ".74rem",
+                fontFamily: "var(--mono)",
+              }}
+            >
+              <CalendarClock size={13} color={due.dueNow > 0 ? "var(--accent3)" : "var(--text3)"} />
+              <span style={{ color: due.dueNow > 0 ? "var(--accent3)" : "var(--text3)" }}>
+                {due.dueNow > 0 ? `${due.dueNow} к повторению` : formatWhen(due.nextDue)}
+              </span>
+              {due.today.timeMs > 0 && (
+                <span style={{ color: "var(--text3)" }}>· {formatDuration(due.today.timeMs)}</span>
+              )}
+            </div>
+          )}
+
+          {notifyState !== "unsupported" && (
+            <button
+              onClick={toggleNotify}
+              title={
+                notifyState === "denied"
+                  ? "Уведомления запрещены в настройках браузера для этого сайта"
+                  : notifyOn
+                    ? "Напоминания включены — выключить"
+                    : "Напоминать, когда подойдёт срок повторения"
+              }
+              style={{
+                display: "flex",
+                alignItems: "center",
+                background: "var(--surface)",
+                border: `1px solid ${notifyOn ? "var(--green)" : "var(--border)"}`,
+                borderRadius: 8,
+                padding: "6px 8px",
+                color: notifyOn ? "var(--green)" : "var(--text3)",
+                cursor: notifyState === "denied" ? "not-allowed" : "pointer",
+                opacity: notifyState === "denied" ? 0.5 : 1,
+              }}
+            >
+              {notifyOn ? <Bell size={14} /> : <BellOff size={14} />}
+            </button>
           )}
 
           {/* Device / profile chip — progress is stored per browser fingerprint */}
@@ -530,11 +797,14 @@ export default function Home() {
                 revealed={revealed}
                 fcFilter={fcFilter}
                 fcSession={fcSession}
-                totalCount={totalCount}
-                knownCount={knownCount}
+                counts={queueCounts}
+                due={due}
+                elapsed={elapsed}
+                lastResult={lastResult}
+                dailyBudget={dailyBudget}
+                onBudget={saveBudget}
                 onReveal={() => setRevealed(true)}
-                onKnow={handleKnow}
-                onDontKnow={handleDontKnow}
+                onGrade={handleGrade}
                 onPrev={prevCard}
                 onNext={nextCard}
                 onRestart={restartFlashcards}
@@ -618,24 +888,28 @@ function TopicChip({ label, active, onClick }: { label: string; active: boolean;
 // ─── Flashcard view ─────────────────────────────────────────────────────────────
 function FlashcardView({
   fcQueue, fcIndex, currentCard, revealed, fcFilter, fcSession,
-  totalCount, knownCount, onReveal, onKnow, onDontKnow,
-  onPrev, onNext, onRestart, onFilterChange,
+  counts, due, elapsed, lastResult, dailyBudget, onBudget,
+  onReveal, onGrade, onPrev, onNext, onRestart, onFilterChange,
 }: {
   fcQueue: WordWithProgress[];
   fcIndex: number;
   currentCard: WordWithProgress | undefined;
   revealed: boolean;
-  fcFilter: "all" | "unknown";
-  fcSession: { known: number; seen: number };
-  totalCount: number;
-  knownCount: number;
+  fcFilter: FcMode;
+  fcSession: { known: number; seen: number; timeMs: number; grades: number[] };
+  counts: { due: number; new: number; unknown: number; all: number };
+  due: DueSummary | null;
+  /** секунд на текущей карточке */
+  elapsed: number;
+  lastResult: { de: string; days: number; state: string; leech: boolean } | null;
+  dailyBudget: number;
+  onBudget: (v: number) => void;
   onReveal: () => void;
-  onKnow: () => void;
-  onDontKnow: () => void;
+  onGrade: (g: 1 | 2 | 3 | 4) => void;
   onPrev: () => void;
   onNext: () => void;
   onRestart: () => void;
-  onFilterChange: (f: "all" | "unknown") => void;
+  onFilterChange: (f: FcMode) => void;
 }) {
   const done = fcIndex >= fcQueue.length;
   const progress = fcQueue.length > 0 ? Math.min(fcIndex / fcQueue.length, 1) : 0;
@@ -645,35 +919,94 @@ function FlashcardView({
 
       {/* Filter toggle + session stats */}
       <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
-        <div style={{ display: "flex", gap: 4, background: "var(--surface)", borderRadius: 8, padding: 3, border: "1px solid var(--border)" }}>
-          {(["unknown", "all"] as const).map((f) => (
+        <div style={{ display: "flex", gap: 4, background: "var(--surface)", borderRadius: 8, padding: 3, border: "1px solid var(--border)", flexWrap: "wrap" }}>
+          {([
+            ["due", `К повторению (${counts.due})`],
+            ["new", `Новые (${counts.new})`],
+            ["unknown", `Невыученные (${counts.unknown})`],
+            ["all", `Все (${counts.all})`],
+          ] as [FcMode, string][]).map(([f, label]) => (
             <button
               key={f}
               onClick={() => onFilterChange(f)}
               style={{
-                padding: "5px 14px",
+                padding: "5px 12px",
                 borderRadius: 6,
                 border: "none",
                 background: fcFilter === f ? "var(--accent)" : "transparent",
                 color: fcFilter === f ? "#000" : "var(--text3)",
                 cursor: "pointer",
-                fontSize: ".78rem",
+                fontSize: ".76rem",
                 fontWeight: fcFilter === f ? 600 : 400,
                 transition: "all .15s",
               }}
             >
-              {f === "unknown" ? `Незнакомые (${totalCount - knownCount})` : `Все (${totalCount})`}
+              {label}
             </button>
           ))}
         </div>
 
         {fcSession.seen > 0 && (
-          <div style={{ fontFamily: "var(--mono)", fontSize: ".74rem", color: "var(--text3)" }}>
-            Сессия: <span style={{ color: "var(--green)" }}>✓ {fcSession.known}</span>
-            {" / "}{fcSession.seen}
+          <div style={{ fontFamily: "var(--mono)", fontSize: ".74rem", color: "var(--text3)", display: "flex", gap: 10, alignItems: "center" }}>
+            <span>Сессия: <span style={{ color: "var(--green)" }}>✓ {fcSession.known}</span>{" / "}{fcSession.seen}</span>
+            <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+              <Clock size={11} /> {formatDuration(fcSession.timeMs)}
+            </span>
+            <span>~{formatDuration(fcSession.timeMs / Math.max(1, fcSession.seen))} на слово</span>
           </div>
         )}
       </div>
+
+      {/* Когда вернётся слово, на которое только что ответили */}
+      {lastResult && (
+        <div style={{
+          display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "center",
+          background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8,
+          padding: "6px 12px", fontSize: ".76rem", color: "var(--text2)",
+        }}>
+          <CalendarClock size={13} color="var(--accent2)" />
+          <b style={{ color: "var(--text)" }}>{lastResult.de}</b>
+          {lastResult.state === "relearning" ? (
+            <span>вернётся через 10 минут</span>
+          ) : (
+            <span>вернётся через <b style={{ color: "var(--green)" }}>{formatInterval(lastResult.days)}</b></span>
+          )}
+          {lastResult.leech && (
+            <span style={{ color: "var(--red)" }}>· пиявка, стоит переписать</span>
+          )}
+        </div>
+      )}
+
+      {/* Лимит новых слов: очередь завтрашнего дня зависит от сегодняшнего набора */}
+      {fcFilter === "new" && (
+        <div style={{
+          display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", justifyContent: "center",
+          background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 8,
+          padding: "8px 12px", fontSize: ".76rem", color: "var(--text3)", maxWidth: 560,
+        }}>
+          <span>Бюджет карточек в день</span>
+          <input
+            type="number"
+            min={10}
+            max={1000}
+            value={dailyBudget}
+            onChange={(e) => onBudget(Number(e.target.value))}
+            style={{
+              width: 72, background: "var(--surface2)", border: "1px solid var(--border)",
+              borderRadius: 6, padding: "4px 8px", color: "var(--text)",
+              fontFamily: "var(--mono)", fontSize: ".78rem",
+            }}
+          />
+          <span>
+            сегодня отвечено {due?.today.reviews ?? 0} → можно взять{" "}
+            <b style={{ color: "var(--accent)" }}>{newLimit(dailyBudget, due?.today.reviews || 0)}</b>{" "}
+            {plural(newLimit(dailyBudget, due?.today.reviews || 0), "слово", "слова", "слов")}
+          </span>
+          <span style={{ fontSize: ".68rem" }}>
+            (одно новое слово — это ещё ~{NEW_WORD_COST} карточки в ближайшие дни)
+          </span>
+        </div>
+      )}
 
       {/* Progress bar */}
       <div style={{ width: "100%", maxWidth: 560, height: 3, background: "var(--surface)", borderRadius: 2, overflow: "hidden" }}>
@@ -697,19 +1030,101 @@ function FlashcardView({
           padding: "52px 32px",
           textAlign: "center",
         }}>
-          <div style={{ fontSize: "3rem", marginBottom: 16 }}>🎉</div>
-          <h2 style={{ fontSize: "1.4rem", fontWeight: 700, marginBottom: 8 }}>Сессия завершена!</h2>
-          <p style={{ color: "var(--text2)", marginBottom: 6 }}>
-            Пройдено: {fcSession.seen} карточек
-          </p>
-          <p style={{ color: "var(--green)", marginBottom: 28, fontFamily: "var(--mono)", fontSize: ".9rem" }}>
-            Знаю: {fcSession.known} / {fcSession.seen}
-          </p>
-          <p style={{ color: "var(--text3)", fontSize: ".82rem", marginBottom: 24 }}>
-            Всего изучено: {knownCount} из {totalCount} слов
-          </p>
+          <div style={{ fontSize: "3rem", marginBottom: 16 }}>{fcSession.seen > 0 ? "🎉" : "✅"}</div>
+          <h2 style={{ fontSize: "1.4rem", fontWeight: 700, marginBottom: 8 }}>
+            {fcSession.seen > 0 ? "Сессия завершена" : "На сейчас всё повторено"}
+          </h2>
+
+          {fcSession.seen > 0 && (
+            <>
+              <p style={{ color: "var(--text2)", marginBottom: 6 }}>
+                Пройдено: {fcSession.seen} {plural(fcSession.seen, "карточка", "карточки", "карточек")}
+                {" · "}{formatDuration(fcSession.timeMs)}
+                {" · ~"}{formatDuration(fcSession.timeMs / Math.max(1, fcSession.seen))} на слово
+              </p>
+
+              {/* Разбивка по оценкам */}
+              <div style={{
+                display: "flex", gap: 6, justifyContent: "center", flexWrap: "wrap",
+                margin: "16px 0 22px", fontFamily: "var(--mono)", fontSize: ".74rem",
+              }}>
+                {[
+                  ["не вспомнил", "var(--red)"],
+                  ["с трудом", "var(--yellow)"],
+                  ["вспомнил", "var(--green)"],
+                  ["сразу", "var(--accent)"],
+                ].map(([label, color], i) => (
+                  <span key={label} style={{
+                    background: "var(--bg2)", border: "1px solid var(--border)",
+                    borderRadius: 7, padding: "4px 9px", color: color as string,
+                  }}>
+                    {i + 1} · {label}: {fcSession.grades[i] || 0}
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
+
+          {/* Что дальше по плану */}
+          {due && (
+            <div style={{
+              background: "var(--bg2)", border: "1px solid var(--border)", borderRadius: 10,
+              padding: "12px 14px", marginBottom: 22, fontSize: ".8rem", textAlign: "left",
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 8 }}>
+                <CalendarClock size={14} color="var(--accent2)" />
+                <b style={{ fontSize: ".84rem" }}>Планировщик</b>
+              </div>
+              <div style={{ color: "var(--text2)", lineHeight: 1.7 }}>
+                Ждёт сейчас: <b>{due.dueNow}</b>
+                {" · "}сегодня ещё: <b>{Math.max(0, due.dueToday - due.dueNow)}</b>
+                {" · "}следующая карточка: <b>{formatWhen(due.nextDue)}</b>
+                <br />
+                За день: {due.today.reviews} {plural(due.today.reviews, "ответ", "ответа", "ответов")}
+                {" · "}{formatDuration(due.today.timeMs)}
+                {" · "}новых слов можно взять ещё{" "}
+                <b>{newLimit(dailyBudget, due.today.reviews)}</b>
+                {due.leeches > 0 && (
+                  <>
+                    <br />
+                    <span style={{ color: "var(--red)" }}>
+                      Пиявки: {due.leeches} — такие карточки стоит переписать, а не повторять
+                    </span>
+                  </>
+                )}
+              </div>
+
+              {/* Прогноз нагрузки на две недели */}
+              {due.forecast.some((d) => d.count > 0) && (
+                <div style={{ marginTop: 12 }}>
+                  <div style={{ fontSize: ".68rem", color: "var(--text3)", fontFamily: "var(--mono)", marginBottom: 6 }}>
+                    НАГРУЗКА НА 14 ДНЕЙ
+                  </div>
+                  <div style={{ display: "flex", gap: 3, alignItems: "flex-end", height: 44 }}>
+                    {due.forecast.map((d, i) => {
+                      const max = Math.max(...due.forecast.map((x) => x.count), 1);
+                      return (
+                        <div key={d.date} title={`${d.date}: ${d.count}`} style={{ flex: 1, textAlign: "center" }}>
+                          <div style={{
+                            height: Math.max(2, (d.count / max) * 36),
+                            background: i === 0 ? "var(--accent)" : "var(--accent2)",
+                            opacity: i === 0 ? 1 : 0.55,
+                            borderRadius: 2,
+                          }} />
+                          <div style={{ fontSize: ".55rem", color: "var(--text3)", marginTop: 3, fontFamily: "var(--mono)" }}>
+                            {d.date.slice(8)}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           <button onClick={onRestart} style={btnStyle("var(--accent)")}>
-            <RotateCcw size={16} /> Начать заново
+            <RotateCcw size={16} /> Собрать колоду заново
           </button>
         </div>
       ) : currentCard ? (
@@ -748,6 +1163,23 @@ function FlashcardView({
             }}>
               {fcIndex + 1} / {fcQueue.length}
             </div>
+
+            {/* Сколько секунд человек смотрит на карточку */}
+            {elapsed > 2 && (
+              <div style={{
+                position: "absolute",
+                bottom: 12,
+                right: 18,
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+                fontFamily: "var(--mono)",
+                fontSize: ".66rem",
+                color: elapsed > 20 ? "var(--yellow)" : "var(--text3)",
+              }}>
+                <Timer size={10} /> {elapsed}с
+              </div>
+            )}
 
             {/* Topic tag */}
             {currentCard.topic && (
@@ -788,7 +1220,7 @@ function FlashcardView({
             {/* Hidden / Revealed content */}
             {!revealed ? (
               <div style={{ color: "var(--text3)", fontSize: ".82rem", marginTop: 8 }}>
-                👆 Нажмите, чтобы увидеть перевод
+                👆 Нажмите или пробел, чтобы увидеть перевод
               </div>
             ) : (
               <div style={{
@@ -823,19 +1255,72 @@ function FlashcardView({
                     </div>
                   </div>
                 )}
+
+                {/* История слова в планировщике */}
+                {currentCard.card && (
+                  <div style={{
+                    display: "flex", gap: 10, flexWrap: "wrap",
+                    fontFamily: "var(--mono)", fontSize: ".66rem", color: "var(--text3)",
+                    borderTop: "1px solid var(--border)", paddingTop: 10,
+                  }}>
+                    <span>показов: {currentCard.card.reps}</span>
+                    <span>стабильность: {formatInterval(Math.round(currentCard.card.S))}</span>
+                    <span>трудность: {currentCard.card.D.toFixed(1)}</span>
+                    {currentCard.card.lapses > 0 && (
+                      <span style={{ color: "var(--red)" }}>провалов: {currentCard.card.lapses}</span>
+                    )}
+                    {currentCard.card.timeMs > 0 && (
+                      <span>время: {formatDuration(currentCard.card.timeMs)}</span>
+                    )}
+                    {currentCard.card.leech && (
+                      <span style={{ color: "var(--red)" }}>
+                        <Flame size={10} style={{ verticalAlign: "-1px" }} /> пиявка — перепишите карточку
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             )}
           </div>
 
-          {/* Action buttons */}
+          {/* Оценка ответа: четыре градации, как требует планировщик */}
           {revealed ? (
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-              <button onClick={onDontKnow} style={btnStyle("var(--red)")}>
-                <X size={16} /> Не знаю
-              </button>
-              <button onClick={onKnow} style={btnStyle("var(--green)")}>
-                <Check size={16} /> Знаю ✓
-              </button>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, alignItems: "center", width: "100%", maxWidth: 560 }}>
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
+                {([
+                  [1, "Не вспомнил", "var(--red)"],
+                  [2, "С трудом", "var(--yellow)"],
+                  [3, "Вспомнил", "var(--green)"],
+                  [4, "Сразу", "var(--accent)"],
+                ] as [1 | 2 | 3 | 4, string, string][]).map(([g, label, color]) => (
+                  <button
+                    key={g}
+                    onClick={() => onGrade(g)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 7,
+                      padding: "10px 16px",
+                      background: "transparent",
+                      border: `1px solid ${color}`,
+                      borderRadius: 10,
+                      color,
+                      cursor: "pointer",
+                      fontSize: ".83rem",
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span style={{
+                      fontFamily: "var(--mono)", fontSize: ".7rem", opacity: .7,
+                      border: `1px solid ${color}`, borderRadius: 4, padding: "0 4px",
+                    }}>{g}</span>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div style={{ fontSize: ".7rem", color: "var(--text3)", fontFamily: "var(--mono)" }}>
+                клавиши 1–4 · «не вспомнил» вернёт слово через 10 минут
+              </div>
             </div>
           ) : (
             <div style={{ display: "flex", gap: 10 }}>
@@ -1387,6 +1872,65 @@ const btnGhost: React.CSSProperties = {
   fontSize: ".78rem",
   cursor: "pointer",
 };
+
+/** Русская форма числа: 1 карточка, 2 карточки, 5 карточек. */
+function plural(n: number, one: string, few: string, many: string): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 14) return many;
+  const mod10 = n % 10;
+  if (mod10 === 1) return one;
+  if (mod10 >= 2 && mod10 <= 4) return few;
+  return many;
+}
+
+/** Время в человеческом виде: 48с, 3м 20с, 1ч 12м. */
+function formatDuration(ms: number): string {
+  const sec = Math.round(ms / 1000);
+  if (sec < 60) return `${sec}с`;
+  const min = Math.floor(sec / 60);
+  if (min < 60) return `${min}м ${sec % 60}с`;
+  return `${Math.floor(min / 60)}ч ${min % 60}м`;
+}
+
+/** Когда вернётся ближайшая карточка. */
+function formatWhen(ts: number | null): string {
+  if (!ts) return "—";
+  const diff = ts - Date.now();
+  if (diff <= 0) return "сейчас";
+  if (diff < 3600_000) return `через ${Math.max(1, Math.round(diff / 60000))} мин`;
+  if (diff < 86400_000) return `через ${Math.round(diff / 3600_000)} ч`;
+  return `через ${formatInterval(Math.round(diff / 86400_000))}`;
+}
+
+function isCardDue(w: WordWithProgress, now: number): boolean {
+  return !!w.card && w.card.state !== "new" && w.card.due <= now;
+}
+
+/**
+ * Очередь дня. Повторения идут первыми и сортируются по возрастанию R —
+ * по вероятности вспомнить прямо сейчас, а не по дате срока: при накопившемся
+ * долге это разные вещи. Новые слова ограничены дневным лимитом, иначе
+ * завтрашняя очередь растёт быстрее, чем человек успевает её разгребать.
+ */
+function buildQueue(
+  words: WordWithProgress[],
+  mode: FcMode,
+  dailyBudget: number,
+  due: DueSummary | null,
+): WordWithProgress[] {
+  const now = Date.now();
+  if (mode === "due") {
+    return words.filter((w) => isCardDue(w, now)).sort((a, b) => (a.card!.r - b.card!.r));
+  }
+  if (mode === "new") {
+    const limit = newLimit(dailyBudget, due?.today.reviews || 0);
+    return words.filter((w) => !w.card).slice(0, Math.max(0, limit));
+  }
+  if (mode === "unknown") {
+    return [...words.filter((w) => !w.known)].sort(() => Math.random() - 0.5);
+  }
+  return [...words].sort(() => Math.random() - 0.5);
+}
 
 /** Short, readable form of a device id for chips and lists. */
 function shortId(id: string): string {

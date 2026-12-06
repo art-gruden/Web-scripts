@@ -17,6 +17,48 @@ export interface ImportResult {
 export interface WordWithProgress extends Word {
   known: boolean;
   seenCount: number;
+  /** Состояние в планировщике; отсутствует у слов, которые ещё не показывали. */
+  card?: CardBrief;
+}
+
+/** Сжатая проекция карточки для списка слов — без журнала повторений. */
+export interface CardBrief {
+  state: "new" | "learning" | "review" | "relearning";
+  /** когда показать, ms */
+  due: number;
+  /** стабильность, дни */
+  S: number;
+  /** трудность 1..10 */
+  D: number;
+  reps: number;
+  lapses: number;
+  /** вероятность вспомнить прямо сейчас */
+  r: number;
+  /** суммарное время раздумий над карточкой, мс */
+  timeMs: number;
+  leech: boolean;
+}
+
+/** Сводка планировщика на сегодня. */
+export interface DueSummary {
+  dueNow: number;
+  dueToday: number;
+  learning: number;
+  leeches: number;
+  nextDue: number | null;
+  /** прогноз нагрузки: сколько карточек вернётся в каждый из следующих дней */
+  forecast: { date: string; count: number }[];
+  today: DayStats;
+  totals: { reviews: number; timeMs: number; cards: number };
+}
+
+export interface DayStats {
+  date: string;
+  reviews: number;
+  newCards: number;
+  timeMs: number;
+  /** сколько раз поставлена каждая оценка: индекс 0 = оценка 1 */
+  grades: [number, number, number, number];
 }
 
 export interface DeviceUser {

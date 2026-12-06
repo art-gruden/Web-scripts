@@ -58,7 +58,15 @@ export const KEYS = {
   userProgress: (userId: string) => `user:${userId}:progress`, // Hash: wordId -> seen count
   users: "users:all",                          // Hash: userId -> JSON {label, firstSeen, lastSeen}
   bookTopics: "book:topics",                   // Set of unique topic strings
+
+  // Планировщик повторений: состояние карточки FSRS на каждое слово
+  userCards: (userId: string) => `user:${userId}:cards`,     // Hash: wordId -> JSON Card
+  // Учёт времени и объёма по дням, ключ — YYYY-MM-DD
+  userDaily: (userId: string) => `user:${userId}:daily`,     // Hash: день -> JSON DayStats
 };
+
+/** Интервал, с которого слово считается выученным (как «зрелая» карточка). */
+export const MATURE_DAYS = 21;
 
 /** Progress of everyone who trained before per-device ids were introduced. */
 export const LEGACY_USER_ID = "user1";

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis, KEYS, isValidUserId, LEGACY_USER_ID } from "@/lib/redis";
-import { Word } from "@/lib/types";
+import { Word, CardBrief } from "@/lib/types";
+import { Card, CardKind, newCard, cardRetrievability, LEECH_THRESHOLD } from "@/lib/fsrs";
 import { randomUUID } from "crypto";
 
 // GET /api/words?topic=...&userId=...
@@ -38,10 +39,38 @@ export async function GET(req: NextRequest) {
     userId ? ((await redis.hgetall(KEYS.userProgress(userId))) || {}) : {}
   ) as Record<string, string>;
 
+  // Состояние планировщика на каждое слово: у непоказанных его просто нет
+  const rawCards = (
+    userId ? ((await redis.hgetall(KEYS.userCards(userId))) || {}) : {}
+  ) as Record<string, unknown>;
+  const now = Date.now();
+
+  const toBrief = (raw: unknown): CardBrief | undefined => {
+    if (!raw) return undefined;
+    try {
+      const obj = (typeof raw === "string" ? JSON.parse(raw) : raw) as Partial<Card>;
+      const card = { ...newCard((obj.kind as CardKind) || "RECOGNIZE"), ...obj } as Card;
+      return {
+        state: card.state,
+        due: card.due,
+        S: Number(card.S.toFixed(2)),
+        D: Number(card.D.toFixed(2)),
+        reps: card.reps,
+        lapses: card.lapses,
+        r: Number(cardRetrievability(card, now).toFixed(3)),
+        timeMs: card.timeMs || 0,
+        leech: card.lapses >= LEECH_THRESHOLD,
+      };
+    } catch {
+      return undefined;
+    }
+  };
+
   const withProgress = words.map((w) => ({
     ...w,
     known: knownSet.has(w.id),
     seenCount: parseInt(progressHash[w.id] || "0"),
+    card: toBrief(rawCards[w.id]),
   }));
 
   // Get unique topics
@@ -116,8 +145,10 @@ export async function DELETE(req: NextRequest) {
       if (targets.length) {
         const pipeline = redis.pipeline();
         targets.forEach((uid) => {
-          pipeline.del(KEYS.userKnown(uid));
+            pipeline.del(KEYS.userKnown(uid));
           pipeline.del(KEYS.userProgress(uid));
+          pipeline.del(KEYS.userCards(uid));
+          pipeline.del(KEYS.userDaily(uid));
         });
         await pipeline.exec();
       }
