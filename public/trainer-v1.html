@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>telc B2 Beruf — Variante 1 (10.12.2026)</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#fff; --ink:#1c1b19; --mut:#6b6761; --line:#e2ded6;
+  --acc:#1f5c4a; --acc-s:#e8f1ee; --ok:#1d7a4f; --ok-bg:#e6f4ec;
+  --bad:#b3261e; --bad-bg:#fdeceb; --warn:#8a6100; --warn-bg:#fdf3dc;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16181a;--card:#1f2225;--ink:#e9e6e1;--mut:#9b9790;--line:#32363a;
+    --acc:#6bbfa3;--acc-s:#1d2e29;--ok:#79d4a4;--ok-bg:#16291f;
+    --bad:#f08a82;--bad-bg:#2c1a19;--warn:#e8c06b;--warn-bg:#2b2416;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 0}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:17px;margin:0 0 2px;font-weight:650}
+h1 small{font-weight:400;color:var(--mut);font-size:13px;margin-left:6px}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+.prog{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.tot{font:600 13px/1 var(--mono);color:var(--acc);white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);
+  font:inherit;font-size:14px;padding:8px 11px;cursor:pointer;border-radius:6px 6px 0 0;white-space:nowrap}
+nav button:hover{color:var(--ink);background:var(--acc-s)}
+nav button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+nav button .dot{color:var(--ok);font-weight:700;margin-left:4px}
+main{max-width:900px;margin:0 auto;padding:18px 16px 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.card h2{font-size:16px;margin:0 0 4px;font-weight:650}
+.meta{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;
+  padding:9px 12px;font-size:13.5px;margin:10px 0}
+.src{background:var(--acc-s);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;
+  padding:9px 12px;font-size:13.5px;margin:10px 0}
+.doc{font-size:14.5px;line-height:1.62;border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:10px 0;
+  max-height:400px;overflow:auto;background:var(--bg)}
+.doc h4{margin:14px 0 4px;font-size:14px;color:var(--acc)}
+.doc p{margin:0 0 8px}
+.doc .hd{font-weight:650;margin-bottom:6px}
+.q{border-top:1px solid var(--line);padding:13px 0 4px}
+.q:first-of-type{border-top:0}
+.qh{display:flex;gap:9px;align-items:baseline;margin-bottom:8px}
+.qn{flex:0 0 auto;font:600 12px/1.5 var(--mono);color:var(--acc);background:var(--acc-s);border-radius:5px;padding:1px 7px}
+.qt{flex:1;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:5px;margin-left:34px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);background:transparent;border-radius:9px;
+  padding:8px 11px;cursor:pointer;font:inherit;text-align:left;color:inherit;width:100%}
+.opt:hover{border-color:var(--acc)}
+.opt .k{flex:0 0 auto;font:600 13px/1.45 var(--mono);color:var(--mut);min-width:14px}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc-s)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .k{color:var(--bad)}
+.tf{display:flex;gap:6px;margin-left:34px}
+.tf .opt{width:auto;min-width:110px;justify-content:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:8px 15px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#0d1412}}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:500}
+.btn.sec:hover{color:var(--ink);border-color:var(--acc)}
+.score{margin-left:auto;font:600 14px/1 var(--mono);padding:8px 12px;border-radius:9px;background:var(--acc-s);color:var(--acc)}
+select,input[type=text],textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+select.ok,input.ok{border-color:var(--ok);background:var(--ok-bg)}
+select.bad,input.bad{border-color:var(--bad);background:var(--bad-bg)}
+input[type=text]{width:min(100%,320px)}
+textarea{width:100%;min-height:230px;resize:vertical;line-height:1.6}
+.mrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.mrow:first-of-type{border-top:0}
+.mrow .n{font:600 12px/1.9 var(--mono);color:var(--acc);background:var(--acc-s);border-radius:5px;padding:0 7px;height:24px}
+.mrow .tx{flex:1}
+.pool{margin:10px 0 2px}
+.pool .it{border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-bottom:7px;font-size:14.5px}
+.pool .it b{color:var(--acc);font-family:var(--mono);font-size:13px;margin-right:6px}
+.gapline{margin:0 0 9px}
+.gapline .lbl{font:600 12px/1.5 var(--mono);color:var(--acc);background:var(--acc-s);border-radius:5px;padding:1px 7px;margin-right:7px}
+.fb{margin-left:34px;margin-top:7px;font-size:13.5px;padding:7px 11px;border-radius:8px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.wc{font:12.5px var(--mono);color:var(--mut)}
+ul.chk{margin:6px 0 0;padding-left:20px;font-size:14px}
+ul.chk li{margin:3px 0}
+.hid{display:none!important}
+@media (max-width:560px){main{padding:14px 12px 70px}.card{padding:13px 14px}.opts,.tf,.fb{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>telc B2 Beruf — Variante 1 <small>Prüfung 10.12.2026 · Vormittag</small></h1>
+  <div class="bar"><div class="prog"><i id="pbar"></i></div><div class="tot" id="ptot">0 / 0</div></div>
+  <nav id="nav"></nav>
+</div></header>
+<main id="main"></main>
+
+<script>
+const T1_TEXTS = [
+  ["a","Den Horizont erweitern","Manche zieht die Liebe in ein anderes Land, andere sehen dort interessantere berufliche Möglichkeiten. Manchmal ist es die reine Abenteuerlust."],
+  ["b","Dschungel in der Arbeitswelt","Wie viel Urlaub steht einem zu? Wie viel sollte man in seinem Beruf verdienen? Wie viele Stunden arbeitet man üblicherweise? Bekommt man einen Zuschuss für Sprachkurse?"],
+  ["c","Lassen Sie sich von Kolleginnen den Arbeitsalltag nicht schwermachen","Sie erfahren von der Sitzung zuletzt? In der Kantine sitzen Sie allein."],
+  ["d","Vielseitig qualifiziert!","Von den Arbeitnehmerinnen wird immer mehr verlangt. Nicht nur die aktuellen fachlichen Kenntnisse und die souveräne Arbeit mit dem PC sind eine Selbstverständlichkeit."],
+  ["e","Auf zu neuen Ufern!","Im Job ist es nie zu spät, mit etwas Neuem zu beginnen, um sich weiterzuentwickeln. Manchmal fehlen nur ein bisschen Mut und Unterstützung."]
+];
+
+const PROTOKOLL = `<p class="hd">Protokoll 14.02.20XX, 08:00–11:45 Uhr · Abteilung 4, Besprechungszimmer 2</p>
+<p><b>Teilnehmende:</b> Holger Marschke (HM, Teamleiter), Cornelia Markert (CM, Marketingabteilung), Susanne Willke (SW, Marketingabteilung), Monique Rüdiger (MR, Betriebsratsmitglied).<br>
+<b>Entschuldigt:</b> Martin Hamann (MH, Qualitätssicherung). <b>Protokollantin:</b> Marianne Schiller (MS). <b>Sitzungsleitung:</b> Andreas Mertens (AM).</p>
+<p><b>Tagesordnungspunkte:</b> 1. Begrüßung und Genehmigung des letzten Protokolls · 2. Neue Marketingmaßnahmen · 3. Qualitätsmanagement · 4. Anpassung der Pausenzeiten · 5. Standorte der neuen Fahrradständer · 6. Sonstiges</p>
+<h4>TOP 1 Begrüßung und Genehmigung des letzten Protokolls</h4>
+<p>AM begrüßt alle Teilnehmenden und eröffnet die heutige Sitzung. Das Protokoll des letzten Meetings am 10.01.20XX wird ohne weitere Änderungen und Ergänzungen einstimmig per Handzeichen genehmigt. Auf Antrag von MR, die wegen anderweitiger terminlicher Verpflichtungen nicht bis zum Ende am Meeting teilnehmen kann, wird die Reihenfolge der Tagesordnung geändert und die TOPs 4 und 5 werden am heutigen Vormittag vorgezogen.</p>
+<h4>TOP 2 Neue Marketingmaßnahmen</h4>
+<p>CM und SW berichten, dass traditionelle Marketingmaßnahmen wie z. B. Fernsehwerbung zu den Hauptsendezeiten zu teuer sind. Deshalb sollen soziale Medien wie Facebook, Instagram u. a. verstärkt genutzt werden. Weitere Möglichkeiten, Werbung zu machen, müssen von der Marketingabteilung noch erörtert werden. Es ist geplant, neue Wege zu gehen und zusätzlich zu den lokalen Geschäften einen Online-Shop zu starten. Für alle diese Maßnahmen steht insgesamt ein Budget von 150.000 € zur Verfügung. CM wird beauftragt, dafür eine spezialisierte Werbeagentur zu finden sowie einen Kostenvoranschlag der betreffenden Agentur einzuholen, SW soll Kontakte zu professionellen Fotografen und Textern herstellen und Angebote anfordern.</p>
+<p>Ergebnisse der beiden Recherchen werden bei der nächsten Besprechung am 10.03.20XX vorgestellt. Das weitere Vorgehen wird definiert, wenn alle nötigen Informationen vorliegen.</p>
+<h4>TOP 3 Qualitätsmanagement</h4>
+<p>MH hat vor der heutigen Sitzung allen Anwesenden erste Vorschläge zur Verbesserung der Produktqualität zugeschickt, die er mit seiner Arbeitsgruppe erstellt hat. Da MH heute wegen Krankheit nicht an dem Meeting teilnehmen kann, wird beschlossen, diesen Punkt bis zur nächsten Besprechung am 10.03.20XX zu vertagen. Damit verschiebt sich auch die Umsetzung der Maßnahmen zur Qualitätssicherung. MH hat aber zugesagt, bis Anfang März noch weitere Ideen zu erarbeiten und zu kommunizieren.</p>
+<h4>TOP 4 Anpassung der Pausenzeiten</h4>
+<p>Aufgrund mehrfacher Anfragen von Seiten der Abteilungsleiter regt MR an, dass die Zeiten, in denen Pausen gemacht werden können, flexibler gestaltet werden. Sie schlägt ein erweitertes Zeitfenster zwischen 11:30 Uhr und 13:00 Uhr vor, in dem eine Mittagspause von 30 Minuten gemacht werden kann. So können die betrieblichen Notwendigkeiten und Arbeitsabläufe verschiedener Abteilungen besser berücksichtigt werden. Dieser Vorschlag wird einstimmig angenommen. MR wird beauftragt, eine entsprechende Mitteilung an die Belegschaft über die Änderung der Pausenzeiten zu verfassen.</p>
+<h4>TOP 5 Standorte der neuen Fahrradständer</h4>
+<p>MR teilt mit, dass auf Wunsch der Belegschaft zwei weitere Fahrradständer auf dem Gelände aufgestellt werden. Dabei wurden zwei Standorte favorisiert und der erste Fahrradständer wird neben Tor 2, der zweite neben Tor 3 installiert. So steht den Mitarbeitenden nun an jedem Zugang zum Gelände eine Möglichkeit zur Verfügung, ihr Fahrrad abzustellen. Dementsprechend werden der Lageplan überarbeitet und die neuen Standorte der Fahrradständer eingezeichnet. MR formuliert dazu eine Mitteilung und wird diese intern kommunizieren und am Schwarzen Brett des Betriebsrats aushängen.</p>
+<h4>TOP 6 Sonstiges</h4>
+<p>Die Assistentin der Geschäftsleitung, Frau Schlosser, verabschiedet sich in den Mutterschutz und die anschließende Elternzeit. Ansprechpartnerin bis zu ihrer Rückkehr wird für alle ab sofort Frau Meier im Büro von Frau Schmidt sein. Frau Meier wird eine Abschiedsfeier für den 16.03.20XX organisieren und sich auch um kleine Geschenke für Mutter und Kind im Namen der Kolleginnen und Kollegen kümmern.</p>`;
+
+const SECTIONS = [
+{ id:"lt1", tab:"Lesen 1", title:"Lesen Teil 1 — Aufgaben 1–5",
+  meta:"Welche Anzeige passt zu welcher Person? Оберіть текст для кожної особи.",
+  note:"З іспиту збереглися лише ті п’ять текстів, що підійшли — дистракторів (f–h) немає, тож завдання легше за оригінал.",
+  texts:T1_TEXTS,
+  type:"match",
+  items:[
+    {n:1,t:"Claudia fühlt sich am Arbeitsplatz gemobbt.",a:"c"},
+    {n:2,t:"Jorge möchte sich beruflich verändern.",a:"e"},
+    {n:3,t:"Peter denkt, dass sein Gehalt nicht branchenüblich ist.",a:"b"},
+    {n:4,t:"Anna braucht beruflich Grundkenntnisse in Spanisch.",a:"d"},
+    {n:5,t:"Simone möchte im Ausland berufliche Erfahrungen sammeln.",a:"a"}
+  ]},
+
+{ id:"lt2", tab:"Lesen 2", title:"Lesen Teil 2 — Aufgaben 6–9",
+  meta:"Willkommensmappe: Text 1 (Personalabteilung) und Text 2 (Firmenparkplatz).",
+  note:"Самих текстів Willkommensmappe у чаті не було — тренуються лише питання й відповіді.",
+  type:"mc",
+  items:[
+    {n:6,t:"Es werden die Umgangsformen im Betrieb geschildert.",tf:1,a:"falsch"},
+    {n:7,t:"In der Personalabteilung …",a:"a",o:[["a","bekommt man die Firmenschlüssel."],["b","bezahlt man die Arbeitskleidung."],["c","bucht man Dienstreisen."]]},
+    {n:8,t:"Es ist nicht sicher, ob die Nutzung des Firmenparkplatzes kostenlos bleiben kann.",tf:1,a:"richtig"},
+    {n:9,t:"Auf dem Firmenparkplatz …",a:"c",o:[["a","dürfen nur Mitarbeitende der Firma parken."],["b","darf geparkt werden, wenn es keine öffentlichen Parkplätze mehr gibt."],["c","können Fahrräder auch bei schlechtem Wetter geschützt abgestellt werden."]]}
+  ]},
+
+{ id:"lt4", tab:"Lesen 4", title:"Lesen Teil 4 — Protokoll (Aufgaben 14–18)",
+  meta:"Lesen Sie das Protokoll und wählen Sie die passende Lösung.",
+  src:"Протокол і питання — зі збірника: «Lesen Teil 4 (вариант № 2). Новая версия от 07.2024», с. 35–36. Саме цей варіант був на обідній сесії 10.12. Тексту протоколу ранкової сесії в чаті немає.",
+  doc:PROTOKOLL,
+  type:"mc",
+  items:[
+    {n:14,t:"Die neuen Werbemaßnahmen",a:"a",o:[["a","dürfen bis zu 150.000 Euro kosten."],["b","sollen Online-Medien ausschließen."],["c","werden bis zur nächsten Teamsitzung umgesetzt."]]},
+    {n:15,t:"Herr Hamann",a:"a",o:[["a","hat erste Arbeitsergebnisse versendet."],["b","realisiert bis März die Maßnahmen zur Qualitätssicherung."],["c","stellt die Resultate seiner Arbeit vor."]]},
+    {n:16,t:"Die Mittagspause",a:"c",o:[["a","wird um 30 Minuten verlängert."],["b","wird um 30 Minuten verschoben."],["c","ist 30 Minuten lang."]]},
+    {n:17,t:"Der Standort der neuen Fahrradständer",a:"c",o:[["a","wird dem Betriebsrat mitgeteilt."],["b","wird zwischen Tor 2 und 3 geplant."],["c","wird an der Informationstafel bekanntgegeben."]]},
+    {n:18,t:"Frau Schlosser",a:"b",o:[["a","verlässt das Unternehmen."],["b","wird von Frau Meier vertreten."],["c","macht Frau Schmidt ein Geschenk."]]}
+  ],
+  extra:`<div class="note"><b>Питання ранкової сесії (інший протокол, текст невідомий):</b><br>
+  14 Die Besprechung → <b>a) beginnt zur festgelegten Uhrzeit</b> · 15 Die Umsatzsteigerung → <b>c) wird sich fortsetzen</b> ·
+  16 Die Überstundenregelung → <b>b) erhält eine Ergänzung</b> · 17 Das Jobticket → <b>c) soll den Arbeitsweg stressfreier machen</b> ·
+  18 Sportliche Aktivitäten → <b>c) werden von der Firma gefördert</b></div>` },
+
+{ id:"ls", tab:"Beschwerde", title:"Lesen und Schreiben — Aufgaben 19–20",
+  meta:"Beschwerde eines Kunden über eine T-Shirt-Lieferung.",
+  note:"Текст скарги був на фото, якого немає. Схожий кейс у збірнику: «Beschwerde (вариант № 6-7)» — замовлення на 100 T-Shirts, затримка поставки, клієнт просить знижку.",
+  type:"mc",
+  items:[
+    {n:19,t:"Herr Schramm …",a:"a",o:[["a","bemängelt Qualität und Menge der Lieferung."],["b","fand die gesamte Lieferung beschädigt vor."],["c","verlangt wegen der Lieferungsverzögerung einen Rabatt."]]},
+    {n:20,t:"Die Nachlieferung …",a:"c",o:[["a","bezahlt der Kunde."],["b","kommt im Sommer."],["c","umfasst 50 T-Shirts."]]}
+  ]},
+
+{ id:"ht1", tab:"Hören 1", title:"Hören Teil 1 — Aufgaben 22–27",
+  meta:"Drei Gespräche: Jana in der Produktion · im Café · Frau Koch und die Möbelfirma.",
+  type:"mc",
+  items:[
+    {n:22,t:"Der Abteilungsleiter erklärt Jana wichtige Arbeitsschritte.",tf:1,a:"falsch"},
+    {n:23,t:"Jana",a:"a",o:[["a","arbeitet nicht immer an derselben Maschine."],["b","bekommt jedes Jahr drei Schutzanzüge von der Firma."],["c","braucht nicht überall in der Produktion eine Schutzausrüstung."]]},
+    {n:24,t:"Im Café werden die heutigen Aufgaben verteilt.",tf:1,a:"richtig"},
+    {n:25,t:"Im Café",a:"c",o:[["a","erwartet man eine Lieferung am Nachmittag."],["b","meldete sich heute eine Kollegin krank."],["c","wird heute viel zu tun sein."]]},
+    {n:26,t:"Frau Koch und der Lieferant sprechen einen Termin ab.",tf:1,a:"richtig"},
+    {n:27,t:"Die Möbelfirma",a:"b",o:[["a","arbeitet jeden Tag in der Woche."],["b","benötigt zwei Tage für den Aufbau der Möbel."],["c","hat die Bestellung am Mittwoch erhalten."]]}
+  ]},
+
+{ id:"ht2", tab:"Hören 2", title:"Hören Teil 2 — Aufgaben 28–31",
+  meta:"Vier Gespräche zum Thema Fortbildungen. Welcher Satz passt zu welchem Gespräch?",
+  type:"match",
+  texts:[
+    ["a","Das Lernen hört im Arbeitsleben nie auf.",""],
+    ["b","Die Firma sollte regelmäßig arbeitsplatzbezogene Schulungen organisieren.",""],
+    ["c","Es ist sinnvoll, Fortbildungen an unterschiedlichen Tagen anzubieten.",""],
+    ["d","Fortbildungen kosten nur viel Zeit.",""],
+    ["e","Nach der Ausbildung hat man genug gelernt.",""],
+    ["f","Nicht alle Schulungen müssen im Betrieb stattfinden.",""]
+  ],
+  items:[
+    {n:28,t:"Gespräch 1",a:"f"},{n:29,t:"Gespräch 2",a:"a"},
+    {n:30,t:"Gespräch 3",a:"b"},{n:31,t:"Gespräch 4",a:"c"}
+  ],
+  note:"Distraktори: d, e."},
+
+{ id:"ht4", tab:"Hören 4", title:"Hören Teil 4 — Aufgaben 36–40",
+  meta:"Fünf kurze Mitteilungen auf dem Anrufbeantworter.",
+  type:"mc",
+  items:[
+    {n:36,t:"Jörg soll",a:"a",o:[["a","die Reservierungen überprüfen."],["b","eine Versammlung für die Agro Import AG organisieren."],["c","in den Kalender eine Reservierung eintragen."]]},
+    {n:37,t:"Viktor",a:"a",o:[["a","hat eine gute Idee für den Betriebsausflug."],["b","informiert Anna über das Programm beim Ausflug."],["c","muss noch einen Bowlingtermin reservieren."]]},
+    {n:38,t:"Die Firma „Kochen von Zauberhand“",a:"a",o:[["a","bereitet das Essen für die Firmenfeier zu."],["b","möchte eine Rechnung nicht bezahlen."],["c","war mit ihrem Service zufrieden."]]},
+    {n:39,t:"Jakob",a:"b",o:[["a","ist ein neuer Azubi in der Firma."],["b","stößt auf ein technisches Problem."],["c","will seinem Kollegen helfen."]]},
+    {n:40,t:"Gabi",a:"b",o:[["a","bestellte den Klempner für den Friseursalon."],["b","bittet Sandra um die Annahme einer Lieferung."],["c","möchte sich den neuen Waschtisch anschauen."]]}
+  ]},
+
+{ id:"tn", tab:"Telefonnotiz", title:"Hören und Schreiben — Telefonnotiz (41–45)",
+  meta:"Füllen Sie die Notiz aus. Anruf einer Kundin: Lieferung von Wein und Saft.",
+  type:"input",
+  items:[
+    {n:41,t:"Grund des Anrufs",a:["beschwerde"],ph:"ein Wort"},
+    {n:42,t:"Name (buchstabiert G-U-E-N-T-H-E-R)",a:["gunther","günther","guenther"],ph:"Name"},
+    {n:43,t:"Telefonnummer",a:["01358217649"],ph:"0135 …",digits:1},
+    {n:45,t:"Zu erledigen",a:["zurückrufen","zuruckrufen","rückruf","ruckruf","zurück rufen"],ph:"was ist zu tun?"}
+  ],
+  extra:`<div class="note"><b>44 Weitere Informationen</b> — зразок повної відповіді:
+  <ul class="chk">
+  <li>statt 30 Kartons Rotwein nur 25 Kartons angekommen</li>
+  <li>statt 15 Kartons Weißwein 30 bekommen</li>
+  <li>Rotwein schnell nachliefern</li>
+  <li>vom Saft zwei Flaschen kaputt</li>
+  <li>neue Rechnung für alles schicken</li></ul></div>`},
+
+{ id:"sb1", tab:"SB 1", title:"Sprachbausteine Teil 1 — Lücken 46–51",
+  meta:"Kündigungsschreiben von Melanie Sommer. Welches Wort passt in welche Lücke?",
+  type:"gap",
+  bank:["außerdem","bei","dafür","im","mich","mit","nämlich","sondern","wegen","zu"],
+  doc:`<p class="hd">Kündigung</p><p>Sehr geehrte Frau Schneider,</p>
+  <p>ich teile Ihnen mit, dass ich mein Arbeitsverhältnis zum 31.03. fristgerecht kündige, weil mein Mann am 01.05. <b>(46)</b> einer neuen Tätigkeit in Süddeutschland beginnt und die ganze Familie im April dorthin umziehen wird. Dieser Schritt ist für mich nicht leicht, ich war <b>(47)</b> immer sehr gerne hier tätig.</p>
+  <p>Ich habe noch einige Fragen <b>(48)</b> den Formalitäten: Bitte teilen Sie mir mit, bis wann und wo ich den Firmenwagen abgeben und ob ich die Daten von meinem Firmenlaptop löschen soll. <b>(49)</b> bitte ich Sie um ein Zwischenzeugnis, da ich mich jetzt schon um eine neue Stelle bewerben möchte. Würden Sie mir bitte auch mitteilen, ob mir mein Arbeitszeugnis am letzten Arbeitstag ausgehändigt oder <b>(50)</b> Nachhinein zugeschickt wird?</p>
+  <p>Ich bedanke <b>(51)</b> für die interessante Zeit in Ihrem Unternehmen und die fruchtbare Zusammenarbeit.</p>
+  <p>Mit freundlichen Grüßen<br>Melanie Sommer</p>`,
+  note:"Банк слів: 6 правильних з іспиту + 4 додані для тренування (справжніх дистракторів у чаті не було).",
+  items:[{n:46,a:"mit"},{n:47,a:"nämlich"},{n:48,a:"zu"},{n:49,a:"außerdem"},{n:50,a:"im"},{n:51,a:"mich"}]},
+
+{ id:"sb2", tab:"SB 2", title:"Sprachbausteine Teil 2 — Lücken 52–57",
+  meta:"Antwort auf eine Beschwerde über eine beschädigte Bettcouch.",
+  src:"Варіанти відповідей a/b/c взяті зі збірника («Sprachbausteine Teil 2, вариант № 2», с. 61–62). На іспиті нумерація зсунута на один і пропуск 55 новий — там відповідь вводиться вручну.",
+  doc:`<p class="hd">Ihre Beschwerde bezüglich des beschädigten Produktes</p>
+  <p>Sehr geehrte Frau Janiashvili,</p>
+  <p>wir danken Ihnen für Ihr Schreiben, mit dem Sie uns auf die Schäden an der Bettcouch aufmerksam machen, die Sie bei uns gekauft haben. Wir haben Ihre Reklamation anhand Ihrer mitgeschickten Fotos geprüft.</p>
+  <p>Offensichtlich ist bei unserer Qualitätskontrolle <b>(52)</b> worden. Die Couch hätte <b>(53)</b> nicht ausgeliefert werden dürfen.</p>
+  <p>Selbstverständlich erhalten Sie das Ersatzprodukt; das beschädigte Möbelstück wird kostenlos mitgenommen. Wir bitten Sie, die entstandenen <b>(54)</b>.</p>
+  <p>Rufen Sie uns gerne an und teilen Sie uns mit, zu welchem Termin wir die neue <b>(55)</b> sollen. Als Entschuldigung finden Sie anbei einen Gutschein <b>(56)</b> 50 Euro.</p>
+  <p>Wir würden uns freuen, Sie bald wieder in einer unserer Filialen <b>(57)</b>.</p>
+  <p>Mit freundlichen Grüßen<br>Ludmilla Dombrowski</p>`,
+  type:"mc",
+  items:[
+    {n:52,t:"Lücke 52",a:"b",o:[["a","das Problem unbemerkt"],["b","der Mangel übersehen"],["c","der Schaden behoben"]]},
+    {n:53,t:"Lücke 53",a:"b",o:[["a","Auf dieser Stelle"],["b","In diesem Zustand"],["c","Mit dieser Position"]]},
+    {n:54,t:"Lücke 54",a:"c",o:[["a","Fehler zu beanstanden"],["b","Probleme zu berücksichtigen"],["c","Unannehmlichkeiten zu entschuldigen"]]},
+    {n:56,t:"Lücke 56",a:"b",o:[["a","für den Betrag"],["b","in Höhe von"],["c","zum Preis von"]]},
+    {n:57,t:"Lücke 57",a:"a",o:[["a","begrüßen zu dürfen"],["b","beobachten zu dürfen"],["c","besuchen zu dürfen"]]}
+  ],
+  inputs:[{n:55,t:"Lücke 55 (вписати)",a:["lieferung veranlassen"],ph:"zwei Wörter"}]},
+
+{ id:"schr", tab:"Schreiben", title:"Schreiben — Forumsbeitrag",
+  meta:"Thema: „Homeoffice“ · ca. 30 Minuten",
+  type:"write",
+  prompt:"Alle Mitarbeiterinnen und Mitarbeiter sollen die Möglichkeit bekommen, zukünftig ein bis zwei Tage pro Woche von zu Hause aus zu arbeiten. Sie sollen dafür ihre privaten Laptops benutzen.",
+  steps:["Anrede — Liebe Kolleginnen und Kollegen,","Einleitung — habt ihr schon gehört, dass …?","Meinung — Meiner Meinung nach … weil …","Beispiel — Bei uns in der Abteilung …","Gegenseite — Allerdings … / Trotz dieser Nachteile …","Vorschlag — Ich schlage vor, dass …","Frage — Was denkt ihr darüber?","Gruß — Liebe Grüße"]}
+];
+
+/* ---------- Render ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild;};
+const esc = (s)=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const norm = (s)=>s.toLowerCase().replace(/[.,!?;:"']/g,'').replace(/\s+/g,' ').trim();
+const state = {}; // id -> {done, right, total}
+
+function sectionHTML(s){
+  let h = `<div class="card"><h2>${s.title}</h2><p class="meta">${s.meta}</p>`;
+  if(s.src) h += `<div class="src">${s.src}</div>`;
+  if(s.note) h += `<div class="note">${s.note}</div>`;
+  if(s.doc) h += `<div class="doc">${s.doc}</div>`;
+
+  if(s.type==="write"){
+    h += `<div class="doc"><p>${esc(s.prompt)}</p></div>
+      <p class="meta" style="margin-top:12px">Структура (Anrede → Einleitung → Meinung → Beispiel → Gegenseite → Vorschlag → Frage → Gruß):</p>
+      <ul class="chk">${s.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <textarea id="w-${s.id}" placeholder="Schreiben Sie hier Ihren Forumsbeitrag …"></textarea>
+      <div class="row"><span class="wc" id="wc-${s.id}">0 слів</span>
+      <button class="btn sec" data-clear="${s.id}">Очистити</button></div>`;
+    return h+`</div>`;
+  }
+
+  if(s.texts && s.type==="match"){
+    h += `<div class="pool">${s.texts.map(([k,t,b])=>
+      `<div class="it"><b>${k})</b> <b style="color:inherit;font-family:inherit;font-size:inherit">${esc(t)}</b>${b?`<div style="color:var(--mut);font-size:13.5px;margin-top:3px">${esc(b)}</div>`:''}</div>`).join('')}</div>`;
+    h += s.items.map(it=>`<div class="mrow"><span class="n">${it.n}</span><span class="tx">${esc(it.t)}</span>
+      <select data-s="${s.id}" data-n="${it.n}"><option value="">—</option>${s.texts.map(([k])=>`<option value="${k}">${k}</option>`).join('')}</select></div>`).join('');
+  }
+
+  if(s.type==="gap"){
+    h += `<div class="pool"><div class="it" style="line-height:2">${s.bank.map(w=>`<code style="font-family:var(--mono);font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin:0 4px 4px 0;display:inline-block">${w}</code>`).join('')}</div></div>`;
+    h += s.items.map(it=>`<div class="gapline"><span class="lbl">${it.n}</span>
+      <select data-s="${s.id}" data-n="${it.n}"><option value="">—</option>${s.bank.map(w=>`<option value="${w}">${w}</option>`).join('')}</select></div>`).join('');
+  }
+
+  if(s.type==="mc"){
+    h += s.items.map(it=>{
+      let q = `<div class="q"><div class="qh"><span class="qn">${it.n}</span><span class="qt">${esc(it.t)}</span></div>`;
+      if(it.tf){
+        q += `<div class="tf">${["richtig","falsch"].map(v=>
+          `<button class="opt" data-s="${s.id}" data-n="${it.n}" data-v="${v}"><span class="k">${v==="richtig"?"R":"F"}</span><span>${v}</span></button>`).join('')}</div>`;
+      } else {
+        q += `<div class="opts">${it.o.map(([k,txt])=>
+          `<button class="opt" data-s="${s.id}" data-n="${it.n}" data-v="${k}"><span class="k">${k})</span><span>${esc(txt)}</span></button>`).join('')}</div>`;
+      }
+      return q+`</div>`;
+    }).join('');
+  }
+
+  if(s.type==="input" || s.inputs){
+    const list = s.type==="input" ? s.items : s.inputs;
+    h += list.map(it=>`<div class="q"><div class="qh"><span class="qn">${it.n}</span><span class="qt">${esc(it.t)}</span></div>
+      <div class="opts"><input type="text" data-s="${s.id}" data-n="${it.n}" placeholder="${it.ph||''}" autocomplete="off"></div></div>`).join('');
+  }
+
+  if(s.extra) h += s.extra;
+  h += `<div class="row"><button class="btn" data-check="${s.id}">Перевірити</button>
+        <button class="btn sec" data-show="${s.id}">Показати відповіді</button>
+        <button class="btn sec" data-reset="${s.id}">Скинути</button>
+        <span class="score" id="sc-${s.id}">— / ${countTotal(s)}</span></div></div>`;
+  return h;
+}
+
+function countTotal(s){
+  if(s.type==="write") return 0;
+  let n = (s.items||[]).length;
+  if(s.inputs) n += s.inputs.length;
+  return n;
+}
+
+/* ---------- Build ---------- */
+const nav = $("#nav"), main = $("#main");
+SECTIONS.forEach((s,i)=>{
+  const b = el(`<button role="tab" data-go="${s.id}" aria-selected="${i===0}">${s.tab}<span class="dot hid" id="dot-${s.id}">✓</span></button>`);
+  nav.appendChild(b);
+  const sec = el(`<section id="sec-${s.id}" class="${i===0?'':'hid'}">${sectionHTML(s)}</section>`);
+  main.appendChild(sec);
+  state[s.id] = {right:0,total:countTotal(s),done:false};
+});
+
+function show(id){
+  SECTIONS.forEach(s=>{
+    $("#sec-"+s.id).classList.toggle("hid", s.id!==id);
+    nav.querySelector(`[data-go="${s.id}"]`).setAttribute("aria-selected", s.id===id);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- Interaction ---------- */
+document.addEventListener("click", (e)=>{
+  const go = e.target.closest("[data-go]");
+  if(go){ show(go.dataset.go); return; }
+
+  const opt = e.target.closest(".opt");
+  if(opt && !opt.classList.contains("ok") && !opt.classList.contains("bad")){
+    const {s,n} = opt.dataset;
+    document.querySelectorAll(`.opt[data-s="${s}"][data-n="${n}"]`).forEach(o=>o.setAttribute("aria-pressed","false"));
+    opt.setAttribute("aria-pressed","true");
+    return;
+  }
+
+  const ck = e.target.closest("[data-check]"); if(ck) return check(ck.dataset.check,false);
+  const sh = e.target.closest("[data-show]");  if(sh) return check(sh.dataset.show,true);
+  const rs = e.target.closest("[data-reset]"); if(rs) return reset(rs.dataset.reset);
+  const cl = e.target.closest("[data-clear]");
+  if(cl){ const ta=$("#w-"+cl.dataset.clear); ta.value=""; ta.dispatchEvent(new Event("input")); }
+});
+
+function check(id, reveal){
+  const s = SECTIONS.find(x=>x.id===id);
+  const root = $("#sec-"+id);
+  let right = 0;
+
+  if(s.type==="mc"){
+    s.items.forEach(it=>{
+      const btns = root.querySelectorAll(`.opt[data-s="${id}"][data-n="${it.n}"]`);
+      let picked = null;
+      btns.forEach(b=>{ if(b.getAttribute("aria-pressed")==="true") picked = b.dataset.v; });
+      btns.forEach(b=>{
+        b.classList.remove("ok","bad");
+        if(b.dataset.v===it.a) b.classList.add("ok");
+        else if(b.dataset.v===picked) b.classList.add("bad");
+      });
+      if(picked===it.a) right++;
+    });
+  }
+  if(s.type==="match" || s.type==="gap"){
+    s.items.forEach(it=>{
+      const sel = root.querySelector(`select[data-s="${id}"][data-n="${it.n}"]`);
+      sel.classList.remove("ok","bad");
+      if(sel.value===it.a) { sel.classList.add("ok"); right++; }
+      else { sel.classList.add("bad"); if(reveal) { sel.value = it.a; sel.classList.remove("bad"); sel.classList.add("ok"); } }
+    });
+  }
+  const inputs = s.type==="input" ? s.items : (s.inputs||[]);
+  inputs.forEach(it=>{
+    const inp = root.querySelector(`input[data-s="${id}"][data-n="${it.n}"]`);
+    if(!inp) return;
+    let v = norm(inp.value);
+    if(it.digits) v = v.replace(/\D/g,'');
+    const ok = it.a.some(a=>{ const A = it.digits ? a.replace(/\D/g,'') : norm(a); return v && (v===A || v.includes(A)); });
+    inp.classList.remove("ok","bad");
+    if(ok){ inp.classList.add("ok"); right++; }
+    else { inp.classList.add("bad"); if(reveal){ inp.value = it.a[0]; inp.classList.remove("bad"); inp.classList.add("ok"); } }
+  });
+
+  if(reveal) right = state[id].total;
+  state[id].right = right;
+  state[id].done = true;
+  $("#sc-"+id).textContent = `${right} / ${state[id].total}`;
+  $("#dot-"+id).classList.toggle("hid", right!==state[id].total);
+  updateTotal();
+}
+
+function reset(id){
+  const root = $("#sec-"+id);
+  root.querySelectorAll(".opt").forEach(b=>{ b.classList.remove("ok","bad"); b.setAttribute("aria-pressed","false"); });
+  root.querySelectorAll("select,input[type=text]").forEach(x=>{ x.value=""; x.classList.remove("ok","bad"); });
+  state[id] = {right:0,total:countTotal(SECTIONS.find(s=>s.id===id)),done:false};
+  $("#sc-"+id).textContent = `— / ${state[id].total}`;
+  $("#dot-"+id).classList.add("hid");
+  updateTotal();
+}
+
+function updateTotal(){
+  let r=0,t=0;
+  Object.values(state).forEach(s=>{ t+=s.total; if(s.done) r+=s.right; });
+  $("#ptot").textContent = `${r} / ${t}`;
+  $("#pbar").style.width = t ? (r/t*100)+"%" : "0";
+}
+
+/* ---------- Schreiben: лічильник + чернетка ---------- */
+const wta = $("#w-schr"), wc = $("#wc-schr");
+if(wta){
+  const KEY = "telc-v1-forum";
+  try { const saved = localStorage.getItem(KEY); if(saved) wta.value = saved; } catch(e){}
+  const upd = ()=>{
+    const n = wta.value.trim() ? wta.value.trim().split(/\s+/).length : 0;
+    wc.textContent = n + " слів" + (n>=100 ? " ✓" : " (мінімум ~100)");
+    try { localStorage.setItem(KEY, wta.value); } catch(e){}
+  };
+  wta.addEventListener("input", upd); upd();
+}
+updateTotal();
+</script>
+</body>
+</html>
