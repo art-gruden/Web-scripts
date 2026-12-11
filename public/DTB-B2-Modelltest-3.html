@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch-Test für den Beruf B2 – Übungstest 3</title>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#fff; --ink:#1a1d21; --muted:#6b7280;
+  --line:#e2e5ea; --accent:#1f5f8b; --accent-soft:#e8f1f7;
+  --ok:#1b7f4b; --ok-bg:#e6f5ec; --bad:#b4232c; --bad-bg:#fcebec;
+  --note:#fff8e1; --note-line:#e8d48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+header.top{background:var(--accent);color:#fff;padding:28px 16px;margin-bottom:0}
+header.top .inner{max-width:900px;margin:0 auto}
+header.top h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+header.top p{margin:0;opacity:.9;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px;justify-content:center}
+nav.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:7px 13px;border-radius:999px;cursor:pointer;font-size:14px}
+nav.tabs button:hover{background:var(--accent-soft)}
+nav.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+section.part{display:none}
+section.part.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:17px;margin:26px 0 8px;color:var(--accent)}
+.anw{font-style:italic;color:var(--muted);font-size:14.5px;margin:0 0 14px;white-space:pre-line}
+.text{background:#f0f6fb;border:1px solid #d7e6f2;border-radius:10px;padding:16px 18px;margin:14px 0}
+.text h4{margin:0 0 8px;font-size:16px}
+.text p{margin:0 0 10px}
+.text p:last-child{margin-bottom:0}
+.snip{border-top:2px solid #cfe0ee;padding:10px 0 12px}
+.snip b{display:block;margin-bottom:2px}
+.snip p{margin:0;font-size:15px}
+.q{padding:14px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:none}
+.qnum{display:inline-block;min-width:30px;font-weight:700;color:var(--accent)}
+.qtext{font-weight:600}
+.opts{margin:8px 0 0 30px}
+label.opt{display:block;padding:3px 0;cursor:pointer}
+label.opt input{margin-right:8px}
+select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-left:6px}
+textarea{width:100%;min-height:190px;font:15px/1.6 inherit;padding:12px;border:1px solid var(--line);
+  border-radius:10px;resize:vertical;background:#fff}
+input.short{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:100%;max-width:520px;background:#fff}
+.row-ok{background:var(--ok-bg);border-left:4px solid var(--ok);padding-left:10px;border-radius:4px}
+.row-bad{background:var(--bad-bg);border-left:4px solid var(--bad);padding-left:10px;border-radius:4px}
+.sol{display:none;margin:8px 0 0 30px;font-size:14.5px;color:var(--ok);font-weight:600}
+.sol.show{display:block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px;
+  padding-top:16px;border-top:1px solid var(--line)}
+button.act{background:var(--accent);color:#fff;border:0;padding:9px 18px;border-radius:8px;
+  cursor:pointer;font-size:15px}
+button.act.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+button.act:hover{opacity:.9}
+.score{font-weight:700;margin-left:auto}
+details{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 14px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸ ";}
+details[open] summary:before{content:"▾ ";}
+.note{background:var(--note);border:1px solid var(--note-line);border-radius:10px;padding:14px 16px;margin:14px 0;font-size:15px}
+.note b{color:#8a6d1a}
+.ru{font-size:15px;line-height:1.65}
+.ru li{margin-bottom:5px}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.wordbank span{background:var(--accent-soft);border:1px solid #cfe0ee;border-radius:8px;padding:5px 11px;font-size:15px}
+.meta{font-size:13.5px;color:var(--muted);margin-top:4px}
+.gap{font-weight:700;color:var(--accent)}
+hr.soft{border:0;border-top:1px solid var(--line);margin:26px 0}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;
+  padding:3px 11px;font-size:13px;font-weight:600;margin-bottom:10px}
+@media print{nav.tabs{display:none}section.part{display:block!important}.bar{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <h1>Deutsch-Test für den Beruf B2 — Übungstest 3</h1>
+    <p>Neuer Übungstest im Format der Prüfung · Lesen · Sprachbausteine · Hören (mit Transkript) · Schreiben</p>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-t="p1" class="active">Lesen 1</button>
+  <button data-t="p2">Lesen 2</button>
+  <button data-t="p3">Lesen 3</button>
+  <button data-t="p4">Lesen 4</button>
+  <button data-t="p5">Sprachbausteine</button>
+  <button data-t="p6">Hören T3</button>
+  <button data-t="p7">Telefonnotiz</button>
+  <button data-t="p8">Schreiben</button>
+  <button data-t="p9">Lösungen</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ================= LESEN TEIL 1 ================= -->
+<section class="part show" id="p1">
+<div class="card">
+  <span class="pill">45 Minuten · Lesen</span>
+  <h2>Lesen Teil 1 · Aufgaben 1–5</h2>
+  <p class="anw">Sie lesen online in einer Wirtschaftszeitung und möchten Ihren Freunden einige Artikel schicken.
+Entscheiden Sie, welcher Artikel a–h zu welcher Person 1–5 passt.</p>
+
+  <div class="text">
+    <div class="snip"><b>a &nbsp;Rücken gut, alles gut</b><p>Langes Sitzen am Bildschirm macht auf Dauer krank. Immer mehr Betriebe bieten deshalb Rückenkurse, höhenverstellbare Schreibtische und kurze Bewegungspausen während der Arbeitszeit an. Wer solche Angebote nutzen möchte, erkundigt sich am besten beim Betriebsarzt oder in der Personalabteilung.</p></div>
+    <div class="snip"><b>b &nbsp;Mehr Geld – aber wie?</b><p>Über Geld spricht man nicht gern, schon gar nicht mit der eigenen Führungskraft. Dabei lohnt sich eine gute Vorbereitung: Wer seine Erfolge der letzten Monate in Zahlen belegen kann und einen realistischen Betrag nennt, hat deutlich bessere Chancen. Wichtig ist außerdem der richtige Zeitpunkt.</p></div>
+    <div class="snip"><b>c &nbsp;Wer entscheidet mit?</b><p>Ab fünf Beschäftigten darf in einem Betrieb ein Betriebsrat gewählt werden. Er redet bei Arbeitszeiten, Urlaubsplänen und Kündigungen mit und vertritt die Interessen der Belegschaft gegenüber der Geschäftsleitung. Welche Rechte er genau hat, regelt das Betriebsverfassungsgesetz.</p></div>
+    <div class="snip"><b>d &nbsp;Zwischen den Zeilen lesen</b><p>„Er bemühte sich stets“ klingt freundlich, bedeutet aber eher das Gegenteil. In Arbeitszeugnissen gilt eine eigene Sprache, die viele Beschäftigte nicht kennen. Wir erklären die wichtigsten Formulierungen und sagen, wann man eine Korrektur verlangen kann.</p></div>
+    <div class="snip"><b>e &nbsp;Büro oder Küchentisch?</b><p>Nach Jahren des Ausprobierens regeln viele Unternehmen die mobile Arbeit jetzt verbindlich. Feste Bürotage, klare Erreichbarkeitszeiten und ein Zuschuss für die Ausstattung zu Hause stehen in den neuen Vereinbarungen. Die Beschäftigten sehen das überwiegend positiv.</p></div>
+    <div class="snip"><b>f &nbsp;Neu anfangen mit 40</b><p>Vom Lager in die Pflege, vom Taxi in die IT: Quereinsteiger sind auf dem Arbeitsmarkt gefragt wie nie. Die Agentur für Arbeit übernimmt bei einer Umschulung häufig die Kosten und zahlt während der Ausbildung weiter Geld. Welche Berufe sich besonders lohnen, zeigt unsere Übersicht.</p></div>
+    <div class="snip"><b>g &nbsp;Papa macht Pause</b><p>Immer mehr Väter nehmen Elternzeit – allerdings meist nur zwei Monate. Drei von ihnen erzählen, wie sie mit ihrem Arbeitgeber darüber gesprochen haben, was sich im Team verändert hat und warum sie sich beim nächsten Kind mehr Zeit nehmen würden.</p></div>
+    <div class="snip"><b>h &nbsp;Lernen nach Feierabend</b><p>Ein Fernstudium neben dem Beruf verlangt Disziplin, bringt aber oft den entscheidenden Schritt nach vorn. Viele Arbeitgeber beteiligen sich an den Gebühren oder stellen ihre Mitarbeitenden für Prüfungen frei. Fragen Sie nach, bevor Sie sich anmelden.</p></div>
+  </div>
+
+  <div class="q"><span class="qnum">1</span><span class="qtext">Marek hat gekündigt und versteht die Formulierungen in seinem Arbeitszeugnis nicht.</span>
+    <select data-q="1"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option></select>
+    <div class="sol" data-sol="1">Lösung: d</div></div>
+  <div class="q"><span class="qnum">2</span><span class="qtext">Lena sitzt täglich acht Stunden am Computer und hat Schmerzen. Sie sucht Angebote in ihrer Firma.</span>
+    <select data-q="2"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option></select>
+    <div class="sol" data-sol="2">Lösung: a</div></div>
+  <div class="q"><span class="qnum">3</span><span class="qtext">Ivan fährt seit Jahren Taxi und möchte in einem ganz anderen Beruf noch einmal von vorn anfangen.</span>
+    <select data-q="3"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option></select>
+    <div class="sol" data-sol="3">Lösung: f</div></div>
+  <div class="q"><span class="qnum">4</span><span class="qtext">Sophie arbeitet seit drei Jahren in derselben Position und möchte ihre Chefin um eine Gehaltserhöhung bitten.</span>
+    <select data-q="4"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option></select>
+    <div class="sol" data-sol="4">Lösung: b</div></div>
+  <div class="q"><span class="qnum">5</span><span class="qtext">Tomasz erwartet im Frühjahr sein erstes Kind und überlegt, wie er mit seinem Arbeitgeber über eine Auszeit spricht.</span>
+    <select data-q="5"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option></select>
+    <div class="sol" data-sol="5">Lösung: g</div></div>
+
+  <div class="bar">
+    <button class="act" data-check="1,2,3,4,5">Prüfen</button>
+    <button class="act ghost" data-show="1,2,3,4,5">Lösungen</button>
+    <span class="score" data-score="1,2,3,4,5"></span>
+  </div>
+
+  <div class="note ru"><b>Стратегия:</b> сначала читай <i>людей</i> (1–5), а не статьи. В каждом предложении есть одно ключевое слово: <i>Arbeitszeugnis, Schmerzen/sitzen, von vorn anfangen, Gehaltserhöhung, Kind/Auszeit</i>. Потом ищи статью с тем же понятием, но <b>другими словами</b> (Schmerzen → Rückenkurse; von vorn anfangen → Quereinsteiger/Umschulung; Auszeit nach der Geburt → Elternzeit). Три статьи всегда лишние — не трать на них время.</div>
+</div>
+</section>
+
+<!-- ================= LESEN TEIL 2 ================= -->
+<section class="part" id="p2">
+<div class="card">
+  <span class="pill">45 Minuten · Lesen</span>
+  <h2>Lesen Teil 2 · Aufgaben 6–9</h2>
+  <p class="anw">Lesen Sie die Texte 1 und 2. Entscheiden Sie bei den Aufgaben, ob die Aussage richtig oder falsch ist bzw. welche Antwort (a, b oder c) am besten passt.</p>
+
+  <h3>Text 1</h3>
+  <div class="text">
+    <h4>Mobile Arbeit – neue Betriebsvereinbarung</h4>
+    <p>Liebe Kolleginnen und Kollegen,</p>
+    <p>ab dem 1. März gilt in unserem Haus eine neue Betriebsvereinbarung zur mobilen Arbeit. Künftig können Sie bis zu drei Tage pro Woche von zu Hause aus arbeiten. Der Antrag läuft über Ihre direkte Führungskraft und sollte spätestens zwei Wochen vorher gestellt werden. Zwischen 9 und 15 Uhr müssen Sie telefonisch und per Chat erreichbar sein; die übrige Arbeitszeit können Sie frei einteilen.</p>
+    <p>Für die Ausstattung Ihres Arbeitsplatzes zu Hause – zum Beispiel einen Bürostuhl oder einen zweiten Bildschirm – steht Ihnen einmalig ein Zuschuss von 400 Euro zur Verfügung. Bitte reichen Sie dafür die Rechnung in der Personalabteilung ein; eine automatische Auszahlung erfolgt nicht.</p>
+    <p>Nicht möglich ist mobile Arbeit während der Probezeit sowie in der Einarbeitungsphase. Beschäftigte im Empfang und im Lager sind von der Regelung ausgenommen.</p>
+  </div>
+
+  <div class="q"><span class="qnum">6</span><span class="qtext">Wer neu in der Firma ist, darf von Anfang an zu Hause arbeiten.</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q6" value="richtig">richtig</label>
+      <label class="opt"><input type="radio" name="q6" value="falsch">falsch</label>
+    </div>
+    <div class="sol" data-sol="6">Lösung: falsch – „Nicht möglich ist mobile Arbeit während der Probezeit sowie in der Einarbeitungsphase.“</div></div>
+
+  <div class="q"><span class="qnum">7</span><span class="qtext">Den Zuschuss von 400 Euro</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q7" value="a">a &nbsp;zahlt die Firma jedes Jahr neu.</label>
+      <label class="opt"><input type="radio" name="q7" value="b">b &nbsp;bekommt man nur, wenn man eine Rechnung einreicht.</label>
+      <label class="opt"><input type="radio" name="q7" value="c">c &nbsp;erhalten alle Beschäftigten automatisch.</label>
+    </div>
+    <div class="sol" data-sol="7">Lösung: b – „einmalig“ (nicht jedes Jahr), „eine automatische Auszahlung erfolgt nicht“.</div></div>
+
+  <h3>Text 2</h3>
+  <div class="text">
+    <h4>Weiterbildung: Was das Unternehmen übernimmt</h4>
+    <p>Sehr geehrte Mitarbeitende,</p>
+    <p>pro Kalenderjahr stehen Ihnen fünf Bildungstage zur Verfügung. Diese gelten als Arbeitszeit und müssen nicht nachgearbeitet werden. Ihren Antrag reichen Sie bitte spätestens drei Monate vor Kursbeginn ein, damit die Vertretung geplant werden kann.</p>
+    <p>Von den Kursgebühren übernimmt das Unternehmen 70 Prozent, höchstens jedoch 1 500 Euro im Jahr. Voraussetzung ist, dass der Kurs einen klaren Bezug zu Ihrer Tätigkeit hat. Sprachkurse werden nur gefördert, wenn Sie die Sprache im Beruf benötigen.</p>
+    <p>Bitte beachten Sie: Wer das Unternehmen innerhalb von zwölf Monaten nach Abschluss der Weiterbildung auf eigenen Wunsch verlässt, muss den Zuschuss zurückzahlen.</p>
+  </div>
+
+  <div class="q"><span class="qnum">8</span><span class="qtext">Die Bildungstage müssen später nachgearbeitet werden.</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q8" value="richtig">richtig</label>
+      <label class="opt"><input type="radio" name="q8" value="falsch">falsch</label>
+    </div>
+    <div class="sol" data-sol="8">Lösung: falsch – „gelten als Arbeitszeit und müssen nicht nachgearbeitet werden“.</div></div>
+
+  <div class="q"><span class="qnum">9</span><span class="qtext">Wer kurz nach einer Weiterbildung selbst kündigt,</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q9" value="a">a &nbsp;verliert seine Bildungstage für das nächste Jahr.</label>
+      <label class="opt"><input type="radio" name="q9" value="b">b &nbsp;bekommt kein Zertifikat über den Kurs.</label>
+      <label class="opt"><input type="radio" name="q9" value="c">c &nbsp;muss das Geld für den Kurs zurückzahlen.</label>
+    </div>
+    <div class="sol" data-sol="9">Lösung: c – „muss den Zuschuss zurückzahlen“.</div></div>
+
+  <div class="bar">
+    <button class="act" data-check="6,7,8,9">Prüfen</button>
+    <button class="act ghost" data-show="6,7,8,9">Lösungen</button>
+    <span class="score" data-score="6,7,8,9"></span>
+  </div>
+
+  <div class="note ru"><b>Это твоё слабое место (6–9).</b> Правило: утверждение «richtig» только тогда, когда в тексте есть <u>всё</u> предложение целиком. Если текст говорит «кроме испытательного срока», а вопрос — «с самого начала», это уже <i>falsch</i>. Ищи в тексте слова-ограничители: <i>nicht, nur, höchstens, einmalig, ausgenommen, Voraussetzung ist, spätestens</i> — почти всегда ответ сидит именно там.</div>
+</div>
+</section>
+
+<!-- ================= LESEN TEIL 3 ================= -->
+<section class="part" id="p3">
+<div class="card">
+  <span class="pill">45 Minuten · Lesen</span>
+  <h2>Lesen Teil 3 · Aufgaben 10–13</h2>
+  <p class="anw">Lesen Sie die Fragen 10–13. Lesen Sie die Texte a–f. Welche Frage passt zu welchem Tipp?
+Für eine Frage gibt es keinen passenden Tipp. Markieren Sie dafür ein x.</p>
+
+  <div class="q"><span class="qnum">10</span><span class="qtext">Ich habe in den letzten Monaten über 60 Überstunden angesammelt. Mein Chef sagt, die seien mit dem Gehalt abgegolten. Stimmt das?</span>
+    <select data-q="10"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>x</option></select>
+    <div class="sol" data-sol="10">Lösung: d</div></div>
+  <div class="q"><span class="qnum">11</span><span class="qtext">Ich bin seit sechs Wochen in der Probezeit und war schon dreimal krank. Kann mir deshalb gekündigt werden?</span>
+    <select data-q="11"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>x</option></select>
+    <div class="sol" data-sol="11">Lösung: a</div></div>
+  <div class="q"><span class="qnum">12</span><span class="qtext">Mein Arbeitsvertrag ist auf ein Jahr befristet und soll jetzt zum dritten Mal verlängert werden. Ist das überhaupt erlaubt?</span>
+    <select data-q="12"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>x</option></select>
+    <div class="sol" data-sol="12">Lösung: x (kein passender Tipp)</div></div>
+  <div class="q"><span class="qnum">13</span><span class="qtext">Mein Kollege verdient für die gleiche Arbeit deutlich mehr als ich. Darf ich erfahren, wie viel genau?</span>
+    <select data-q="13"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>x</option></select>
+    <div class="sol" data-sol="13">Lösung: b</div></div>
+
+  <div class="text">
+    <h4>Tipps aus dem Forum „Arbeit &amp; Recht“</h4>
+    <div class="snip"><b>a &nbsp;Nadja, vor 20 Minuten</b><p>In der Probezeit können beide Seiten mit einer Frist von zwei Wochen kündigen, und zwar ohne Begründung. Eine Krankmeldung schützt dich davor leider nicht. Sprich lieber offen mit deiner Teamleitung, bevor jemand anders das Thema anspricht.</p></div>
+    <div class="snip"><b>b &nbsp;Ercan, vor 1 Stunde</b><p>Seit dem Entgelttransparenzgesetz kannst du in Betrieben mit mehr als 200 Beschäftigten nachfragen, was Kolleginnen und Kollegen mit einer vergleichbaren Tätigkeit im Durchschnitt verdienen. Die genaue Summe einer einzelnen Person nennt dir aber niemand – das ist nicht erlaubt.</p></div>
+    <div class="snip"><b>c &nbsp;Birgit, vor 2 Stunden</b><p>Resturlaub verfällt nicht automatisch am 31. Dezember. Dein Arbeitgeber muss dich rechtzeitig darauf hinweisen, dass noch Tage offen sind. Tut er das nicht, kannst du die Tage meistens auch später noch nehmen.</p></div>
+    <div class="snip"><b>d &nbsp;Pavel, vor 40 Minuten</b><p>Eine solche Klausel im Vertrag ist nur in engen Grenzen wirksam, bei einem normalen Gehalt praktisch nie. Die Stunden müssen also bezahlt oder in Freizeit ausgeglichen werden. Notiere dir ab sofort jeden Tag genau und lass dir die Zeiten regelmäßig bestätigen.</p></div>
+    <div class="snip"><b>e &nbsp;Mirko, vor 3 Stunden</b><p>Für den Weg zur Arbeit muss dein Arbeitgeber grundsätzlich nichts zahlen. Viele Firmen beteiligen sich aber freiwillig am Ticket für Bus und Bahn. Frag einfach in der Personalabteilung nach, ob es so ein Angebot gibt.</p></div>
+    <div class="snip"><b>f &nbsp;Sandra, vor 15 Minuten</b><p>Wenn du neben deinem Hauptberuf noch etwas dazuverdienen willst, musst du das deinem Arbeitgeber melden. Verbieten kann er es nur, wenn die zweite Tätigkeit deine Arbeit stört oder in direkter Konkurrenz steht.</p></div>
+  </div>
+
+  <div class="bar">
+    <button class="act" data-check="10,11,12,13">Prüfen</button>
+    <button class="act ghost" data-show="10,11,12,13">Lösungen</button>
+    <span class="score" data-score="10,11,12,13"></span>
+  </div>
+
+  <div class="note ru"><b>Тоже твоё слабое место (10–13).</b> Порядок работы: прочитай все 4 вопроса → выпиши для каждого тему одним словом (Überstunden / Probezeit / Befristung / Gehalt vergleichen) → пробегись по советам и ищи ту же тему. <b>x</b> ставится тогда, когда ни один совет не говорит о теме вопроса — здесь про <i>Befristung</i> не пишет никто. Важно: не выбирай совет только потому, что в нём есть похожее слово («Vertrag» есть и в d, и в f) — должна совпадать <u>ситуация</u>.</div>
+</div>
+</section>
+
+<!-- ================= LESEN TEIL 4 ================= -->
+<section class="part" id="p4">
+<div class="card">
+  <span class="pill">45 Minuten · Lesen</span>
+  <h2>Lesen Teil 4 · Aufgaben 14–18</h2>
+  <p class="anw">Lesen Sie das Protokoll und die Aufgaben 14–18. Welche Antwort (a, b oder c) passt am besten?</p>
+
+  <div class="text">
+    <h4>Protokoll der Teamsitzung – Abteilung Kundenservice</h4>
+    <p><b>Datum:</b> 12.11., 10:00–11:30 Uhr · <b>Raum:</b> 3.14<br>
+    <b>Anwesende:</b> Anna Keller (AK, Abteilungsleitung), Marco Riedel (MR, Teamleitung), Sabine Böhm (SB, Personalabteilung), Yusuf Demir (YD, IT), Paula Lang (PL, Protokoll)</p>
+
+    <p><b>TOP 1 Neues Ticketsystem</b><br>
+    YD stellt das neue Ticketsystem vor, das die Firma bei einem externen Anbieter eingekauft hat; eine eigene Entwicklung wäre deutlich teurer gewesen. Ab Januar wird das System zunächst drei Monate lang in zwei Teams erprobt, bevor es in der gesamten Abteilung eingeführt wird. Die telefonische Hotline bleibt daneben bestehen.</p>
+
+    <p><b>TOP 2 Telefonische Erreichbarkeit</b><br>
+    MR berichtet, dass freitagnachmittags kaum noch Anrufe eingehen. AK schlägt daher vor, die Hotline freitags bereits um 14 Uhr statt um 17 Uhr zu schließen. Die frei werdende Zeit soll für schriftliche Anfragen genutzt werden. Eine Ausweitung auf das Wochenende wird ausdrücklich abgelehnt.</p>
+
+    <p><b>TOP 3 Krankheitsvertretung</b><br>
+    In den letzten Wochen kam es mehrfach zu Engpässen, weil mehrere Kolleginnen gleichzeitig ausgefallen sind. Neue Stellen werden nicht geschaffen. Stattdessen soll eine feste Vertretungsliste erstellt werden, aus der hervorgeht, wer wen im Krankheitsfall vertritt. MR erstellt den Entwurf bis Ende des Monats.</p>
+
+    <p><b>TOP 4 Schulung Datenschutz</b><br>
+    SB informiert, dass die jährliche Datenschutzschulung in diesem Jahr online stattfindet. Die Teilnahme ist für alle Beschäftigten verpflichtend, also auch für langjährige Mitarbeitende. Die Schulung dauert 90 Minuten und kann bis zum 20.12. jederzeit bearbeitet werden.</p>
+
+    <p><b>TOP 5 Sonstiges</b><br>
+    AK teilt mit, dass die Parkplätze hinter dem Gebäude neu verteilt werden, weil die Abteilung im Frühjahr in den Nordflügel umzieht. Eine Gebühr für die Parkplätze ist nicht geplant. PL bittet darum, die Urlaubswünsche für das erste Halbjahr bis zum 30.11. einzutragen.</p>
+  </div>
+
+  <div class="q"><span class="qnum">14</span><span class="qtext">Das neue Ticketsystem</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q14" value="a">a &nbsp;wurde von der eigenen IT entwickelt.</label>
+      <label class="opt"><input type="radio" name="q14" value="b">b &nbsp;wird zuerst in einem kleineren Rahmen erprobt.</label>
+      <label class="opt"><input type="radio" name="q14" value="c">c &nbsp;ersetzt die telefonische Hotline.</label>
+    </div>
+    <div class="sol" data-sol="14">Lösung: b</div></div>
+
+  <div class="q"><span class="qnum">15</span><span class="qtext">Die telefonische Erreichbarkeit</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q15" value="a">a &nbsp;soll freitags früher enden.</label>
+      <label class="opt"><input type="radio" name="q15" value="b">b &nbsp;wird auf das Wochenende ausgeweitet.</label>
+      <label class="opt"><input type="radio" name="q15" value="c">c &nbsp;bleibt vorerst unverändert.</label>
+    </div>
+    <div class="sol" data-sol="15">Lösung: a</div></div>
+
+  <div class="q"><span class="qnum">16</span><span class="qtext">Bei Krankheit</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q16" value="a">a &nbsp;werden zusätzliche Mitarbeitende eingestellt.</label>
+      <label class="opt"><input type="radio" name="q16" value="b">b &nbsp;entscheidet die Personalabteilung über die Vertretung.</label>
+      <label class="opt"><input type="radio" name="q16" value="c">c &nbsp;soll künftig eine feste Regelung gelten.</label>
+    </div>
+    <div class="sol" data-sol="16">Lösung: c</div></div>
+
+  <div class="q"><span class="qnum">17</span><span class="qtext">Die Datenschutzschulung</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q17" value="a">a &nbsp;ist nur für neue Mitarbeitende Pflicht.</label>
+      <label class="opt"><input type="radio" name="q17" value="b">b &nbsp;muss von allen bis zu einem bestimmten Termin gemacht werden.</label>
+      <label class="opt"><input type="radio" name="q17" value="c">c &nbsp;findet an zwei Tagen im Haus statt.</label>
+    </div>
+    <div class="sol" data-sol="17">Lösung: b</div></div>
+
+  <div class="q"><span class="qnum">18</span><span class="qtext">Die Parkplätze</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q18" value="a">a &nbsp;werden wegen eines Umzugs neu vergeben.</label>
+      <label class="opt"><input type="radio" name="q18" value="b">b &nbsp;kosten ab dem Frühjahr Geld.</label>
+      <label class="opt"><input type="radio" name="q18" value="c">c &nbsp;stehen nur noch Kundinnen und Kunden zur Verfügung.</label>
+    </div>
+    <div class="sol" data-sol="18">Lösung: a</div></div>
+
+  <div class="bar">
+    <button class="act" data-check="14,15,16,17,18">Prüfen</button>
+    <button class="act ghost" data-show="14,15,16,17,18">Lösungen</button>
+    <span class="score" data-score="14,15,16,17,18"></span>
+  </div>
+
+  <div class="note ru"><b>Подсказка:</b> вопросы идут строго в порядке TOP 1 → TOP 5. Читай один TOP — сразу отвечай на один вопрос. Неправильные варианты обычно построены на том, что в тексте <i>отвергли</i> («wird ausdrücklich abgelehnt», «Neue Stellen werden nicht geschaffen», «nicht geplant»).</div>
+</div>
+</section>
+
+<!-- ================= SPRACHBAUSTEINE ================= -->
+<section class="part" id="p5">
+<div class="card">
+  <span class="pill">35 Minuten · Sprachbausteine und Schreiben</span>
+  <h2>Sprachbausteine Teil 1 · Aufgaben 46–51</h2>
+  <p class="anw">Lesen Sie den folgenden Text. Welche Wörter a–j passen am besten in die Lücken 46–51?
+Sie können jedes Wort nur einmal verwenden. Nicht alle Wörter passen in den Text.</p>
+
+  <div class="wordbank">
+    <span>a &nbsp;dabei</span><span>b &nbsp;damit</span><span>c &nbsp;dass</span><span>d &nbsp;obwohl</span><span>e &nbsp;sobald</span>
+    <span>f &nbsp;aufgrund</span><span>g &nbsp;trotzdem</span><span>h &nbsp;da</span><span>i &nbsp;falls</span><span>j &nbsp;deshalb</span>
+  </div>
+
+  <div class="text">
+    <h4>Betreff: Antrag auf Weiterbildung</h4>
+    <p>Sehr geehrte Frau Berger,</p>
+    <p>im Intranet habe ich gelesen, <span class="gap">(46)</span> unser Unternehmen Weiterbildungen mit bis zu 1 500 Euro unterstützt. Ich möchte im Frühjahr einen Kurs im Bereich Projektmanagement besuchen, <span class="gap">(47)</span> ich in Zukunft größere Projekte selbstständig leiten kann.</p>
+    <p><span class="gap">(48)</span> der hohen Nachfrage sind die Plätze erfahrungsgemäß schnell vergeben. Ich möchte mich daher bereits jetzt anmelden. Der Kurs findet an fünf Samstagen statt; <span class="gap">(49)</span> fällt keine Arbeitszeit aus.</p>
+    <p><span class="gap">(50)</span> Sie weitere Unterlagen benötigen, schicke ich Ihnen diese selbstverständlich zu. Über eine kurze Rückmeldung würde ich mich sehr freuen, <span class="gap">(51)</span> die Anmeldefrist bereits am 15. Februar endet.</p>
+    <p>Mit freundlichen Grüßen<br>Dmytro Majatskyj</p>
+  </div>
+
+  <div class="q"><span class="qnum">46</span>
+    <select data-q="46"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option></select>
+    <div class="sol" data-sol="46">Lösung: c (dass) – Nebensatz nach „gelesen“.</div></div>
+  <div class="q"><span class="qnum">47</span>
+    <select data-q="47"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option></select>
+    <div class="sol" data-sol="47">Lösung: b (damit) – Ziel/Absicht.</div></div>
+  <div class="q"><span class="qnum">48</span>
+    <select data-q="48"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option></select>
+    <div class="sol" data-sol="48">Lösung: f (aufgrund) – Präposition + Genitiv.</div></div>
+  <div class="q"><span class="qnum">49</span>
+    <select data-q="49"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option></select>
+    <div class="sol" data-sol="49">Lösung: j (deshalb) – Folge, Verb an Position 2.</div></div>
+  <div class="q"><span class="qnum">50</span>
+    <select data-q="50"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option></select>
+    <div class="sol" data-sol="50">Lösung: i (falls) – Bedingung.</div></div>
+  <div class="q"><span class="qnum">51</span>
+    <select data-q="51"><option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option><option>i</option><option>j</option></select>
+    <div class="sol" data-sol="51">Lösung: h (da) – Grund.</div></div>
+
+  <div class="bar">
+    <button class="act" data-check="46,47,48,49,50,51">Prüfen</button>
+    <button class="act ghost" data-show="46,47,48,49,50,51">Lösungen</button>
+    <span class="score" data-score="46,47,48,49,50,51"></span>
+  </div>
+
+  <div class="note ru"><b>Как решать:</b> смотри не на смысл, а на <u>позицию глагола</u>.<br>
+  • Глагол в конце → нужен союз-Nebensatz: <i>dass, damit, da, obwohl, falls, sobald</i>.<br>
+  • Глагол сразу после пропуска (позиция 2) → наречие: <i>deshalb, trotzdem, dabei</i>.<br>
+  • После пропуска существительное в Genitiv без глагола → предлог: <i>aufgrund</i>.<br>
+  Лишние здесь: <i>dabei, obwohl, sobald, trotzdem</i> — проверь, почему каждое не подходит.</div>
+</div>
+
+<div class="card">
+  <h2>Sprachbausteine Teil 2 · Aufgaben 52–57</h2>
+  <p class="anw">Lesen Sie den folgenden Text. Welcher Ausdruck (a, b oder c) passt am besten in die Lücken 52–57?</p>
+
+  <div class="text">
+    <h4>Angebot: Wartung Ihrer Kaffeeautomaten</h4>
+    <p>Sehr geehrter Herr Niemeyer,</p>
+    <p>vielen Dank für Ihre Anfrage vom 3. Dezember. Gern <span class="gap">(52)</span> Ihnen ein Angebot für die Wartung Ihrer sechs Kaffeeautomaten.</p>
+    <p>Der Preis <span class="gap">(53)</span> sich auf 89 Euro pro Gerät und Jahr, zuzüglich Mehrwertsteuer. Die Wartung erfolgt zweimal jährlich <span class="gap">(54)</span> Absprache mit Ihrem Hausmeister. <span class="gap">(55)</span> einer Störung erreichen Sie unseren technischen Service rund um die Uhr.</p>
+    <p>Das Angebot ist <span class="gap">(56)</span> zum 31. März. Für Rückfragen stehen wir Ihnen jederzeit gern <span class="gap">(57)</span>.</p>
+    <p>Mit freundlichen Grüßen<br>C. Seifert</p>
+  </div>
+
+  <div class="q"><span class="qnum">52</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q52" value="a">a &nbsp;geben wir ab</label>
+      <label class="opt"><input type="radio" name="q52" value="b">b &nbsp;unterbreiten wir</label>
+      <label class="opt"><input type="radio" name="q52" value="c">c &nbsp;stellen wir auf</label>
+    </div>
+    <div class="sol" data-sol="52">Lösung: b – „jemandem ein Angebot unterbreiten“.</div></div>
+  <div class="q"><span class="qnum">53</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q53" value="a">a &nbsp;betrifft</label>
+      <label class="opt"><input type="radio" name="q53" value="b">b &nbsp;bezieht</label>
+      <label class="opt"><input type="radio" name="q53" value="c">c &nbsp;beläuft</label>
+    </div>
+    <div class="sol" data-sol="53">Lösung: c – „sich auf … belaufen“ = betragen.</div></div>
+  <div class="q"><span class="qnum">54</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q54" value="a">a &nbsp;nach</label>
+      <label class="opt"><input type="radio" name="q54" value="b">b &nbsp;laut</label>
+      <label class="opt"><input type="radio" name="q54" value="c">c &nbsp;zur</label>
+    </div>
+    <div class="sol" data-sol="54">Lösung: a – „nach Absprache mit …“.</div></div>
+  <div class="q"><span class="qnum">55</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q55" value="a">a &nbsp;Im Rahmen</label>
+      <label class="opt"><input type="radio" name="q55" value="b">b &nbsp;Im Falle</label>
+      <label class="opt"><input type="radio" name="q55" value="c">c &nbsp;Im Hinblick</label>
+    </div>
+    <div class="sol" data-sol="55">Lösung: b – „im Falle einer Störung“.</div></div>
+  <div class="q"><span class="qnum">56</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q56" value="a">a &nbsp;zuständig</label>
+      <label class="opt"><input type="radio" name="q56" value="b">b &nbsp;geeignet</label>
+      <label class="opt"><input type="radio" name="q56" value="c">c &nbsp;gültig</label>
+    </div>
+    <div class="sol" data-sol="56">Lösung: c – „Das Angebot ist gültig bis …“.</div></div>
+  <div class="q"><span class="qnum">57</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q57" value="a">a &nbsp;zur Verfügung</label>
+      <label class="opt"><input type="radio" name="q57" value="b">b &nbsp;zur Sprache</label>
+      <label class="opt"><input type="radio" name="q57" value="c">c &nbsp;zur Kenntnis</label>
+    </div>
+    <div class="sol" data-sol="57">Lösung: a – „jemandem zur Verfügung stehen“.</div></div>
+
+  <div class="bar">
+    <button class="act" data-check="52,53,54,55,56,57">Prüfen</button>
+    <button class="act ghost" data-show="52,53,54,55,56,57">Lösungen</button>
+    <span class="score" data-score="52,53,54,55,56,57"></span>
+  </div>
+
+  <div class="note ru"><b>Teil 2 — это устойчивые выражения делового письма.</b> Выучи как блоки:
+  <ul>
+    <li>ein Angebot <b>unterbreiten</b> / ein Angebot <b>einholen</b></li>
+    <li>der Preis <b>beläuft sich auf</b> … = <b>beträgt</b> …</li>
+    <li><b>nach</b> Absprache mit … / <b>laut</b> Vertrag / <b>gemäß</b> Vereinbarung</li>
+    <li><b>im Falle</b> einer Störung / <b>im Rahmen</b> eines Projekts / <b>im Hinblick auf</b> die Kosten</li>
+    <li>das Angebot ist <b>gültig bis</b> … / <b>zur Verfügung stehen</b></li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= HÖREN TEIL 3 ================= -->
+<section class="part" id="p6">
+<div class="card">
+  <span class="pill">20 Minuten · Hören</span>
+  <h2>Hören Teil 3 · Aufgaben 32–35</h2>
+  <p class="anw">Sie hören eine Präsentation. Dazu gibt es vier Aufgaben. Welche Lösung (a, b oder c) passt jeweils am besten?
+In der Prüfung hören Sie die Präsentation einmal. Hier: zuerst die Aufgaben lesen, dann das Transkript aufdecken.</p>
+
+  <div class="q"><span class="qnum">32</span><span class="qtext">Das neue Einarbeitungskonzept</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q32" value="a">a &nbsp;wurde von einer Beratungsfirma entwickelt.</label>
+      <label class="opt"><input type="radio" name="q32" value="b">b &nbsp;entstand nach einer Befragung neuer Mitarbeitender.</label>
+      <label class="opt"><input type="radio" name="q32" value="c">c &nbsp;gilt ab sofort in allen Abteilungen.</label>
+    </div>
+    <div class="sol" data-sol="32">Lösung: b</div></div>
+  <div class="q"><span class="qnum">33</span><span class="qtext">Neue Kolleginnen und Kollegen bekommen</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q33" value="a">a &nbsp;jede Woche eine Schulung.</label>
+      <label class="opt"><input type="radio" name="q33" value="b">b &nbsp;nach vier Wochen einen schriftlichen Test.</label>
+      <label class="opt"><input type="radio" name="q33" value="c">c &nbsp;drei Monate lang einen festen Ansprechpartner.</label>
+    </div>
+    <div class="sol" data-sol="33">Lösung: c</div></div>
+  <div class="q"><span class="qnum">34</span><span class="qtext">Die Mentorinnen und Mentoren</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q34" value="a">a &nbsp;haben dafür weniger andere Aufgaben.</label>
+      <label class="opt"><input type="radio" name="q34" value="b">b &nbsp;erhalten eine zusätzliche Bezahlung.</label>
+      <label class="opt"><input type="radio" name="q34" value="c">c &nbsp;müssen eine Führungsposition haben.</label>
+    </div>
+    <div class="sol" data-sol="34">Lösung: a</div></div>
+  <div class="q"><span class="qnum">35</span><span class="qtext">Wer mitmachen möchte,</span>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q35" value="a">a &nbsp;wendet sich an die Geschäftsführung.</label>
+      <label class="opt"><input type="radio" name="q35" value="b">b &nbsp;meldet sich bis zum Ende des Monats.</label>
+      <label class="opt"><input type="radio" name="q35" value="c">c &nbsp;nimmt zuerst an einem Test teil.</label>
+    </div>
+    <div class="sol" data-sol="35">Lösung: b</div></div>
+
+  <div class="bar">
+    <button class="act" data-check="32,33,34,35">Prüfen</button>
+    <button class="act ghost" data-show="32,33,34,35">Lösungen</button>
+    <span class="score" data-score="32,33,34,35"></span>
+  </div>
+
+  <details>
+    <summary>Transkript der Präsentation (erst nach dem Lösen aufdecken)</summary>
+    <p>Guten Morgen und herzlich willkommen. Mein Name ist Carla Winter, ich arbeite in der Personalentwicklung, und ich möchte Ihnen heute unser neues Einarbeitungskonzept vorstellen.</p>
+    <p>Der Anlass war ganz einfach: Wir haben im letzten Jahr alle Kolleginnen und Kollegen, die neu zu uns gekommen sind, nach ihren ersten Wochen gefragt. Das Ergebnis war eindeutig – fachlich fühlten sich die meisten gut betreut, aber viele wussten nicht, an wen sie sich bei kleinen Fragen wenden sollten. Genau da setzen wir an. Eine teure Beratungsfirma haben wir dafür übrigens nicht gebraucht; das Konzept ist im eigenen Haus entstanden.</p>
+    <p>Neu ist Folgendes: Jede und jeder Neue bekommt vom ersten Tag an einen festen Ansprechpartner aus dem Team – und zwar für drei Monate, nicht nur für die erste Woche. Dieser Mentor begleitet den Einstieg, erklärt Abläufe und meldet sich auch von sich aus. Schriftliche Tests oder Prüfungen wird es nicht geben.</p>
+    <p>Natürlich kostet das Zeit. Deshalb werden die Mentorinnen und Mentoren in diesen drei Monaten von anderen Aufgaben entlastet, etwa vier Stunden pro Woche. Eine zusätzliche Bezahlung ist nicht vorgesehen, und eine Führungsposition braucht man dafür auch nicht.</p>
+    <p>Wir starten im Februar zunächst in der Verwaltung, die übrigen Abteilungen folgen später im Jahr. Wer Lust hat, als Mentorin oder Mentor dabei zu sein, meldet sich bitte bis zum Ende dieses Monats bei mir oder bei seiner Teamleitung. Vielen Dank für Ihre Aufmerksamkeit.</p>
+  </details>
+
+  <div class="note ru"><b>Твоё слабое место (32–35).</b> В Hören Teil 3 ответы идут <u>по порядку</u> презентации. Перед прослушиванием подчеркни в каждом варианте одно ключевое слово (Beratungsfirma / Befragung / alle Abteilungen). Классическая ловушка: слово из неверного варианта <b>звучит в тексте</b>, но с отрицанием — «eine teure Beratungsfirma haben wir <u>nicht</u> gebraucht», «eine zusätzliche Bezahlung ist <u>nicht</u> vorgesehen». Слушай не слова, а <i>ja/nein</i> вокруг них.</div>
+</div>
+</section>
+
+<!-- ================= TELEFONNOTIZ ================= -->
+<section class="part" id="p7">
+<div class="card">
+  <span class="pill">Hören und Schreiben</span>
+  <h2>Telefonnotiz · Aufgaben 41–45</h2>
+  <p class="anw">Sie hören eine Nachricht auf dem Anrufbeantworter. Füllen Sie die Telefonnotiz aus.
+In der Prüfung hören Sie die Nachricht zweimal. Hier: Transkript erst danach aufdecken.</p>
+
+  <div class="q"><span class="qnum">41</span><span class="qtext">Grund des Anrufs</span>
+    <div style="margin-top:8px"><input class="short" type="text" placeholder="…"></div></div>
+  <div class="q"><span class="qnum">42</span><span class="qtext">Name der Anruferin</span>
+    <div style="margin-top:8px"><input class="short" type="text" placeholder="…"></div></div>
+  <div class="q"><span class="qnum">43</span><span class="qtext">Telefonnummer</span>
+    <div style="margin-top:8px"><input class="short" type="text" placeholder="…"></div></div>
+  <div class="q"><span class="qnum">44</span><span class="qtext">Weitere Informationen (Stichpunkte)</span>
+    <div style="margin-top:8px"><textarea style="min-height:120px" placeholder="– …&#10;– …&#10;– …"></textarea></div></div>
+  <div class="q"><span class="qnum">45</span><span class="qtext">Zu erledigen</span>
+    <div style="margin-top:8px"><input class="short" type="text" placeholder="…"></div></div>
+
+  <details>
+    <summary>Transkript der Nachricht</summary>
+    <p>„Guten Tag, hier spricht Krause, K-R-A-U-S-E, von der Dachstein GmbH in Leipzig. Ich rufe an wegen unserer Bestellung vom 3. November – da stimmt leider einiges nicht. Wir hatten 50 Bürostühle bestellt, geliefert wurden aber nur 35, und davon sind vier beschädigt: Die Rückenlehnen sind zerkratzt. Wir ziehen am Freitag in unsere neuen Räume um, deshalb brauchen wir die restlichen Stühle unbedingt bis Donnerstag. Bitte rufen Sie mich heute noch bis 16 Uhr zurück, am besten auf dem Handy: 0172 5530148. Vielen Dank.“</p>
+  </details>
+
+  <details>
+    <summary>Musterlösung 41–45</summary>
+    <p><b>41 Grund des Anrufs:</b> Reklamation / Beschwerde über eine unvollständige und beschädigte Lieferung</p>
+    <p><b>42 Name:</b> Frau Krause (Firma Dachstein GmbH, Leipzig)</p>
+    <p><b>43 Telefonnummer:</b> 0172 5530148 (Handy)</p>
+    <p><b>44 Weitere Informationen:</b><br>
+    – Bestellung vom 3. November: 50 Bürostühle<br>
+    – nur 35 Stühle geliefert<br>
+    – 4 Stühle beschädigt (Rückenlehnen zerkratzt)<br>
+    – restliche Stühle werden bis Donnerstag gebraucht (Umzug am Freitag)</p>
+    <p><b>45 Zu erledigen:</b> heute bis 16 Uhr zurückrufen</p>
+  </details>
+
+  <div class="note ru"><b>Твоё слабое место (41–45). Три правила:</b>
+  <ul>
+    <li><b>Пиши ключевые слова, а не предложения.</b> «Reklamation», «nur 35 statt 50 geliefert» — этого достаточно, полные фразы отнимают время.</li>
+    <li><b>44 — это 3–4 пункта,</b> не один. Обычно: что заказано / что не так / срок или условие. Если написал один пункт, балл теряется.</li>
+    <li><b>Числа и имя — при первом прослушивании.</b> Имя почти всегда диктуют по буквам, номер повторяют в конце. 45 (zu erledigen) — это последняя фраза сообщения: <i>zurückrufen, Angebot schicken, Termin bestätigen, E-Mail senden</i>.</li>
+  </ul></div>
+</div>
+</section>
+
+<!-- ================= SCHREIBEN ================= -->
+<section class="part" id="p8">
+<div class="card">
+  <span class="pill">Schreiben</span>
+  <h2>Aufgabe A · Forumsbeitrag</h2>
+  <p class="anw">In Ihrem Unternehmen soll ab dem nächsten Jahr die Vier-Tage-Woche getestet werden: Das Gehalt bleibt gleich, dafür wird an den vier Tagen jeweils zwei Stunden länger gearbeitet. Im Intranet wird darüber diskutiert.
+Schreiben Sie einen Beitrag (ca. 100 Wörter).</p>
+  <textarea placeholder="Liebe Kolleginnen und Kollegen, …"></textarea>
+
+  <details>
+    <summary>Musterlösung Forumsbeitrag</summary>
+    <p>Liebe Kolleginnen und Kollegen,</p>
+    <p>ich habe den Vorschlag zur Vier-Tage-Woche gelesen und finde ihn grundsätzlich sehr gut.</p>
+    <p>Meiner Meinung nach wäre ein freier Tag mehr wert als eine kleine Gehaltserhöhung. Ich selbst habe einen langen Arbeitsweg und würde die gewonnene Zeit für meine Familie nutzen. Außerdem glaube ich, dass wir an vier Tagen konzentrierter arbeiten würden.</p>
+    <p>Natürlich verstehe ich die Bedenken der Kolleginnen und Kollegen aus dem Kundenservice: Zehn Stunden am Stück sind anstrengend, und die Erreichbarkeit muss trotzdem gesichert sein.</p>
+    <p>Ich schlage deshalb vor, das Modell zunächst ein halbes Jahr lang in zwei Abteilungen zu testen und die Teams danach zu befragen.</p>
+    <p>Wie seht ihr das – wäre der lange Arbeitstag für euch ein Problem?</p>
+    <p>Viele Grüße<br>Dmytro</p>
+  </details>
+
+  <div class="note ru"><b>Твоя схема (держись её по пунктам):</b>
+  <ul>
+    <li><b>Anrede</b> — Liebe Kolleginnen und Kollegen,</li>
+    <li><b>Einleitung</b> — ich habe den Vorschlag … gelesen und finde ihn …</li>
+    <li><b>Meinung</b> — Meiner Meinung nach …</li>
+    <li><b>Beispiel</b> — Ich selbst … (личный пример — обязателен, без него теряешь балл)</li>
+    <li><b>Gegenseite</b> — Natürlich verstehe ich die Bedenken …</li>
+    <li><b>Vorschlag</b> — Ich schlage deshalb vor, … zu …</li>
+    <li><b>Frage</b> — Wie seht ihr das?</li>
+    <li><b>Gruß</b> — Viele Grüße</li>
+  </ul>
+  Форум — это <b>«du/ihr»-тон</b>, но без сленга. 100 слов = примерно 7–8 предложений: не пиши больше, лучше точнее.</div>
+</div>
+
+<div class="card">
+  <h2>Aufgabe B · E-Mail: Antwort auf eine Beschwerde</h2>
+  <p class="anw">Sie arbeiten bei der Firma BüroPlus. Herr Albrecht hat sich schriftlich beschwert:
+Die bestellten Konferenzstühle kamen zehn Tage später als vereinbart, zwei Stühle waren beschädigt, und die Service-Hotline war tagelang nicht erreichbar.
+Antworten Sie ihm. Gehen Sie auf alle Punkte ein: Entschuldigung und Grund, Lösung für die beschädigten Stühle, Maßnahmen für die Zukunft, weiterer Kontakt. (ca. 120 Wörter)</p>
+  <textarea placeholder="Sehr geehrter Herr Albrecht, …"></textarea>
+
+  <details>
+    <summary>Musterlösung E-Mail</summary>
+    <p><b>Betreff:</b> Ihre Beschwerde vom 8. Dezember – Bestellung Nr. 4471</p>
+    <p>Sehr geehrter Herr Albrecht,</p>
+    <p>vielen Dank für Ihre Nachricht. Es tut uns aufrichtig leid, dass Ihre Bestellung so spät und noch dazu beschädigt bei Ihnen angekommen ist.</p>
+    <p>Die Verzögerung ist auf einen Ausfall bei unserem Zulieferer zurückzuführen; die Hotline war wegen einer technischen Störung mehrere Tage nicht erreichbar. Das ist für Sie als Kunde natürlich keine Entschuldigung.</p>
+    <p>Die beiden beschädigten Stühle tauschen wir selbstverständlich kostenlos aus. Unser Fahrer bringt die Ersatzstühle am kommenden Dienstag und nimmt die beschädigten Möbel gleich wieder mit. Zusätzlich schreiben wir Ihnen 10 Prozent des Rechnungsbetrags gut.</p>
+    <p>Damit so etwas nicht noch einmal vorkommt, prüfen wir künftig jede Lieferung vor dem Versand und haben unsere Telefonanlage auf einen neuen Anbieter umgestellt.</p>
+    <p>Für Rückfragen erreichen Sie mich direkt unter 0351 4472913.</p>
+    <p>Mit freundlichen Grüßen<br>D. Majatskyj<br>Kundenservice, BüroPlus GmbH</p>
+  </details>
+
+  <div class="note ru"><b>Жёсткая схема письма-ответа на жалобу:</b>
+  <ol>
+    <li><b>Dank + Entschuldigung:</b> Vielen Dank für Ihre Nachricht. Es tut uns aufrichtig leid, dass …</li>
+    <li><b>Grund (причина):</b> Die Verzögerung ist auf … zurückzuführen / Der Grund dafür war …</li>
+    <li><b>Lösung (конкретно!):</b> Wir tauschen … kostenlos aus. Unser Fahrer bringt … am Dienstag. + компенсация: 10 Prozent gutschreiben / Rabatt / Gutschein</li>
+    <li><b>Maßnahmen (на будущее):</b> Damit so etwas nicht noch einmal vorkommt, prüfen wir künftig …</li>
+    <li><b>Kontakt + Gruß:</b> Für Rückfragen erreichen Sie mich unter … / Mit freundlichen Grüßen</li>
+  </ol>
+  Все <b>4 пункта задания</b> должны быть видны в тексте — экзаменатор ставит галочки по пунктам. Пропустил один — минус балл, даже если язык идеальный.</div>
+</div>
+</section>
+
+<!-- ================= LÖSUNGEN ================= -->
+<section class="part" id="p9">
+<div class="card">
+  <h2>Lösungsschlüssel</h2>
+  <p class="anw">Erst nach dem kompletten Durchgang ansehen.</p>
+  <h3>Lesen</h3>
+  <p><b>Teil 1:</b> 1 d · 2 a · 3 f · 4 b · 5 g &nbsp;(nicht gebraucht: c, e, h)<br>
+  <b>Teil 2:</b> 6 falsch · 7 b · 8 falsch · 9 c<br>
+  <b>Teil 3:</b> 10 d · 11 a · 12 x · 13 b &nbsp;(nicht gebraucht: c, e, f)<br>
+  <b>Teil 4:</b> 14 b · 15 a · 16 c · 17 b · 18 a</p>
+  <h3>Hören Teil 3</h3>
+  <p>32 b · 33 c · 34 a · 35 b</p>
+  <h3>Telefonnotiz</h3>
+  <p>41 Reklamation/Beschwerde (Lieferung) · 42 Krause (Dachstein GmbH) · 43 0172 5530148 ·
+  44 50 Stühle bestellt / nur 35 geliefert / 4 beschädigt / Rest bis Donnerstag (Umzug Freitag) · 45 heute bis 16 Uhr zurückrufen</p>
+  <h3>Sprachbausteine</h3>
+  <p><b>Teil 1:</b> 46 c (dass) · 47 b (damit) · 48 f (aufgrund) · 49 j (deshalb) · 50 i (falls) · 51 h (da)<br>
+  <b>Teil 2:</b> 52 b · 53 c · 54 a · 55 b · 56 c · 57 a</p>
+  <h3>Schreiben</h3>
+  <p>Musterlösungen stehen im Abschnitt „Schreiben“.</p>
+
+  <div class="note ru"><b>Как считать результат:</b> в Lesen (1–18) и Sprachbausteine (46–57) каждое задание = 1 балл. Ориентир для «bestanden»: примерно 60 % правильных в каждой части. Если в Lesen Teil 2/Teil 3 меньше половины — разбирай не ответы, а <u>почему</u> неверный вариант неверен: в B2 это всегда ограничение (nur, nicht, höchstens) или другая ситуация, а не незнакомое слово.</div>
+</div>
+</section>
+
+</div>
+
+<script>
+var KEY = {
+ 1:"d",2:"a",3:"f",4:"b",5:"g",
+ 6:"falsch",7:"b",8:"falsch",9:"c",
+ 10:"d",11:"a",12:"x",13:"b",
+ 14:"b",15:"a",16:"c",17:"b",18:"a",
+ 32:"b",33:"c",34:"a",35:"b",
+ 46:"c",47:"b",48:"f",49:"j",50:"i",51:"h",
+ 52:"b",53:"c",54:"a",55:"b",56:"c",57:"a"
+};
+
+function tabs(){
+  var bs = document.querySelectorAll('#tabs button');
+  for(var i=0;i<bs.length;i++){
+    bs[i].addEventListener('click', function(){
+      for(var j=0;j<bs.length;j++) bs[j].classList.remove('active');
+      this.classList.add('active');
+      var ps = document.querySelectorAll('section.part');
+      for(var k=0;k<ps.length;k++) ps[k].classList.remove('show');
+      document.getElementById(this.getAttribute('data-t')).classList.add('show');
+      window.scrollTo(0,0);
+    });
+  }
+}
+
+function getAnswer(n){
+  var sel = document.querySelector('select[data-q="'+n+'"]');
+  if(sel) return sel.value;
+  var r = document.querySelector('input[name="q'+n+'"]:checked');
+  return r ? r.value : "";
+}
+function rowOf(n){
+  var el = document.querySelector('select[data-q="'+n+'"]') ||
+           document.querySelector('input[name="q'+n+'"]');
+  while(el && !el.classList.contains('q')) el = el.parentNode;
+  return el;
+}
+
+function check(list, scoreEl){
+  var ok=0, total=list.length;
+  for(var i=0;i<list.length;i++){
+    var n = list[i], a = getAnswer(n), row = rowOf(n);
+    if(!row) continue;
+    row.classList.remove('row-ok','row-bad');
+    if(a === ""){ continue; }
+    if(a === KEY[n]){ row.classList.add('row-ok'); ok++; }
+    else { row.classList.add('row-bad'); }
+  }
+  var pct = Math.round(ok/total*100);
+  scoreEl.textContent = ok + " / " + total + "  (" + pct + " %)";
+  scoreEl.style.color = pct >= 60 ? "#1b7f4b" : "#b4232c";
+}
+
+function init(){
+  tabs();
+  var checks = document.querySelectorAll('button[data-check]');
+  for(var i=0;i<checks.length;i++){
+    checks[i].addEventListener('click', function(){
+      var list = this.getAttribute('data-check').split(',');
+      var scoreEl = this.parentNode.querySelector('.score');
+      check(list, scoreEl);
+    });
+  }
+  var shows = document.querySelectorAll('button[data-show]');
+  for(var i=0;i<shows.length;i++){
+    shows[i].addEventListener('click', function(){
+      var list = this.getAttribute('data-show').split(',');
+      var open = this.getAttribute('data-open') !== "1";
+      this.setAttribute('data-open', open ? "1" : "0");
+      for(var k=0;k<list.length;k++){
+        var s = document.querySelector('.sol[data-sol="'+list[k]+'"]');
+        if(s){ if(open) s.classList.add('show'); else s.classList.remove('show'); }
+      }
+      this.textContent = open ? "Lösungen ausblenden" : "Lösungen";
+    });
+  }
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
