@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>telc B2 Beruf — пробний іспит 160201</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#fff; --ink:#1c1b19; --mut:#6b6761; --line:#e2ded6;
+  --acc:#1f5c4a; --acc-s:#e8f1ee; --ok:#1d7a4f; --ok-bg:#e6f4ec;
+  --bad:#b3261e; --bad-bg:#fdeceb; --warn:#8a6100; --warn-bg:#fdf3dc;
+  --radius:12px; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#16181a;--card:#1f2225;--ink:#e9e6e1;--mut:#9b9790;--line:#32363a;
+    --acc:#6bbfa3;--acc-s:#1d2e29;--ok:#79d4a4;--ok-bg:#16291f;
+    --bad:#f08a82;--bad-bg:#2c1a19;--warn:#e8c06b;--warn-bg:#2b2416;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);padding:10px 16px 0}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:17px;margin:0 0 8px;letter-spacing:-.01em;font-weight:650}
+h1 small{font-weight:400;color:var(--mut);font-size:13px;margin-left:6px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;
+  color:var(--mut);font:inherit;font-size:14px;padding:8px 12px;cursor:pointer;border-radius:6px 6px 0 0}
+nav button:hover{color:var(--ink);background:var(--acc-s)}
+nav button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+main{max-width:900px;margin:0 auto;padding:18px 16px 80px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.sub button{background:var(--card);border:1px solid var(--line);color:var(--mut);
+  font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.sub button:hover{border-color:var(--acc);color:var(--ink)}
+.sub button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){.sub button[aria-selected=true]{color:#0d1412}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;margin:0 0 14px}
+.card h2{font-size:15px;margin:0 0 4px;font-weight:650}
+.card h3{font-size:14px;margin:16px 0 6px;font-weight:650;color:var(--acc)}
+.meta{color:var(--mut);font-size:12.5px;margin:0 0 10px}
+.txt{white-space:pre-wrap}
+.txt p{margin:0 0 9px}
+.doc{font-size:15px;line-height:1.65}
+.doc .ttl{font-weight:650}
+.doc .sub2{font-weight:600;color:var(--mut);margin-bottom:8px}
+.q{border-top:1px solid var(--line);padding:13px 0 4px}
+.q:first-child{border-top:0}
+.qh{display:flex;gap:9px;align-items:baseline;margin-bottom:8px}
+.qn{flex:0 0 auto;font:600 12px/1.5 var(--mono);color:var(--acc);
+  background:var(--acc-s);border-radius:5px;padding:1px 7px}
+.qt{flex:1}
+.opts{display:flex;flex-direction:column;gap:5px;margin-left:34px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);
+  background:transparent;border-radius:9px;padding:8px 11px;cursor:pointer;
+  font:inherit;text-align:left;color:inherit;width:100%}
+.opt:hover{border-color:var(--acc)}
+.opt .k{flex:0 0 auto;font:600 13px/1.45 var(--mono);color:var(--mut);min-width:14px}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc-s)}
+.opt[aria-pressed=true] .k{color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .k{color:var(--bad)}
+.tf{display:flex;gap:6px;margin-left:34px}
+.tf .opt{width:auto;min-width:104px;justify-content:center}
+.pool{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.pool .it{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:transparent}
+.pool .it .k{font:600 13px/1.5 var(--mono);color:var(--acc);margin-right:7px}
+.pool .it.used{opacity:.5}
+select,textarea,input[type=text]{font:inherit;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
+select.ok{border-color:var(--ok);background:var(--ok-bg)}
+select.bad{border-color:var(--bad);background:var(--bad-bg)}
+textarea{width:100%;min-height:190px;resize:vertical;line-height:1.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:8px 15px;
+  font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#0d1412}}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:500}
+.btn.sec:hover{color:var(--ink);border-color:var(--acc)}
+.score{margin-left:auto;font:600 14px/1 var(--mono);padding:8px 12px;border-radius:9px;
+  background:var(--acc-s);color:var(--acc)}
+.gap{display:inline-block;margin:1px 2px}
+.gap select{padding:2px 5px;font-size:14px;max-width:230px}
+.gapn{font:600 11px/1 var(--mono);color:var(--acc);vertical-align:super}
+details{border:1px solid var(--line);border-radius:9px;padding:0;margin:11px 0;overflow:hidden}
+details>summary{cursor:pointer;padding:9px 13px;font-size:14px;font-weight:600;
+  color:var(--acc);background:var(--acc-s);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸ ";font-size:11px}
+details[open]>summary::before{content:"▾ "}
+details .body{padding:12px 14px}
+.note{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;
+  padding:9px 12px;font-size:13.5px;margin:10px 0;color:var(--ink)}
+.timer{display:flex;gap:7px;align-items:center;font:600 15px/1 var(--mono);
+  background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 10px}
+.timer.run{border-color:var(--acc);color:var(--acc)}
+.timer.out{border-color:var(--bad);color:var(--bad)}
+.timer button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px;padding:2px 5px;font-family:inherit}
+.timer button:hover{color:var(--acc)}
+.fb{margin-left:34px;margin-top:7px;font-size:13.5px;padding:7px 11px;border-radius:8px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.unk{background:var(--warn-bg);color:var(--warn)}
+ul.clean{margin:5px 0 0;padding-left:20px}
+ul.clean li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;
+  cursor:pointer;background:transparent;color:inherit;font-family:inherit}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0d1412}}
+.wc{font:12.5px var(--mono);color:var(--mut)}
+.hid{display:none!important}
+/* --- vocabulary marking --- */
+.ms{-webkit-tap-highlight-color:transparent}
+.ms ::selection,.ms::selection{background:#ffd9d6;color:#000}
+mark.vw{background:transparent;color:var(--bad);font-weight:600;
+  border-bottom:2px solid var(--bad);border-radius:0;padding:0;cursor:pointer}
+.vdock{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;flex-direction:column;
+  align-items:flex-end;gap:8px;max-width:min(380px,calc(100vw - 28px))}
+.vbtn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 2px 10px rgba(0,0,0,.14);padding:9px 15px;font:inherit;font-size:14px;
+  font-weight:600;cursor:pointer;display:flex;gap:7px;align-items:center}
+.vbtn:hover{border-color:var(--bad)}
+.vbtn .n{font:600 12px/1.4 var(--mono);background:var(--bad);color:#fff;border-radius:999px;
+  min-width:20px;text-align:center;padding:1px 6px}
+.vpanel{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 6px 26px rgba(0,0,0,.2);width:min(380px,calc(100vw - 28px));
+  max-height:min(62vh,540px);display:flex;flex-direction:column;overflow:hidden}
+.vpanel .vh{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line)}
+.vpanel .vh b{font-size:14px;flex:1}
+.vpanel .vh button{background:none;border:0;color:var(--mut);font:inherit;font-size:17px;cursor:pointer;padding:0 4px}
+.vpanel .vhint{padding:9px 13px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.vlist{overflow:auto;padding:4px 0;flex:1}
+.vitem{display:flex;gap:8px;align-items:baseline;padding:7px 13px;border-bottom:1px solid var(--line)}
+.vitem:last-child{border-bottom:0}
+.vitem .w{color:var(--bad);font-weight:600;font-size:14.5px}
+.vitem .c{flex:1;color:var(--mut);font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.vitem .x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px;padding:0 2px;line-height:1}
+.vitem .x:hover{color:var(--bad)}
+.vfoot{display:flex;flex-wrap:wrap;gap:6px;padding:10px 13px;border-top:1px solid var(--line)}
+.vfoot button{background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink);
+  font:inherit;font-size:12.5px;padding:6px 10px;cursor:pointer}
+.vfoot button:hover{border-color:var(--acc);color:var(--acc)}
+.vfoot button.danger:hover{border-color:var(--bad);color:var(--bad)}
+.vempty{padding:18px 13px;color:var(--mut);font-size:13px;text-align:center}
+.done{color:var(--ok);font-weight:700;margin-left:4px}
+.sub button[aria-selected=true] .done{color:#fff}
+@media (prefers-color-scheme:dark){.sub button[aria-selected=true] .done{color:#0d1412}
+  .ms ::selection,.ms::selection{background:#6b2b26;color:#fff}}
+a{color:var(--acc)}
+table.pts{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+table.pts th,table.pts td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+table.pts th{color:var(--mut);font-weight:600}
+@media (max-width:560px){
+  main{padding:14px 12px 70px} .card{padding:13px 14px}
+  .opts,.tf,.fb{margin-left:0} h1{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Пробний іспит · тест 160201 / 160221<small id="srcinfo"></small></h1>
+  <nav id="nav"></nav>
+</div></header>
+<main id="main"></main>
+
+<div class="vdock">
+  <div class="vpanel hid" id="vpanel">
+    <div class="vh"><b>Мої слова</b><button id="vclose" title="Згорнути">×</button></div>
+    <div class="vhint">Двічі клацніть слово в німецькому тексті — воно стане червоним. Або виділіть кілька слів мишею.</div>
+    <div class="vlist" id="vlist"></div>
+    <div class="vfoot">
+      <button id="vcopy">Копіювати слова</button>
+      <button id="vcopyc">З контекстом</button>
+      <button id="vadd" title="Додати те, що зараз виділено">Додати виділене</button>
+      <button id="vclear" class="danger">Очистити</button>
+    </div>
+  </div>
+  <button class="vbtn" id="vtoggle" title="Словник виділених слів">📕 Слова <span class="n" id="vcount">0</span></button>
+</div>
+
+<script id="data" type="application/json">{"code":"160201 / 160221","variant":"Варіант №8","source":"Alle Information от 08.12.26","lesen1":{"page":18,"questions":[{"n":1,"text":"Barbara braucht beruflich Grundkenntnisse in Spanisch.","answer":"f","unsure":false},{"n":2,"text":"Frank denkt, dass sein Gehalt nicht branchenüblich ist.","answer":"d","unsure":false},{"n":3,"text":"Petra fühlt sich am Arbeitsplatz gemobbt.","answer":"g","unsure":false},{"n":4,"text":"Sandra möchte im Ausland berufliche Erfahrungen sammeln.","answer":"h","unsure":false},{"n":5,"text":"Felix möchte sich beruflich verändern.","answer":"b","unsure":false}],"options":[{"key":"a","title":"Internationale Fachkräfte gesucht","body":"Im Ausland zu arbeiten, kann eine hervorragende Chance für Menschen in aller Welt sein. Erfahren Sie als Arbeitgeber, mit welchen Strategien Sie dringend benötigte Arbeitskräfte aus dem Ausland für sich gewinnen, um Ihr Unternehmen wettbewerbsfähiger zu machen."},{"key":"b","title":"Auf zu neuen Ufern!","body":"Im Job ist es nie zu spät, mit etwas Neuem zu beginnen, um sich weiterzuentwickeln. Manchmal fehlen nur ein bisschen Mut und Unterstützung. Oder man weiß erst gar nicht, welche Möglichkeiten es gibt. Eine gute Beratung ist darum wichtig. Wo Sie die bekommen, erfahren Sie hier."},{"key":"c","title":"Zufriedene Mitarbeiter","body":"Viele Firmen überlegen, wie sie ihren Angestellten das Arbeitsleben abwechslungsreicher gestalten können. Manche schicken ihre Mitarbeitenden auf Dienstreisen ins Ausland, andere finanzieren ihnen Sprachkurse oder verteilen großzügig Prämien. Was noch möglich ist und wie sich das steuerlich auswirkt, erklärt der Steuerberater Michael Hahne."},{"key":"d","title":"Dschungel in der Arbeitswelt","body":"Wie viel Urlaub steht einem zu? Wie viel sollte man in seinem Beruf verdienen? Wie viele Stunden arbeitet man üblicherweise? Bekommt man einen Zuschuss für Sprachkurse? Mit vielen gesetzlichen Dingen muss man sich auskennen, wenn man im Arbeitsleben steht. Die wichtigsten Informationen finden Sie hier zusammengefasst."},{"key":"e","title":"Chefsache","body":"Ein erfolgreiches Unternehmen gibt es nur mit einem motivierten Team. Aber wie motiviert man seine Mitarbeiter? Hören Sie ihnen aufmerksam zu! Kontrollieren Sie nicht jeden Arbeitsschritt, sondern delegieren Sie! Nehmen Sie Mobbing ernst! Zahlen Sie faire Gehälter! Diese und noch viele andere Ratschläge lesen Sie hier."},{"key":"f","title":"Vielseitig qualifiziert!","body":"Von Arbeitnehmer*innen wird immer mehr verlangt. Nicht nur die aktuellen fachlichen Kenntnisse und die souveräne Arbeit mit dem PC sind eine Selbstverständlichkeit, sondern auch die sprachlichen Kompetenzen werden immer wichtiger. Hier findet jeder den richtigen Kurs für sich, von Englisch über Japanisch bis Suaheli."},{"key":"g","title":"Lassen Sie sich von Kolleg*innen den Arbeitsalltag nicht schwermachen","body":"Sie erfahren von der Sitzung zuletzt? In der Kantine sitzen Sie allein? Es passiert immer häufiger in deutschen Unternehmen, dass manche Kollegen anderen das Leben aus unklaren Gründen schwermachen. Lesen Sie in diesem Ratgeber, wo Sie Hilfe bekommen können."},{"key":"h","title":"Den Horizont erweitern","body":"Manche zieht die Liebe in ein anderes Land. Andere sehen dort interessantere berufliche Möglichkeiten. Manchmal ist das die reine Abenteuerlust. Auslandsaufenthalte können"}]},"lesen2":[{"page":24,"title":"Text 1 — Firmenorganigramm","heading":"Willkommensmappe für neue Mitarbeiterinnen und Mitarbeiter","sub":"Firmenorganigramm","body":["Für Sie als neue Mitarbeiterin / neuer Mitarbeiter in unserem Traditionsunternehmen ist es wichtig zu wissen, wie das Unternehmen aufgebaut ist, d. h. welche Abteilungen es gibt, wer wofür verantwortlich ist und an wen Sie sich mit Ihren Fragen wenden können. Dafür wollen wir Ihnen im Folgenden Orientierung geben und hoffen, Ihnen den Einstieg in unser Unternehmen mit diesem Organigramm zu erleichtern.","Das Dach unseres Unternehmens bildet die Geschäftsleitung. Hier laufen alle Fäden zusammen.","Die nächste Ebene umfasst unsere Bereiche Produktion, Vertrieb und Personalwesen. In der Personalabteilung wenden Sie sich an Ihrem ersten Arbeitstag an Frau Müller. Von ihr erhalten Sie Ihren Mitarbeiterausweis, die für Sie notwendigen Schlüssel und die Arbeitskleidung. Für Urlaubsangelegenheiten steht Ihnen Herr Scholz zur Verfügung. Gehaltsfragen können Sie mit Herr Kleinschmidt besprechen. Sollten Sie eine Dienstreise unternommen haben, rechnen Sie die entstandenen Kosten mit Herrn Friedrich ab."],"questions":[{"n":6,"text":"Den neuen Mitarbeitenden wird die Organisationsstruktur des Unternehmens vorgestellt.","kind":"tf","answer":"richtig","options":[]},{"n":7,"text":"In der Personalabteilung","kind":"mc","answer":"a","options":[{"key":"a","text":"bekommen die Mitarbeitenden ihre Ausstattung."},{"key":"b","text":"bezahlt man die Arbeitskleidung."},{"key":"c","text":"bucht man Dienstreisen."}]}]},{"page":25,"title":"Text 2 — Arbeitsunfälle","heading":"Willkommensmappe für neue Mitarbeiterinnen und Mitarbeiter","sub":"Arbeitsunfälle","body":["Arbeitsunfälle sind Unfälle, die Beschäftigte bei der Ausübung ihrer Arbeit oder einer Dienstreise erleiden. Es muss also ein ursächlicher Zusammenhang mit der beruflichen Tätigkeit bestehen.","Nach einem Arbeitsunfall müssen Beschäftigte ihren Arbeitgeber umgehend über den Unfall in Kenntnis setzen und sich ggf. in Behandlung begeben. Außerdem ist, sobald es der Gesundheitszustand des Geschädigten zulässt, ein detaillierter Unfallbericht zu verfassen und der Personalabteilung vorzulegen.","Im Falle einer Arbeitsunfähigkeit nach einem Arbeitsunfall erhalten Arbeitnehmende für sechs Wochen eine Lohnfortzahlung vom Arbeitgeber, danach übernimmt die Berufsgenossenschaft (BG), zahlt u. a. Verletztengeld in Höhe von 80 Prozent des Bruttogehalts und kommt ggf. auch für weitere Kosten auf.","Zu Arbeitsunfällen zählen auch Wegeunfälle, also Unfälle, die sich auf dem direkten Weg zwischen dem Wohngebäude und der Arbeitsstätte ereignen. Dieser Weg beginnt vor der eigenen Haustür und endet, sobald die Arbeitnehmenden das Unternehmen erreicht haben. Dabei sind bestimmte notwendige Umwege mitversichert, wie etwa der Weg zur Kita, Umleitungen oder im Falle von Fahrgemeinschaften, unabhängig davon, mit welchen Verkehrsmitteln man sich fortbewegt.","Der Versicherungsschutz umfasst ausschließlich Personenschäden; Sachschäden, wie z. B. Schäden am Fahrzeug, sind hierbei nicht mitversichert. Die BG übernimmt in diesem Fall z. B. die Behandlungskosten sowie ggf. Krankenpflege oder medizinische Rehabilitation.","Старый вариант ответов до 08.2024."],"questions":[{"n":8,"text":"Im Falle eines Arbeitsunfalls muss man sofort einen Bericht beim Arbeitgeber einreichen.","kind":"tf","answer":"falsch","options":[]},{"n":9,"text":"Nach einem Arbeitsunfall","kind":"mc","answer":"b","options":[{"key":"a","text":"bezahlt die Berufsgenossenschaft sofort Verletztengeld."},{"key":"b","text":"erhalten Arbeitnehmer sechs Wochen volles Gehalt."},{"key":"c","text":"trägt der Arbeitgeber die Kosten für die medizinische Versorgung."}]}]}],"lesen3":{"page":42,"questions":[{"n":10,"name":"Natalja","answer":"b","unsure":false,"text":"Wir werden Eltern und wollen beide die bezahlte Elternzeit nehmen. Eine Freundin meinte, dass wir insgesamt ein Jahr zu Hause bleiben können. Ein anderer Bekannter sagte, man könne sein Kind bis zu drei Jahre zu Hause betreuen. Was stimmt?"},{"n":11,"name":"Katrin","answer":"f","unsure":false,"text":"Ich bin im vierten Monat schwanger. Mein Chef will, dass ich notfalls auch mal eine Spätschicht übernehme. Die geht bis 21:00 Uhr. Soviel ich weiß, ist das gar nicht erlaubt, oder? Außerdem bin ich abends immer sehr müde."},{"n":12,"name":"Giovanni","answer":"x","unsure":false,"text":"Wir sind Auszubildende und bekommen bald ein Kind. Erst nach der Ausbildung wollen wir in Elternzeit gehen. Bis dahin könnte die Oma auf unser Kind aufpassen. Unser Betrieb wäre einverstanden. Weiß jemand, ob man die Elternzeit später beginnen darf?"},{"n":13,"name":"Sandra","answer":"d","unsure":false,"text":"Nach der Geburt bekomme ich Elterngeld. Finanziell mache ich mir keine Sorgen. Aber ich will beruflich den Anschluss nicht verlieren. Nur mit dem Kind zu Hause zu bleiben, ist nicht mein Ding. Kann man Elterngeld bekommen und gleichzeitig arbeiten?"}],"comments":[{"key":"a","author":"Mario","text":"Warte erst einmal ab, wie sich alles mit dem Kind entwickelt. Ich würde die Zeit nach der Geburt nicht mit Arbeit verplanen. Es ist nämlich eine große Umstellung. Wenn du dann später „Langeweile“ haben solltest, kannst du immer noch überlegen, arbeiten zu gehen."},{"key":"b","author":"Johann","text":"Beides ist nicht ganz falsch - nach der Geburt des Kindes hat man bis zu drei Jahre Anspruch auf Freistellung von der Arbeit. 14 Monate erhält das Paar Elterngeld. Sowohl die bezahlte als auch die nicht bezahlte Zeit der Betreuung können die Eltern frei untereinander aufteilen."},{"key":"c","author":"Hanna","text":"Elterngeld erhält man von der Elterngeldstelle. Die Höhe hängt davon ab, wie viel man vorher verdient hat. Vater und Mutter können die bezahlte Elternzeit von 14 Monaten untereinander aufteilen, wie es ihnen am besten passt. Allerdings ist die Frau die ersten acht Wochen im Mutterschutz."},{"key":"d","author":"Angela","text":"Wenn du schon länger als sechs Monate bei einer Firma beschäftigt bist, kannst du beantragen, auch während der Elternzeit ein bisschen zu arbeiten. Du darfst dann allerdings nicht mehr als 30 Stunden pro Woche tätig sein. Der Betrieb kann den Antrag aber auch ablehnen."},{"key":"e","author":"Lars","text":"lässt, bis sechs Wochen vor der Geburt arbeiten. Dann beginnt der Mutterschutz. Dieser gilt auch noch für acht Wochen nach der Geburt. Im Anschluss folgt die Elternzeit. Aber dafür gibt es wieder andere Regelungen."},{"key":"f","author":"Petra","text":"22 Uhr beschäftigen. Zwischen 20 und 22 Uhr kann man als Schwangere nur auf eigenen Wunsch arbeiten, der Arbeitgeber darf das nicht anordnen. Insgesamt darf eine Schwangere aber eine tägliche Arbeitszeit von 8,5 Stunden nicht überschreiten."}]},"lesen4":{"page":61,"body":["(Marketingmaßnahmen, Einführung Jobticket)","Sitzungsraum: 112, Ort: Ludwigstr. 23, 79342 Herbolzen","Anwesende: Jan Schneider (JS, Geschäftsleitung), Sabine Faust (SF, Leiterin Marketing), Paul Mayer (PM, Leiter Produktion), Tim Janzen (TJ, Leiter Vertrieb), Chiara Reich (CR, Leiterin IT), Simon Zitzmann (SZ, Leiter Personal), Mona Seil(MS, Leiterin Controlling)","Sitzungsleitung: Jan Schneider, Protokollant: Simon Zitzmann","Tagesordnungspunkte:","1. Begrüßung und Genehmigung der Tagesordnungspunkte","2. Marketingmaßnahmen","3. Berichte","4. Erweiterte Überstundenregelung","5. Einführung Jobticket","6. Sonstiges","TOP 1 Begrüßung und Genehmigung der Tagesordnungspunkte","JS begrüßt die Abteilungsleitungen zur heutigen Sitzung, die daraufhin pünktlich eröffnet wird. Anschließend bittet er um die Genehmigung der Tagesordnungspunkte. Nach Handzeichen wird die Tagesordnung ohne Ergänzungen und Änderungen einstimmig genehmigt. Als nächster Besprechungstermin wird der","25.06. vor der großen Sommerpause einstimmig festgelegt.","TOP 2 Marketingmaßnahmen","Nach dem im letzten Quartal von MS und TJ festgestellten Absatzrückgang wurden bereits auf der letzten Sitzung neue Verkaufsstrategien beschlossen. Hierzu wurde von der Geschäftsleitung ein Budget von 350.000 Euro freigegeben. SF berichtet, dass schon im Vorfeld neue Zielgruppen beleuchtet wurden, insbesondere die Gruppe der Berufseinsteiger und Hochschulabsolventen, also die Altersgruppe 17 bis 25 Jahre. Im Vergleich dazu lag der Fokus bisher auf Verbraucher im Alter von 30 bis 50 Jahren.","Zunächst wurde eine Social-Media-Agenturbeauftragt, um gezielt neue Endverbraucher anzusprechen.","Hierzu liegen auch schon erste Ergebnisse vor, die zeigen, dass das Interesse die Aufmerksamkeit um 38% gestiegen sind. Infolgedessen stieg der Umsatz um 18 % im Vergleich zum Vorjahr. JS zeigt sich mit dieser ersten Entwicklung zufrieden und erwartet einen weiteren positiven Trend. Für das nächste Quartal ist geplant, positive Kundenreaktionen im Internet hochzuladen. SF betont, dass gerade in diesem Bereich die Zukunft liegt und regelmäßige Neuerungen erwartet werden können. Deshalb wird sie in den kommenden Sitzungen regelmäßig neue Konzepte präsentieren.","TOP 3 Berichte","SZ berichtet darüber, dass die Mitarbeitenden in der Produktion seit dem Einbau der neuen Maschinen gehäuft über eine enorme Lärmbelastung klagen würden. Hier bestehe dringender Handlungsbedarf, da im anderen Fall eine Überprüfung durch die Behörden erfolgen konnte. PM wird mit der Herstellerfirma dieser Anlagen Kontakt aufnehmen, um dieses Problem zu klären. Bis zur Lösung sollten Gehörschützer benutzt werden.","TOP 4 Erweiterte Überstundenregelung","JS teilt einen Vorschlag der Geschäftsleitung hinsichtlich einer erweiterten Überstundenregelung mit.","Aufgrund einer sich ständig ändernden Auftragslage kommt es vor, dass den Mitarbeitenden immer mehr Überstunden zugemutet werden. Die bisherige Regelung, dass bis zehn Stunden Mehrarbeit im Monat bezahlt werden, bleibt bestehen. Die Stunden darüber hinaus werden weiterhin als Freizeitausgleich gewährt. Neu kommt hinzu, dass ab dem kommenden Jahr für jeweils 100 geleistete Überstunden jährlich ein Urlaubstag zusätzlich gegeben wird. SZ wird diese Maßnahme in der nächsten Betriebsratssitzung zur Prüfung und Genehmigung vorlegen.","TOP 5 Einführung Jobticket","Da in der Vergangenheit die Situation auf unseren Firmenparkplätzen sehr angespannt war, nahm die Firma Kontakt zum örtlichen öffentlichen Personennahverkehr auf, um die Einführung von Jobtickets für die Mitarbeitenden möglich zu machen. Viele Mitarbeitende hatten zuvor diesen Wunsch geäußert. SZ teilt mit, dass die Verhandlungen kurz vor dem Abschluss stehen. Wer Interesse an diesem günstigen Ticket hat, sollte sich per Mail oder persönlich in der Personalabteilung dafür anmelden. Die Abteilungsleiter übernehmen es, Ihre Abteilungen zu informieren.","TOP 6","Unser Unternehmen und das Fitnesscenter fit und fun, das sich in der unmittelbaren Nähe unserer Firma befindet, haben gemeinsam ein Angebot für unsere Mitarbeiter erarbeitet. Wenn man seine Betriebszugehörigkeit nachweist, kann man einen Vertrag zu besonders günstigen Konditionen abschließen. SZ schlägt vor, man könnte dort zu einem späteren Zeitpunkt sogar ein Sportfest für die Abteilungen durchführen. Diesen Vorschlag begrüßt JS."],"questions":[{"n":14,"text":"Die Besprechung","options":[{"key":"a","text":"beginnt zur festgelegten Uhrzeit."},{"key":"b","text":"soll auf den 25.06. verlegt werden."},{"key":"c","text":"wird durch Änderungen ergänzt."}],"answer":"a"},{"n":15,"text":"Die Umsatzsteigerung","options":[{"key":"a","text":"beträgt 350.000 Euro."},{"key":"b","text":"liegt bei 38 %."},{"key":"c","text":"wird sich fortsetzen."}],"answer":"c"},{"n":16,"text":"Die Überstundenregelung","options":[{"key":"a","text":"bleibt genauso bestehen."},{"key":"b","text":"erhält eine Ergänzung."},{"key":"c","text":"gilt ab 100 Überstunden."}],"answer":"b"},{"n":17,"text":"Das Jobticket","options":[{"key":"a","text":"ist eine preislich unattraktive Variante."},{"key":"b","text":"können die Mitarbeiter beim ÖPNV kaufen."},{"key":"c","text":"soll den Arbeitsweg stressfreier machen."}],"answer":"c"},{"n":18,"text":"Sportliche Aktivitäten","options":[{"key":"a","text":"finden in dem Unternehmen statt."},{"key":"b","text":"sollen in den Abteilungen stattfinden."},{"key":"c","text":"werden von der Firma gefördert."}],"answer":"c"}]},"beschwerde":{"page":76,"topic":"Die mangelhafte Lieferung","questions":[{"n":19,"text":"Herr Schramm","options":[{"key":"a","text":"bemängelt Qualität und Menge der Lieferung."},{"key":"b","text":"fand die gesamte Lieferung beschädigt vor."},{"key":"c","text":"verlangt wegen der Lieferungsverzögerung einen Rabatt."}],"answer":"a"},{"n":20,"text":"Die Nachlieferung","options":[{"key":"a","text":"bezahlt der Kunde."},{"key":"b","text":"kommt im Sommer."},{"key":"c","text":"umfasst 50 T-Shirts."}],"answer":"c"}],"task":["Hallo ,","mich erreichte die untenstehende E-Mail. Bitte kümmern Sie sich darum und antworten Sie dem Kunden höflich.","Entschuldigen Sie sich für die verschmutzte Ware. Der geforderte Rabatt von 60% ist unverschämt. Bieten Sie ihm eine andere Lösung an. Die Nachlieferung der T-Shirts ist leider wegen unserer Mitarbeitersituation erst bis zum","12.05. möglich. Erklären Sie den Grund.","Vielen Dank","Siegfried Mayer","Teamleiter","Sehr geehrter Herr Mayer,","leider müssen wir Ihnen mitteilen, dass Ihre Lieferung nicht zu unserer Zufriedenheit ausgefallen ist. Wir müssen zwei Punkte beanstanden. Erstens wurden die Verpackungen der Hosen (Größe M und L) beim Transport beschädigt, sodass der Inhalt verschmutzt ist. In diesem Zustand können wir die Waren auf keinen Fall in den regulären Verkauf geben, sondern sie nur mit einem Rabatt anbieten. Wir halten daher einen Preisnachlass von 60% für angemessen. Des Weiteren teilen wir Ihnen mit, dass von den T-Shirts mit Aufdruck statt der bezahlten 100 Stück nur die Hälfte geliefert wurde. Wegen der beginnenden Sommersaison bitten wir um schnellstmögliche Nachlieferung der fehlenden Stückzahl auf Ihre Kosten spätestens bis zum 10.05. Wir hoffen, dass sich derartige Vorkommnisse in Zukunft vermeiden lassen, und bitten um prompte Erledigung.","Mit freundlichen Grüßen","Matthias Schramm"],"prompt":"Nummer 21 Schreiben Sie eine E-Mail an den Kunden.","muster":["Вариант 1","Sehr geehrter Herr Schramm,","vielen Dank für Ihre E-Mail, in der Sie uns darüber informieren, dass Sie mit der gelieferten Ware nicht zufrieden sind. Wir entschuldigen uns für die verschmutzten Hosen, können Ihnen aber keinen Preisnachlass in Höhe von 60 Prozent geben. Bitte schicken Sie uns die Hosen zurück. Wir werden Ihnen die Hosen in Größe M und L erneut in einwandfreier Qualität schicken.","Aufgrund eines hohen Krankenstandes in unserer Firma ist die Nachlieferung der T-Shirts erst zum 12.05. möglich. Ich hoffe, dass Sie damit einverstanden sind. Bitte lassen Sie uns wissen, ob Sie mit unserem Vorschlag einverstanden sind.","Mit freundlichen Grüßen","Вариант 2","Sehr geehrter Herr Schramm,","vielen Dank für Ihre E-Mail und für die Hinweise zu unserer letzten Lieferung. Wir bedauern die Unannehmlichkeiten und entschuldigen uns für die verschmutzten Waren sowie die unvollständige Lieferung.","Zu den beschädigten Hosen bieten wir Ihnen einen Preisnachlass von 20 % an. Alternativ können Sie uns die Artikel zurücksenden, und wir liefern Ersatz. Der von Ihnen vorgeschlagene Nachlass von 60 % ist leider nicht möglich.","Die fehlenden T-Shirts werden wir schnellstmöglich nachliefern, jedoch ist dies aufgrund unserer aktuellen Personalsituation erst bis zum 12.05. realisierbar. Die zusätzlichen Versandkosten übernehmen selbstverständlich wir. Wir entschuldigen uns nochmals und danken Ihnen für Ihr Verständnis. Sollten Sie weitere Fragen haben, stehen wir Ihnen gerne zur Verfügung.","Mit freundlichen Grüßen"]},"sb1":{"page":85,"topic":"Kündigung","gaptext":"Sehr geehrte Damen und Herren,\nmit [[46]] Schreiben kündige ich form- und fristgerecht meinen Arbeitsvertrag zum\n31.12.20xx. Ich habe mir diese Entscheidung nicht leichtgemacht, [[47]] ich sehr gerne bei der MillerFood GmbH gearbeitet habe.\n[[48]] leider sehe ich hier im Unternehmen keine Möglichkeiten, mich weiterzuentwickeln, und habe mich deshalb dazu entschlossen, eine Stelle in einem größeren Unternehmen anzunehmen.\nMir stehen noch vier Tage Resturlaub [[49]]. Da in unserer Abteilung kurz vor dem Jahresende sehr viel zu tun ist, würde ich vorschlagen, dass Sie mir diese Tage auszahlen und ich noch bis zum Jahresende arbeite.\nSollte das nicht möglich sein, ist mein letzter Arbeitstag der 23.12.20xx, da [[50]] 31.12.20xx auf einen Samstag fällt. Ich bitte um eine schriftliche Bestätigung über den Erhalt meiner Kündigung und den Bescheid, [[51]] wir mit den restlichen Urlaubstagen verfahren sollen.\nIch bedanke mich für die Zusammenarbeit!\nMit freundlichen Grüßen\nMarkus Stein","gaps":{"46":{"letter":"g","word":"diesem"},"47":{"letter":"c","word":"da"},"48":{"letter":"a","word":"Aber/Doch"},"49":{"letter":"j","word":"zu"},"50":{"letter":"f","word":"der"},"51":{"letter":"i","word":"wie"}},"options":[{"key":"a","text":"ABER/DOCH"},{"key":"b","text":"Auf"},{"key":"c","text":"DA"},{"key":"d","text":"Den"},{"key":"e","text":"Dennoch"},{"key":"f","text":"DER"},{"key":"g","text":"DIESEM"},{"key":"h","text":"Wenn"},{"key":"i","text":"WIE"},{"key":"j","text":"ZU"}]},"sb2":{"page":95,"topic":"Beschwerde — verspätete Lieferung","gaptext":"Sehr geehrter Herr Vogel,\nwie Sie uns in [[52]] vom 08.08.20xx mitteilten, sollten wir unsere\nbestellte Ware bis zum 20.08.20xx erhalten. Leider ist sie bis heute nicht bei uns eingetroffen.\nDas hat uns sehr überrascht, da die Zusammenarbeit mit Ihrer Firma bisher immer [[53]] hat.\nWir hatten unserem Kunden die Fertigstellung des Büros bis Ende August zugesagt und können\n[[54]] nun nicht halten, was uns sehr ärgert.\nDeshalb bitten wir Sie, uns umgehend darüber zu informieren, wann die Möbelstücke definitiv geliefert werden, damit wir unserem Kunden eine [[55]] machen können.\nZusätzlich möchten wir darauf hinweisen, dass wir unserem Kunden [[56]] einen Rabatt von 10% gewähren. Diesen Betrag werden wir von Ihrer [[57]].\nMit freundlichen Grüßen\nJogi Paulsen","gaps":{"52":{"letter":"a","text":"Ihrer Auftragsbestätigung"},"53":{"letter":"c","text":"problemlos funktioniert"},"54":{"letter":"a","text":"dieses Versprechen"},"55":{"letter":"c","text":"verbindliche Auskunft"},"56":{"letter":"a","text":"aufgrund des Zeitverzugs"},"57":{"letter":"c","text":"Rechnungssumme abziehen"}},"questions":[{"n":52,"options":[{"key":"a","text":"Ihrer Auftragsbestätigung"},{"key":"b","text":""},{"key":"c","text":""}],"answer":"a"},{"n":53,"options":[{"key":"a","text":""},{"key":"b","text":""},{"key":"c","text":"problemlos funktioniert"}],"answer":"c"},{"n":54,"options":[{"key":"a","text":"dieses Versprechen"},{"key":"b","text":""},{"key":"c","text":""}],"answer":"a"},{"n":55,"options":[{"key":"a","text":""},{"key":"b","text":""},{"key":"c","text":"verbindliche Auskunft"}],"answer":"c"},{"n":56,"options":[{"key":"a","text":"aufgrund des Zeitverzugs"},{"key":"b","text":""},{"key":"c","text":""}],"answer":"a"},{"n":57,"options":[{"key":"a","text":""},{"key":"b","text":""},{"key":"c","text":"Rechnungssumme abziehen"}],"answer":"c"}]},"telefonnotiz":{"page":117,"kind":"Beschwerde","topic":"Wein und Saft","blocks":[{"transcript":["Guten Tag, hier ist Frau Günter. …. Leider mussten wir feststellen, dass statt der 40 Kisten Rotwein nur 30 Kisten angekommen sind . … Wir haben statt 10 Kisten Weißwein 20 bekommen . …. Aber vom roten müssen Sie schnell nachliefern. … Vom Saft sind zwei Flaschen kaputt gegangen. Bitte schicken Sie uns doch eine neue Rechnung für alles . Bitte rufen Sie doch zurück. Mein Name ist Günter, G-Ü-N-T-E-R. Meine Telefonnummer lautet 0135 821 764 9 . Vielen Dank. Auf Wiederhören."],"links":[],"notiz":{"Name":"Günter","Telefonnummer":"0135 821 764 9","Weitere Informationen":["statt der 40 Kisten Rotwein nur 30 Kisten angekommen sind","statt 10 Kisten Weißwein 20 Kisten bekommen haben","vom roten schnell nachliefern","vom Saft sind zwei Flaschen kaputt gegangen","eine neue Rechnung für alles"],"Zu erledigen":"Zurückrufen und vom roten schnell nachliefern."}},{"transcript":["Guten Tag, hier ist Herr Guenther. …. Leider mussten wir feststellen, dass statt der 30 Kartons Rotwein nur 25 Kartons angekommen sind. … Wir haben statt 15 Kartons Weißwein 30 bekommen. …. Aber vom roten müssen Sie schnell nachliefern. … vom Saft sind zwei Flaschen kaputt gegangen. Bitte rufen Sie doch zurück. Mein Name ist Guenther, G-U-E-N-T-H-E-R. Meine Telefonnummer lautet 0135 821 76","49 . Vielen Dank. Auf Wiederhören."],"links":["https://telegram.me/B2_C2_Deutsch/65534/246297","https://telegram.me/B2_C2_Deutsch/65534/264477"],"notiz":{"Name":"Guenther","Telefonnummer":"0135 821 76 49","Weitere Informationen":["statt der 30 Kartons Rotwein nur 25 Kartons angekommen sind","statt 15 Kartons Weißwein 30 Kartons bekommen haben","vom roten schnell nachliefern","vom Saft sind zwei Flaschen kaputt gegangen"],"Zu erledigen":"Zurückrufen und vom roten schnell nachliefern. 15 Übungen Hören+Lösungen+Hörtexte : 117"}}]},"hoeren":[{"teil":1,"page":135,"intro":"","transcript":["– 100%","Nummer 22 und 23","Chef: Guten Morgen, Jana. Schön, dass du da bist. Bevor du heute anfängst, möchte ich dir noch ein paar wichtige Dinge zur Arbeit in der Produktion erklären.","Jana: Guten Morgen. Ja, gerne. Ich bin ja noch neu hier und möchte nichts falsch machen.","Chef: Das ist gut. Also, das Wichtigste zuerst: die Schutzausrüstung. Wir haben hier in der Firma strenge Sicherheitsvorschriften.","Jana: Ja, davon habe ich schon gehört. Welche Ausrüstung bekomme ich denn?","Chef: Jeder Mitarbeiter bekommt von uns Schutzanzüge, Handschuhe und Sicherheitsschuhe. Die werden alle zwei Jahre neu gestellt.","Jana: Alle zwei Jahre? Das ist ja nicht so oft.","Chef: Ja, aber die Qualität ist sehr gut. Du musst die Ausrüstung aber nicht überall in der Produktion tragen. In manchen Bereichen, wo keine schweren Maschinen stehen, ist sie nicht vorgeschrieben. Aber in der Montagehalle und im Lager ist sie Pflicht. Das ist wichtig für deine Sicherheit.","Jana: Verstehe. Also, in der Montagehalle und im Lager trage ich die Schutzkleidung, aber in den anderen Bereichen nicht?","Chef: Genau. Und noch etwas: Du wirst an verschiedenen Maschinen eingesetzt, je nachdem, was gerade anliegt. Du arbeitest also nicht immer am selben Gerät. Das ist bei uns so üblich.","Jana: Alles klar, das ist gut zu wissen. Dann kann ich mich ja auf Abwechslung freuen.","Chef: Auf jeden Fall. Und wenn du unsicher bist, frag einfach deinen Schichtleiter.","Nummer 24 und 25","Kollegin 1: So, dann fangen wir mal an. Wir haben heute wirklich viel zu tun. Der Chef möchte, dass wir die neue Terrasse für das Café fertig einrichten.","Kollegin 2: Ja, ich weiß. Ich habe heute Morgen schon die neuen Tische und Stühle gesehen, die geliefert wurden.","Kollegin 1: Super. Also, ich würde vorschlagen, wir teilen uns die Arbeit auf. Wer macht was?","Kollegin 2: Ich kann die neuen Blumenkästen bepflanzen und die Dekoration aufstellen. Aber ich muss ehrlich sagen, ich habe heute ziemliche Rückenschmerzen. Ich gehe aber nicht zum Arzt, das schaffe ich schon. Ich bleibe auf jeden Fall da.","Kollegin 1: Oh, das tut mir leid. Aber wenn du meinst, es geht. Dann übernehme ich das Schleppen der Möbel und das Putzen. Das ist ja auch eine Menge Arbeit heute.","Kollegin 3: Und ich kümmere mich um den neuen Sonnenschirm und die Beleuchtung. Dann sind wir ja gut aufgestellt.","Kollegin 1: Prima. Dann legen wir los. Es ist wirklich viel zu erledigen, aber wenn wir zusammenarbeiten, schaffen wir das.","Nummer 26 und 27","Frau Koch: Guten Tag, hier ist Frau Koch von der Firma Buch & Co. Ich habe bei Ihnen vor zwei Wochen Büromöbel bestellt und wollte mich nach dem Liefertermin erkundigen.","Lieferant: Guten Tag, Frau Koch. Ja, Ihre Bestellung ist bei uns eingegangen. Die Lieferung erfolgt innerhalb von zwei Wochen, das war ja so vereinbart.","Frau Koch: Genau. Können Sie mir denn schon einen konkreten Tag nennen? Wir müssen das in unserem Büro planen.","Lieferant: Also, wir könnten die Möbel am Mittwoch nächster Woche liefern. Allerdings möchte ich Sie darauf hinweisen, dass der Aufbau der Möbel zwei Tage in Anspruch nehmen wird.","Frau Koch: Zwei Tage? Das ist aber lang. Wir können unser Büro nicht einfach zwei Tage lang schließen. Das geht nicht.","Lieferant: Das verstehe ich. Wir könnten auch erst in zwei Wochen liefern, dann am Freitag. Den Aufbau würden wir dann am Freitag und Samstag machen. Wir arbeiten auch samstags.","Frau Koch: Das wäre eine Lösung. Am Wochenende ist das Büro geschlossen, da stört der Aufbau nicht.","Gut, dann nehmen wir den Termin in zwei Wochen, Freitag und Samstag.","Lieferant: Sehr gut, Frau Koch. Ich notiere das: Lieferung Freitag in zwei Wochen, Aufbau Freitag und Samstag."],"questions":[{"n":22,"text":"Der Abteilungsleiter erklärt Jana wichtige Arbeitsschritte.","kind":"tf","answer":"falsch","options":[]},{"n":23,"text":"Jana","kind":"mc","answer":"a","options":[{"key":"a","text":"arbeitet nicht immer an der selben Maschine."},{"key":"b","text":"bekommt jedes Jahr drei Schutzanzüge von der Firma."},{"key":"c","text":"braucht überall in der Produktion eine Schutzausrüstung."}]},{"n":24,"text":"Im Café werden die heutigen Aufgaben verteilt.","kind":"tf","answer":"richtig","options":[]},{"n":25,"text":"Im Café","kind":"mc","answer":"c","options":[{"key":"a","text":"erwartet man eine Lieferung am Nachmittag."},{"key":"b","text":"meldete sich heute eine Kollegin krank."},{"key":"c","text":"wird heute viel zu tun sein."}]},{"n":26,"text":"Frau Koch und der Lieferant sprechen einen Termin ab.","kind":"tf","answer":"richtig","options":[]},{"n":27,"text":"Die Möbelfirma","kind":"mc","answer":"b","options":[{"key":"a","text":"arbeitet jeden Tag in der Woche."},{"key":"b","text":"benötigt zwei Tage für den Aufbau der Möbel."},{"key":"c","text":"hat die Bestellung am Mittwoch erhalten."}]}],"match_options":[]},{"teil":2,"page":149,"intro":"","transcript":["Nummer 28","Frau: Hallo, Thomas, hast du schon von der neuen Fortbildung gehört, die die Firma anbietet?","Thomas: Ja, ich habe die Ankündigung gesehen. Es geht um Projektmanagement, oder? Das wäre wirklich interessant für mich.","Frau: Mich würde das auch reizen, aber ich habe ein Problem. Die Schulung findet in einem Seminarzentrum außerhalb der Stadt statt. Das ist fast 50 km von hier entfernt, ich müsste jeden Tag eine Stunde hinfahren.","Thomas: Das ist ja wirklich weit. Aber ich denke, es lohnt sich trotzdem. So eine Qualifikation ist heutzutage sehr gefragt.","Frau: Ich weiß nicht. Die Fahrerei ist mir zu viel. Außerdem habe ich gehört, dass es ähnliche Kurse auch bei uns im Betrieb gibt.","Thomas: Das stimmt. Aber dieser Kurs ist speziell auf unsere Branche zugeschnitten. Die Referentin kommt direkt aus der Praxis und kennt unsere Arbeitsabläufe.","Frau:","Trotzdem. Ich bin mir nicht sicher, ob ich das machen möchte.","Thomas: Überlegt es dir gut. Nicht jede Fortbildung muss im Betrieb stattfinden. Manchmal ist es sogar besser, wenn man aus dem gewohnten Umfeld rauskommt. Aber die Entscheidung musst du natürlich selbst treffen.","Nummer 29","Frau 1: Hallo, Anna! Herzlichen Glückwunsch! Ich habe gehört, du hast deine Prüfung zur Fremdsprachenkorrespondentin bestanden.","Anna: Vielen Dank. Ja, ich bin wirklich erleichtert. Das war eine anstrengende Zeit.","Frau 2:","Das glaube ich. Aber jetzt hast du es geschafft und die Zusatzqualifikation wird dir bestimmt bei der Arbeit helfen.","Anna: Ja, das hoffe ich auch. Aber weißt du, ich muss ehrlich sagen, die Prüfung war nur ein Schritt.","Frau 1: Was meinst du damit?","Anna: Na ja, ich möchte euch nicht enttäuschen, aber ich habe gemerkt, dass das Lernen im Berufsleben nie aufhört. Es gibt immer neue Entwicklungen, neue Anforderungen.","Frau 2: Das stimmt allerdings.","Anna: Deshalb habe ich auch schon überlegt als Nächstes einen Kurs in Wirtschafts-Englisch zu machen und dann vielleicht noch einen in interkultureller Kommunikation.","Frau 1: Du hast ja ehrgeizige Pläne, aber das ist doch gut. Weiterbildung macht sich immer bezahlt.","Anna: Das sehe ich auch so und es macht mir einfach Spaß, Neues zu lernen, auch wenn es manchmal anstrengend ist.","Nummer 30","Frau: Ach, mir tut heute schon wieder der Rücken weh. Ich sitze den ganzen Tag am Schreibtisch und merke einfach, dass mir Bewegung fehlt.","Herr: Das kenne ich nur zu gut. Mir geht es genauso. Ich habe auch ständig Verspannungen im Nacken.","Frau: Letzte Woche hatte ich sogar so starke Schmerzen, dass ich kaum schlafen konnte.","Herr: Hast du schon mal überlegt, ob du etwas dagegen tun könntest, vielleicht einen Kurs besuchen?","Frau: Ja, ich habe schon über Yoga oder Pilates nachgedacht. Aber ehrlich gesagt fehlt mir die Motivation, das alleine zu machen.","Herr: Weißt du, was ich mir wünschen würde? Dass die Firma regelmäßig solche Kurse anbietet, also Rückenkurse, Rückenschule oder so etwas. Das wäre doch super.","Frau: Das wäre wirklich eine gute Idee. Wenn es im Betrieb angeboten wird, würde ich auf jeden Fall mitmachen.","Herr: Genau. Und das wäre ja auch im Interesse der Firma. Wenn die Mitarbeiter weniger Rückenschmerzen haben, fallen sie seltener aus.","Frau: Das stimmt. Vielleicht sollten wir das mal dem Chef vorschlagen.","Herr: Gute Idee. Ich unterstütze dich dabei.","Nummer 31","Frau: So, ich habe jetzt einen Vorschlag für die neuen Fortbildungstermine gemacht. Könntest du dir das mal ansehen?","Herr: Ja gerne, zeig mal hier.","Frau: Also, ich habe vorgeschlagen, dass wir die Schulungen an zwei Samstagen im Monat machen. Das wäre für mich ideal, weil ich unter der Woche immer so viel zu tun habe.","Herr: Hmm. Samstagen? Das finde ich nicht so gut. Ich habe am Wochenende meistens private Verpflichtungen.","Frau: Oh. Das wusste ich nicht. Aber ich dachte, das wäre eine gute Lösung.","Herr: Ich verstehe schon. Aber viele Kolleg*innen haben am Wochenende keine Zeit. Vielleicht sollten wir die Fortbildungen an unterschiedlichen Tagen anbieten.","Frau: Wie meinst du das?","Herr: Also, vielleicht könnten wir die Kurse sowohl unter der Woche als auch am Samstag anbieten.","Dann kann jeder entscheiden, was besser passt.","Frau: Das ist eigentlich eine gute Idee. Dann haben wir mehr Flexibilität.","Herr: Genau. Und vielleicht machen wir auch zwei verschiedene Kurse: einen für die Frühschicht und einen für die Spätschicht.","Frau: Ja, das wäre sinnvoll. Ich überarbeite den Plan nochmal und schlage dann verschiedene Termine vor.","Herr: Super! Danke für deine Mühe."],"questions":[{"n":28,"kind":"match","answer":"f"},{"n":29,"kind":"match","answer":"a"},{"n":30,"kind":"match","answer":"b"},{"n":31,"kind":"match","answer":"c"}],"match_options":[{"key":"a","text":"Das Lernen hört im Arbeitsleben nie auf."},{"key":"b","text":"Die Firma sollte regelmäßig arbeitsplatzbezogene Schulungen organisieren."},{"key":"c","text":"Es ist sinnvoll, Fortbildungen an unterschiedlichen Tagen anzubieten."},{"key":"d","text":"Schulungen sollten praxisnah und an realen Fällen orientiert sein."},{"key":"e","text":"Wer sich wieterbildet, hat bessere Chancen auf eine Beförderung."},{"key":"f","text":"Nicht alle Schulungen müssen im Betrieb stattfinden."}]},{"teil":3,"page":158,"intro":"","transcript":["( тоже № 160201, 160221)","Nummer 32-35 Der Umweltschutz","Chef : Guten Morgen an alle. Heute geht es um ein äußerst wichtiges Thema, nämlich den Umweltschutz. Regelmäßig suchen wir nach Möglichkeiten, den ökologischen Fußabdruck unseres Unternehmens zu verringern. Wie erfolgreich die Lage waren, beweist, dass wir letztes Jahr den Nachhaltigkeitspreis des Landes bekommen haben.","Heute ist Frau Seibert vom Landesamt für Umwelt bei uns. Sie kennen sie ja schon von ihrem letzten Vortrag bei uns im Haus. Sie wird uns Tipps zum umweltgerechten Verhalten geben.","Herzlich willkommen, Frau Seibert. Sie sind bereits zum zweiten Mal in unserem Unternehmen.","Frau Seibert : Vielen Dank. Ich freue mich, dass Sie mich eingeladen haben. Damit ein Büro zum nachhaltigen Büro wird, kommt das besonders auf die Menschen an, die dort arbeiten, also auf Sie. Jeder Einzelne ist gefragt. Einige konkrete Maßnahmen zum täglichen Umweltschutz möchte ich gleich vorstellen. Bitte unterbrechen Sie mich gerne jederzeit, wenn Sie eine Frage haben.","Als Arbeitsmittel Nummer 1 steht der Computer bei dem Umweltschutz für das Büro ganz vorne.","Wichtig ist, dass Sie keinen Bildschirmschoner verwenden. Stellen Sie Ihren PC besser so ein, dass er nach einigen Minuten der Nichtbenutzung automatisch in den Schlaf- bzw. Ruhemodus umschaltet. Die Energieersparnis zum Normalbetrieb liegt so bei ca. 70%. Auch das Ausschalten des Bildschirms während der Pausen oder Besprechungen kann viel Energie sparen. Wenn Sie mit der Arbeit fertig sind, sollten Sie den Computer ganz ausschalten.","TN 1: Ich habe vor Kurzem etwas über papierlose Büros gelesen. Wir sind davon ja noch sehr weit entfernt, denn wir drucken hier noch fast alles aus. Ist der Energieverbrauch beim Drucken wirklich so groß?","Frau Seibert : Das kommt drauf an. Man sollte sich vorher überlegen, ob es notwendig ist, Dokumente auszudrucken und was überhaupt gedruckt werden muss. Für den internen Gebrauch empfiehlt es sich immer, auch die Rückseite zu bedrucken. Außerdem druckt man viel sparsamer, wenn man den Entwurfmodus verwendet. Die Dokumente sind auch in dieser Einstellung von sehr guter Qualität. Und man spart wirklich richtig viel Tinte bzw. Toner. Probieren Sie es so mal aus. Wenn man diese Maßnahmen umsetzt, kann man eventuell auf graues Recyclingpapier verzichten, denn darauf kann man oft nicht so gut lesen.","TN 2: Ich hätte da mal eine ganz andere Frage. Was sagen Sie zur Mülltrennung?","Frau Seibert : Ebenso wichtig wie selbstverständlich ist natürlich der Hinweis aufs Müllsortieren. Aber ich sehe hier schon überall die unterschiedlichen Tonnen mit verschiedenen Farben für jede Müllsorte stehen. Noch wichtiger wäre es, Müll zu vermeiden, sofern es möglich ist. Wenn alle sich daranhalten, würde die Frage des Recyclings in den Hintergrund treten. Übrigens würden dann die Kosten für die Abfallbeseitigung sinken.","TN 3: Wenn wir schon beim Thema Geld sind. Geschäftsreisen verursachen ja auch hohe Kosten und sind außerdem nicht gut für die Umwelt. Was würden Sie empfehlen?","Frau Seibert : Guter Punkt. Das ist das letzte Thema meiner Präsentation. Dank moderner Kommunikationsmittel sind Dienstreisen in bestimmten Fällen nicht mehr erforderlich. Einiges kann schon in einer Telefon- oder Videokonferenz besprochen werden.","Allerdings möchte ich auch darauf hinweisen, dass Videokonferenzen für Teilnehmer meist anstrengender sind, weil sie mehr Konzentration erfordern. Manchmal sind Reisen unvermeidbar.","Aber man kann sie auch durchaus umweltfreundlich durchführen.","Viele Unternehmen befürchten aber, dass dies hohe Kosten verursacht. Das ist aber nicht unbedingt der Fall. Die richtige Wahl des Verkehrsmittels kann hier die Kosten senken. Bahnfahrten sind nämlich nicht nur günstiger als Businessflüge und besser für die Umwelt als Autofahren, sondern haben auch weitere positive Seiten. Denn man muss sich nicht auf den Verkehr konzentrieren und kann sogar im Zug arbeiten.","Chef : Danke für diese Anlegungen, Frau Seibert. Wir haben noch viel zu tun in diesem Bereich.","Das sehen wir jetzt deutlich. Und jetzt kommt noch der praktische Teil. Wir schauen uns die konkrete Situation in unseren Büros genauer an.","Dabei hoffe ich dann auf Ihre Fragen und Vorschläge zum Thema‘‘ Wie wird unser Büro ein nachhaltiges Büro?‘‘ ( тоже № 160201, 160221)","Nummer 32-35 Der Umweltschutz"],"questions":[{"n":32,"text":"Ein Computer sollte","kind":"mc","answer":"c","options":[{"key":"a","text":"nicht mehrmals ein- und ausgeschaltet werden."},{"key":"b","text":"nur selten ganz heruntergefahren werden."},{"key":"c","text":"von allein in den Ruhemodus schalten."}]},{"n":33,"text":"Frau Seibert empfiehlt,","kind":"mc","answer":"a","options":[{"key":"a","text":"den Entwurfmodus zu verwenden."},{"key":"b","text":"immer Recyclingpapier zu benutzen."},{"key":"c","text":"Unterlagen für Kunden beidseitig zu bedrucken."}]},{"n":34,"text":"Frau Seibert findet es wichtig, dass","kind":"mc","answer":"c","options":[{"key":"a","text":"die Firma den Müll sorgfältiger trennt."},{"key":"b","text":"mehr recycelt wird."},{"key":"c","text":"weniger Abfall produziert wird."}]},{"n":35,"text":"Geschäftsreisen","kind":"mc","answer":"b","options":[{"key":"a","text":"lassen sich problemlos durch Videokonferenzen ersetzen."},{"key":"b","text":"mit der Bahn haben verschiedene Vorteile."},{"key":"c","text":"sind teurer, wenn sie umweltfreundlich sind."}]}],"match_options":[]},{"teil":4,"page":179,"intro":"","transcript":["Nummer 36 Jörg","Hallo Jörg, hier ist Anna. Ich rufe an wegen des Meetings mit der Agro Import AG nächste Woche. Ich habe doch schon alles für die Versammlung vorbereitet – den Raum, die Getränke und die Präsentation. Aber ich bin mir nicht mehr sicher, ob ich die Reservierung für den Konferenzraum auch für Donnerstag um 10 Uhr wirklich gebucht ist? Und ob alles stimmt mit der Technik? Das wäre super.","Ruf mich kurz zurück, wenn du nachgeschaut hast. Danke.","Nummer 37 Viktor","Hallo Anna, Viktor hier. Ich habe eine tolle Idee für unseren Betriebsausflug! Ich war letzte Woche mit ein paar Freunden bowlen und das hat richtig viel Spaß gemacht. Ich dachte, das wäre auch etwas für unser Team. Wir könnten eine Bowlingbahn für einen ganzen Abend mieten, Getränke und Snacks bestellen","– das wäre doch viel besser als letztes Jahr, oder? Ich habe auch schon die Preise verglichen. Bitte sag mir, was du davon hältst. Ich würde mich dann um die Reservierung kümmern. Melde dich bei mir.","Nummer 38 Die Firma „Kochen von Zauberhand“","Guten Tag, hier spricht Herr Lehmann von der Firma „Kochen von Zauberhand“. Ich rufe an wegen der Rechnung für die Firmenfeier letzte Woche. Wir haben alles perfekt vorbereitet – das Essen, die Getränke, die Dekoration. Aber ich habe gerade gesehen, dass der vereinbarte Betrag noch nicht überwiesen wurde. Könnten Sie bitte prüfen, ob bei Ihnen alles in Ordnung ist? Wir haben unsere Leistung vollständig erbracht und würden uns über eine zeitnahe Zahlung freuen. Bitte rufen Sie mich zurück.","Nummer 39 Jakob","Hallo Kollegen, hier ist Jakob aus der IT-Abteilung. Ich habe gerade einen Anruf von Frau Schmidt bekommen. Ihr Computer lässt sich nicht mehr hochfahren. Ich war eben bei ihr und habe mir das Problem angesehen. Es sieht so aus, als wäre die Festplatte defekt. Ich kann das nicht sofort reparieren, aber ich habe schon den Techniker informiert. Der kommt morgen vorbei. Frau Schmidt kann heute leider nicht arbeiten – ich habe ihr geraten, sich bei der Personalabteilung krank zu melden. Ich wollte euch nur informieren.","Nummer 40 Gabi","Hallo Sandra, hier ist Gabi aus dem Friseursalon. Ich habe gerade einen Anruf vom Lieferdienst bekommen. Die neuen Waschtische, die wir bestellt haben, werden heute Nachmittag geliefert. Ich muss aber leider zum Arzt und kann nicht da sein. Könntest du bitte die Lieferung annehmen und die Pakete in den Lagerraum stellen? Das wäre wirklich nett. Die Lieferung kommt zwischen 14 und 15 Uhr. Ich danke dir schon mal. Bis morgen."],"questions":[{"n":36,"text":"Jörg soll","kind":"mc","answer":"a","options":[{"key":"a","text":"die Reservierungen überprüfen."},{"key":"b","text":"eine Versammlung für die Agro Import AG organisieren."},{"key":"c","text":"in den Kalender eine Reservierung eintragen."}]},{"n":37,"text":"Viktor","kind":"mc","answer":"a","options":[{"key":"a","text":"hat eine gute Idee für den Betriebsausflug."},{"key":"b","text":"informiert Anna über das Programm beim Ausflug."},{"key":"c","text":"muss noch einen Bowlingtermin reservieren."}]},{"n":38,"text":"Die Firma „Kochen von Zauberhand“","kind":"mc","answer":"a","options":[{"key":"a","text":"bereitete das Essen für die Firmenfeier zu."},{"key":"b","text":"möchte eine Rechnung nicht bezahlen."},{"key":"c","text":"war mit ihrem Service zufrieden."}]},{"n":39,"text":"Jakob","kind":"mc","answer":"b","options":[{"key":"a","text":"ist ein neuer Azubi in der Firma."},{"key":"b","text":"stößt auf ein technisches Problem."},{"key":"c","text":"will seinem Kollegen helfen."}]},{"n":40,"text":"Gabi","kind":"mc","answer":"b","options":[{"key":"a","text":"bestellte den Klempner für den Friseursalon."},{"key":"b","text":"bittet Sandra um die Annahme einer Lieferung."},{"key":"c","text":"möchte sich den neuen Waschtisch anschauen."}]}],"match_options":[]}],"forum":[{"t":"Betriebsausflug","d":"Der diesjährige Betriebsausflug soll an einem Samstag stattfinden. Die Teilnahme ist Pflicht. Dafür können alle Mitarbeiterinnen und Mitarbeiter innerhalb der folgenden zwei Wochen einen freien Tag unter der Woche nehmen."},{"t":"Homeoffice, privater Laptop","d":"Alle Mitarbeiterinnen und Mitarbeiter sollen die Möglichkeit bekommen, zukünftig ein bis zwei Tage pro Woche von zu Hause aus zu arbeiten. Sie sollen dafür ihre privaten Laptops benutzen."}],"redemittel":{"Приветствие":["Hey Leute,","Liebe Kolleginnen und Kollegen,","Hallo zusammen,"],"Вступление":["Habt ihr/Haben Sie schon davon gehört, dass …","Wisst ihr/Wissen Sie schon, dass...","Viele von euch/ihnen wissen wahrscheinlich schon, dass die Firma vorhat, ... zu …"],"Аргументы за":["Einerseits...","Auf der anderen Seite…","Dafür spricht aus meiner Perspektive auf jeden Fall, dass…","Ein klarer Vorteil wäre, dass..."],"Аргументы против":["Andererseits…","Auf der anderen Seite…","Dagegen spricht allerdings, dass…","Man sollte aber auch daran denken, dass..."],"Ваше Мнение":["Abschließend möchte ich sagen, dass …","Meiner Meinung nach…","Persönlich halte ich ... für eine gute/schlechte Idee."]},"forum_muster":"Liebe Kolleginnen und Kollegen,\nviele von Ihnen wissen wahrscheinlich schon, dass die Firma vorhat , einen Fitnessraum für uns zu bauen. Wenn man\nden Raum dann auch nutzen möchte, muss man eine monatliche Gebühr dafür bezahlen.\nEinerseits halte ich es echt für eine gute Idee, dass wir in unseren Pausen etwas für die Gesundheit machen können.\nMeistens sitzen wir den ganzen Tag, deshalb würde uns ein bisschen Bewegung mit Sicherheit guttun.\nAndererseits bin ich mir unsicher, wie viele von uns dieses Angebot wirklich nutzen würden. Es gibt auch noch ein\npaar Fragen, die für mich offen sind: Mich würde interessieren, wo wir z.B duschen können und auch, wie hoch die\nmonatliche Gebühr genau ist.\nPersönlich halte ich diesen Raum also für keine gute Idee. Ich frage mich, ob man mit dem Geld nicht etwas Besseres\nmachen könnte.\nВаше имя.","schreiben_rules":["Посмотрите видео на ютубе с шаблонами и выберите тот, который вам больше подходит и следуйте ему в ваших письмах. Например есть хорошие видео c шаблонами от Benjamin - 💪 Richtig guten Forumsbeitrag schreiben | TELC B2 Beruf + REDEMITTEL","В ответе на жалобу в 1 письме указывайте только то, о чем просил вас Шеф . Если он не упоминал слова про то что-бы дать скидку - отбросьте эту идею и не вздумайте её упоминать. Это будет считаться ошибкой.","Придумайте свои ответы на жалобу и свои ответы для форума. Так вам будет их легче запомнить и тренировать. Плюс к тому же копирование из интернета готового и заучивание или отсюда - только на свой страх и риск. Это может быть расценено проверяющими как копипаста и не быть зачтено(случаи были).","В письме пишите все только строчкой, предложение за предложением. Не делите свой текст на абзацы.","Выберите один стиль письма на форуме. Формальный или неформальный в письме и следуйте только ему. Использование двух стилей одновременно будет считаться грубой ошибкой."]}</script>
+<script>
+"use strict";
+
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (t,a,c)=>{const e=document.createElement(t);
+  if(a) for(const k in a){ if(k==='cls') e.className=a[k];
+    else if(k==='html') e.innerHTML=a[k];
+    else if(k==='text') e.textContent=a[k];
+    else if(k.startsWith('on')) e.addEventListener(k.slice(2),a[k]);
+    else e.setAttribute(k,a[k]); }
+  if(c) (Array.isArray(c)?c:[c]).forEach(x=>x&&e.appendChild(typeof x==='string'?document.createTextNode(x):x));
+  return e;};
+
+/* ---------- persistence (best effort) ---------- */
+const store={
+  get(k,d){try{const v=localStorage.getItem('telc160201:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('telc160201:'+k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ---------- state ---------- */
+const PARTS=[
+  {id:'lesen',    name:'Lesen',       subs:[['t1','Teil 1'],['t2','Teil 2'],['t3','Teil 3'],['t4','Teil 4']]},
+  {id:'besch',    name:'Beschwerde',  subs:[]},
+  {id:'schreiben',name:'Schreiben',   subs:[['fo','Forumsbeitrag'],['s1','Sprachb. 1'],['s2','Sprachb. 2']]},
+  {id:'hoeren',   name:'Hören',       subs:[['h1','Teil 1'],['h2','Teil 2'],['h3','Teil 3'],['h4','Teil 4'],['tn','Telefonnotiz']]},
+  {id:'summary',  name:'Підсумок',    subs:[]}
+];
+let S = Object.assign({part:'lesen',sub:'t1'},store.get('nav',{}));
+const saveNav=()=>store.set('nav',{part:S.part,sub:S.sub});
+
+/* answers and check-state survive a browser restart */
+let answers = store.get('answers',{}) || {};
+let doneSet = store.get('done',{}) || {};
+const saveAnswers=()=>store.set('answers',answers);
+const saveDone=()=>store.set('done',doneSet);
+let checked=false;            // is the view currently showing its result
+let curEid=null;              // id of the exercise on screen
+
+/* ---------- vocabulary: words marked in the German texts ---------- */
+let VOC = store.get('vocab',{}) || {};
+const saveVoc=()=>store.set('vocab',VOC);
+const TOK=/[\p{L}\p{M}]+(?:[-'’][\p{L}\p{M}]+)*/gu;
+const SKIP={SELECT:1,TEXTAREA:1,INPUT:1,SCRIPT:1,STYLE:1,OPTION:1,SUMMARY:1};
+
+function vocKey(w){return w.toLowerCase()}
+function vocCount(){return Object.keys(VOC).length}
+
+function contextOf(node,word){
+  let el=node; while(el && !(el.nodeType===1 && (el.classList||{contains:()=>0}).contains('ms'))) el=el.parentNode;
+  const t=((el&&el.textContent)||'').replace(/\s+/g,' ').trim();
+  const i=t.toLowerCase().indexOf(word.toLowerCase());
+  if(i<0) return t.slice(0,110);
+  return (i>45?'…':'')+t.slice(Math.max(0,i-45), i+word.length+65).trim()+'…';
+}
+function addWord(w,node){
+  w=w.trim(); if(w.length<2||w.length>40) return false;
+  const k=vocKey(w); if(VOC[k]) return false;
+  VOC[k]={w:w,c:node?contextOf(node,w):'',t:Date.now()}; return true;
+}
+function delWord(k){delete VOC[k];saveVoc();refreshMarks();renderVoc();}
+
+/* wrap every stored word in <mark class="vw"> inside .ms blocks */
+function clearMarks(root){
+  root.querySelectorAll('mark.vw').forEach(m=>{
+    const p=m.parentNode; p.replaceChild(document.createTextNode(m.textContent),m); p.normalize();
+  });
+}
+function applyMarks(root){
+  if(!vocCount()) return;
+  root.querySelectorAll('.ms').forEach(block=>{
+    const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT,{acceptNode(n){
+      for(let p=n.parentNode;p&&p!==block;p=p.parentNode){
+        if(SKIP[p.nodeName]||(p.classList&&p.classList.contains('vw'))) return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n=>{
+      const t=n.nodeValue; if(!t||!/[\p{L}]/u.test(t)) return;
+      TOK.lastIndex=0; let m,hits=null;
+      while((m=TOK.exec(t))){ if(VOC[vocKey(m[0])]) (hits=hits||[]).push([m.index,m[0]]); }
+      if(!hits) return;
+      const frag=document.createDocumentFragment(); let last=0;
+      hits.forEach(([i,w])=>{
+        if(i>last) frag.appendChild(document.createTextNode(t.slice(last,i)));
+        const mk=document.createElement('mark'); mk.className='vw'; mk.textContent=w;
+        frag.appendChild(mk); last=i+w.length;
+      });
+      if(last<t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(frag,n);
+    });
+  });
+}
+function refreshMarks(){
+  const root=document.getElementById('main');
+  clearMarks(root); applyMarks(root);
+}
+
+/* pick up whatever the user just selected / double-clicked */
+const WCH=/[\p{L}\p{M}'’-]/u;
+function expandToWords(range){            // a drag may stop mid-word — take the whole word
+  try{
+    const sc=range.startContainer, ec=range.endContainer;
+    if(sc.nodeType===3){ let i=range.startOffset, t=sc.nodeValue;
+      while(i>0 && WCH.test(t[i-1])) i--; range.setStart(sc,i); }
+    if(ec.nodeType===3){ let j=range.endOffset, t=ec.nodeValue;
+      while(j<t.length && WCH.test(t[j])) j++; range.setEnd(ec,j); }
+  }catch(e){}
+  return range;
+}
+function pickSelection(){
+  const sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return;
+  let txt='';
+  try{ txt=expandToWords(sel.getRangeAt(0).cloneRange()).toString().trim(); }
+  catch(e){ txt=String(sel).trim(); }
+  if(!txt) return;
+  let node=sel.anchorNode; let inside=false;
+  for(let p=node;p;p=p.parentNode){
+    if(p.nodeType===1&&p.classList&&p.classList.contains('ms')){inside=true;break}
+    if(p.id==='main'||p.nodeName==='BODY') break;
+  }
+  if(!inside) return;
+  const words=txt.match(TOK)||[];
+  if(!words.length||words.length>25) return;
+  let changed=false;
+  // toggle when a single already-marked word is picked again
+  if(words.length===1&&VOC[vocKey(words[0])]){ delete VOC[vocKey(words[0])]; changed=true; }
+  else words.forEach(w=>{ if(addWord(w,node)) changed=true; });
+  if(!changed) return;
+  saveVoc(); refreshMarks(); renderVoc(); sel.removeAllRanges();
+}
+document.addEventListener('dblclick',pickSelection);
+document.addEventListener('mouseup',e=>{ if(e.detail>1) return; setTimeout(pickSelection,0); });
+
+function copyText(t,btn){
+  const ok=()=>{const o=btn.textContent;btn.textContent='Скопійовано ✓';setTimeout(()=>btn.textContent=o,1400)};
+  const no=()=>{const o=btn.textContent;btn.textContent='Не вдалося';setTimeout(()=>btn.textContent=o,1400)};
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(ok,()=>fallback());
+    } else fallback();
+  }catch(e){ fallback(); }
+  function fallback(){
+    try{
+      const ta=document.createElement('textarea'); ta.value=t;
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      const done=document.execCommand('copy'); ta.remove(); done?ok():no();
+    }catch(e2){ no(); }
+  }
+}
+function vocSorted(){ return Object.entries(VOC).sort((a,b)=>b[1].t-a[1].t); }
+function renderVoc(){
+  const n=vocCount();
+  document.getElementById('vcount').textContent=n;
+  const box=document.getElementById('vlist'); box.textContent='';
+  if(!n){ box.appendChild($('div',{cls:'vempty',text:'Поки порожньо.'})); return; }
+  vocSorted().forEach(([k,v])=>{
+    const row=$('div',{cls:'vitem'},[
+      $('span',{cls:'w',text:v.w}),
+      $('span',{cls:'c',text:v.c||''}),
+      $('button',{cls:'x',title:'Прибрати',text:'×',onclick:()=>delWord(k)})
+    ]);
+    box.appendChild(row);
+  });
+}
+function initVoc(){
+  const panel=document.getElementById('vpanel');
+  document.getElementById('vtoggle').onclick=()=>{panel.classList.toggle('hid');renderVoc()};
+  document.getElementById('vclose').onclick=()=>panel.classList.add('hid');
+  document.getElementById('vcopy').onclick=e=>
+    copyText(vocSorted().map(([,v])=>v.w).join('\n'),e.currentTarget);
+  document.getElementById('vcopyc').onclick=e=>
+    copyText(vocSorted().map(([,v])=>v.w+(v.c?' — '+v.c:'')).join('\n'),e.currentTarget);
+  const add=document.getElementById('vadd');
+  add.onmousedown=e=>e.preventDefault();          // keep the selection alive
+  add.onclick=()=>pickSelection();
+  const clr=document.getElementById('vclear');
+  clr.onclick=()=>{
+    if(clr.dataset.arm!=='1'){clr.dataset.arm='1';clr.textContent='Точно? Ще раз';
+      setTimeout(()=>{clr.dataset.arm='0';clr.textContent='Очистити'},3000);return}
+    VOC={};saveVoc();refreshMarks();renderVoc();clr.dataset.arm='0';clr.textContent='Очистити';
+  };
+  renderVoc();
+}
+
+/* ---------- timer ---------- */
+let T={left:0,run:false,iv:null,el:null};
+function mkTimer(minutes){
+  clearInterval(T.iv); T={left:minutes*60,run:false,iv:null,el:null};
+  const disp=$('span',{text:fmt(T.left)});
+  const bStart=$('button',{text:'▶ старт',title:'Старт/пауза'});
+  const bReset=$('button',{text:'↺',title:'Скинути'});
+  const box=$('div',{cls:'timer'},[disp,bStart,bReset]);
+  T.el=box;
+  const paint=()=>{disp.textContent=fmt(T.left);
+    box.className='timer'+(T.left<=0?' out':(T.run?' run':''));
+    bStart.textContent=T.run?'⏸ пауза':'▶ старт';};
+  bStart.onclick=()=>{T.run=!T.run;
+    if(T.run){T.iv=setInterval(()=>{T.left--;if(T.left<=0){T.left=0;T.run=false;clearInterval(T.iv);}paint();},1000);}
+    else clearInterval(T.iv); paint();};
+  bReset.onclick=()=>{clearInterval(T.iv);T.left=minutes*60;T.run=false;paint();};
+  paint(); return box;
+}
+const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const pad2=n=>String(n).padStart(2,'0');
+
+/* ---------- shared widgets ---------- */
+function paras(arr){
+  const w=$('div',{cls:'txt doc ms'});
+  (arr||[]).forEach(t=>w.appendChild($('p',{text:t})));
+  return w;
+}
+function mcQuestion(q,key,letters){
+  const wrap=$('div',{cls:'q'});
+  wrap.appendChild($('div',{cls:'qh'},[
+    $('span',{cls:'qn',text:String(q.n)}),
+    $('div',{cls:'qt ms',text:q.text||''})
+  ]));
+  const box=$('div',{cls:'opts'});
+  (q.options||[]).forEach(o=>{
+    const b=$('button',{cls:'opt ms','aria-pressed':'false','data-k':o.key},
+      [$('span',{cls:'k',text:o.key+')'}),$('span',{text:o.text})]);
+    b.onclick=()=>{ if(checked) return;
+      answers[key]=o.key; saveAnswers();
+      box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));};
+    if(answers[key]===o.key) b.setAttribute('aria-pressed','true');
+    box.appendChild(b);
+  });
+  wrap.appendChild(box);
+  wrap.appendChild($('div',{cls:'fb hid'}));
+  wrap._key=key; wrap._ans=q.answer; wrap._box=box;
+  return wrap;
+}
+function tfQuestion(q,key){
+  const wrap=$('div',{cls:'q'});
+  wrap.appendChild($('div',{cls:'qh'},[
+    $('span',{cls:'qn',text:String(q.n)}),
+    $('div',{cls:'qt ms',text:q.text||''})
+  ]));
+  const box=$('div',{cls:'tf'});
+  [['richtig','richtig'],['falsch','falsch']].forEach(([k,lab])=>{
+    const b=$('button',{cls:'opt','aria-pressed':'false','data-k':k},[$('span',{text:lab})]);
+    b.onclick=()=>{ if(checked) return; answers[key]=k; saveAnswers();
+      box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));};
+    if(answers[key]===k) b.setAttribute('aria-pressed','true');
+    box.appendChild(b);
+  });
+  wrap.appendChild(box);
+  wrap.appendChild($('div',{cls:'fb hid'}));
+  wrap._key=key; wrap._ans=q.answer; wrap._box=box;
+  return wrap;
+}
+function selQuestion(q,key,letters,label){
+  const wrap=$('div',{cls:'q'});
+  const sel=$('select');
+  sel.appendChild($('option',{value:'',text:'—'}));
+  letters.forEach(l=>sel.appendChild($('option',{value:l,text:l})));
+  if(answers[key]) sel.value=answers[key];
+  sel.onchange=()=>{ if(!checked){answers[key]=sel.value; saveAnswers();} else sel.value=answers[key]||''; };
+  wrap.appendChild($('div',{cls:'qh'},[
+    $('span',{cls:'qn',text:String(q.n)}),
+    $('div',{cls:'qt ms'},[label||'', sel])
+  ]));
+  wrap.appendChild($('div',{cls:'fb hid'}));
+  wrap._key=key; wrap._ans=q.answer; wrap._sel=sel;
+  return wrap;
+}
+const UNK=v=>!v||v==='x';
+function controls(qwraps,ptsEach,extra){
+  const score=$('div',{cls:'score',text:'—'});
+  const bCheck=$('button',{cls:'btn',text:'Перевірити'});
+  const bReset=$('button',{cls:'btn sec',text:'Скинути'});
+  const bShow =$('button',{cls:'btn sec',text:'Показати відповіді'});
+  const eid=curEid;
+  function mark(quiet){
+    let ok=0,tot=0,unk=0;
+    qwraps.forEach(w=>{
+      const fb=w.querySelector('.fb'); const a=w._ans; const mine=answers[w._key];
+      fb.className='fb'; fb.textContent='';
+      if(w._sel){ w._sel.className=''; }
+      if(w._box) w._box.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+      if(UNK(a)){ unk++; fb.classList.add('unk');
+        fb.textContent='У джерелі відповідь не підтверджена — не оцінюється.'; return; }
+      tot++;
+      const right = mine===a;
+      if(right) ok++;
+      if(w._box){
+        w._box.querySelectorAll('.opt').forEach(x=>{
+          const k=x.getAttribute('data-k');
+          if(k===a) x.classList.add('ok');
+          else if(k===mine) x.classList.add('bad');
+        });
+      }
+      if(w._sel){ w._sel.className = right?'ok':'bad'; }
+      if(right){ fb.classList.add('ok'); fb.textContent='✓ Правильно'; }
+      else { fb.classList.add('bad');
+        fb.textContent = (mine? '✗ Ваша відповідь: '+mine+'. ':'✗ Без відповіді. ')+'Правильно: '+a
+          + (w._hint? ' — '+w._hint : ''); }
+      if(right && w._hint){ fb.textContent='✓ Правильно — '+w._hint; }
+    });
+    score.textContent = ok+'/'+tot + (ptsEach? '  ·  '+String(+(ok*ptsEach).toFixed(1))+' б.':'')
+      + (unk? '  ·  '+unk+' без ключа':'');
+    checked=true;
+    if(eid && !quiet){ doneSet[eid]={ok:ok,tot:tot}; saveDone(); }
+  }
+  bCheck.onclick=()=>mark(false);
+  bShow.onclick =()=>{ qwraps.forEach(w=>{ if(!UNK(w._ans)) answers[w._key]=w._ans;
+      if(w._sel) w._sel.value=w._ans;
+      if(w._box) w._box.querySelectorAll('.opt').forEach(x=>
+        x.setAttribute('aria-pressed',String(x.getAttribute('data-k')===w._ans))); });
+      saveAnswers(); mark(false); };
+  bReset.onclick=()=>{
+    qwraps.forEach(w=>{ delete answers[w._key]; });
+    if(eid) delete doneSet[eid];
+    saveAnswers(); saveDone(); checked=false; render();
+  };
+  const row=$('div',{cls:'row'},[bCheck,bShow,bReset]);
+  (extra||[]).forEach(e=>row.appendChild(e));
+  row.appendChild(score);
+  // restore the result of a session that was checked before
+  if(eid && doneSet[eid]) setTimeout(()=>mark(true),0);
+  return row;
+}
+function srcLine(v,extra){
+  return $('p',{cls:'meta',text:(v.title||'')+'  ·  стор. '+v.page+(extra?('  ·  '+extra):'')});
+}
+
+
+/* ============ views for the single mock exam 160201 ============ */
+const PT = {lesen:60, hoeren:60};
+
+function head(title, meta, hint){
+  const c=$('div',{cls:'card'});
+  c.appendChild($('h2',{text:title}));
+  if(meta) c.appendChild($('p',{cls:'meta',text:meta}));
+  if(hint) c.appendChild($('p',{cls:'meta',text:hint}));
+  return c;
+}
+function src(page){ return 'стор. '+page+' оригіналу'; }
+
+/* ---------- LESEN ---------- */
+function vLesen1(){
+  const v=D.lesen1; curEid='L1';
+  const out=[];
+  const card=head('Lesen Teil 1 — Zuordnung (1–5)',
+    src(v.page)+'  ·  5 × 3 = 15 балів  ·  ~10 хв',
+    'Яке оголошення (a–h) підходить кожній особі? Один текст зайвий.');
+  const letters=v.options.map(o=>o.key);
+  const qw=v.questions.map(q=>selQuestion(q,'L1_'+q.n,letters,q.text+'  '));
+  qw.forEach(w=>card.appendChild(w));
+  card.appendChild(controls(qw,3,[mkTimer(10)]));
+  out.push(card);
+  const tx=$('div',{cls:'card'});
+  tx.appendChild($('h2',{text:'Anzeigen a–h'}));
+  const pool=$('div',{cls:'pool ms'});
+  v.options.forEach(o=>pool.appendChild($('div',{cls:'it'},[
+    $('div',{},[$('span',{cls:'k',text:o.key+')'}),$('b',{text:o.title})]),
+    $('div',{text:o.body})])));
+  tx.appendChild(pool); out.push(tx);
+  return out;
+}
+function vLesen2(){
+  curEid='L2';
+  const out=[];
+  const qw=[];
+  D.lesen2.forEach((t,ti)=>{
+    const tx=$('div',{cls:'card'});
+    tx.appendChild($('h2',{text:'Lesen Teil 2 — '+t.title}));
+    tx.appendChild($('p',{cls:'meta',text:src(t.page)+(ti===0?'  ·  4 × 3 = 12 балів  ·  ~10 хв':'')}));
+    if(t.heading) tx.appendChild($('div',{cls:'doc ttl ms',text:t.heading}));
+    if(t.sub) tx.appendChild($('div',{cls:'doc sub2 ms',text:t.sub}));
+    tx.appendChild(paras(t.body));
+    t.questions.forEach(q=>{
+      const w = q.kind==='tf' ? tfQuestion(q,'L2_'+q.n) : mcQuestion(q,'L2_'+q.n);
+      tx.appendChild(w); qw.push(w);
+    });
+    out.push(tx);
+  });
+  out[out.length-1].appendChild(controls(qw,3,[mkTimer(10)]));
+  return out;
+}
+function vLesen3(){
+  const v=D.lesen3; curEid='L3';
+  const out=[];
+  const card=head('Lesen Teil 3 — Forum (10–13)',
+    src(v.page)+'  ·  4 × 3 = 12 балів  ·  ~10 хв',
+    'Яка відповідь (a–f) підходить до якого запису? Два коментарі зайві.');
+  const letters=v.comments.map(c=>c.key);
+  const qw=[];
+  v.questions.forEach(q=>{
+    const w=selQuestion(q,'L3_'+q.n,letters,q.name+'  ');
+    w.insertBefore($('p',{cls:'txt ms',text:q.text}),w.querySelector('.fb'));
+    card.appendChild(w); qw.push(w);
+  });
+  card.appendChild(controls(qw,3,[mkTimer(10)]));
+  out.push(card);
+  const tx=$('div',{cls:'card'});
+  tx.appendChild($('h2',{text:'Antworten a–f'}));
+  const pool=$('div',{cls:'pool ms'});
+  v.comments.forEach(c=>pool.appendChild($('div',{cls:'it'},[
+    $('div',{},[$('span',{cls:'k',text:c.key+')'}),$('b',{text:c.author||''})]),
+    $('div',{text:c.text})])));
+  tx.appendChild(pool); out.push(tx);
+  return out;
+}
+function vLesen4(){
+  const v=D.lesen4; curEid='L4';
+  const out=[];
+  const tx=$('div',{cls:'card'});
+  tx.appendChild($('h2',{text:'Lesen Teil 4 — Protokoll (Marketingmaßnahmen, Jobticket)'}));
+  tx.appendChild($('p',{cls:'meta',text:src(v.page)+'  ·  5 × 3 = 15 балів  ·  ~15 хв'}));
+  tx.appendChild(paras(v.body)); out.push(tx);
+  const card=$('div',{cls:'card'});
+  card.appendChild($('h2',{text:'Aufgaben 14–18'}));
+  const qw=v.questions.map(q=>mcQuestion(q,'L4_'+q.n));
+  qw.forEach(w=>card.appendChild(w));
+  card.appendChild(controls(qw,3,[mkTimer(15)]));
+  out.push(card); return out;
+}
+
+/* ---------- BESCHWERDE ---------- */
+function vBeschwerde(){
+  const v=D.beschwerde; curEid='BE';
+  const out=[];
+  const tx=$('div',{cls:'card'});
+  tx.appendChild($('h2',{text:'Lesen und Schreiben — '+v.topic}));
+  tx.appendChild($('p',{cls:'meta',text:src(v.page)+'  ·  питання 19–20: 6 б.  ·  лист 21: 7 б.  ·  20 хв'}));
+  tx.appendChild(paras(v.task)); out.push(tx);
+  const card=$('div',{cls:'card'});
+  card.appendChild($('h2',{text:'Aufgaben 19–20'}));
+  const qw=v.questions.map(q=>mcQuestion(q,'BE_'+q.n));
+  qw.forEach(w=>card.appendChild(w));
+  card.appendChild(controls(qw,3,[]));
+  out.push(card);
+  const wr=$('div',{cls:'card'});
+  wr.appendChild($('h2',{text:v.prompt||'Nummer 21 — Schreiben Sie eine E-Mail an den Kunden.'}));
+  wr.appendChild($('div',{cls:'note',html:'Суцільний текст без абзаців. Відповісти <b>лише</b> на те, що просив шеф: вибачення за забруднений товар, відмова від 60 % знижки + інша пропозиція, дата дозамовлення 12.05 і причина.'}));
+  const key='BE_text';
+  const ta=$('textarea',{placeholder:'Sehr geehrter Herr Schramm, …'});
+  ta.value=store.get(key,'');
+  const wc=$('span',{cls:'wc'});
+  const upd=()=>{const w=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+    wc.textContent=w+' слів'; store.set(key,ta.value);};
+  ta.oninput=upd; upd();
+  wr.appendChild(ta);
+  wr.appendChild($('div',{cls:'row'},[mkTimer(20),wc]));
+  if(v.muster.length){
+    const d=$('details'); d.appendChild($('summary',{text:'Musterbriefe (2 варіанти)'}));
+    d.appendChild($('div',{cls:'body'},[paras(v.muster)]));
+    wr.appendChild(d);
+  }
+  out.push(wr); return out;
+}
+
+/* ---------- SCHREIBEN ---------- */
+function vForum(){
+  curEid=null;
+  const out=[];
+  const pick=$('div',{cls:'card'});
+  pick.appendChild($('h2',{text:'Forumsbeitrag (42–45) — 12 балів · 30 хв'}));
+  pick.appendChild($('p',{cls:'meta',text:'Для тесту 160201 / 160221 трапляються дві теми. План: Привітання → Вступ → Аргументи «за» → Аргументи «проти» → Ваша думка → Ім’я.'}));
+  D.forum.forEach((t,i)=>{
+    pick.appendChild($('div',{cls:'note ms',html:'<b>Thema '+(i+1)+': „'+t.t+'“</b><br>'+t.d}));
+  });
+  out.push(pick);
+  const wr=$('div',{cls:'card'});
+  wr.appendChild($('h2',{text:'Ваш текст'}));
+  const ta=$('textarea',{placeholder:'Liebe Kolleginnen und Kollegen, …'});
+  ta.value=store.get('FO_text','');
+  const wc=$('span',{cls:'wc'});
+  const upd=()=>{const w=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+    wc.textContent=w+' слів'; store.set('FO_text',ta.value);};
+  ta.oninput=upd; upd();
+  wr.appendChild(ta);
+  wr.appendChild($('div',{cls:'row'},[mkTimer(30),wc]));
+  out.push(wr);
+  const red=$('div',{cls:'card'});
+  red.appendChild($('h2',{text:'Redemittel'}));
+  const RU={'Приветствие':'Привітання','Вступление':'Вступ','Аргументы за':'Аргументи «за»',
+            'Аргументы против':'Аргументи «проти»','Ваше Мнение':'Ваша думка'};
+  Object.keys(D.redemittel).forEach(k=>{
+    red.appendChild($('h3',{text:RU[k]||k}));
+    const ul=$('ul',{cls:'clean ms'});
+    D.redemittel[k].forEach(x=>ul.appendChild($('li',{text:x})));
+    red.appendChild(ul);
+  });
+  const d=$('details'); d.appendChild($('summary',{text:'Musterbeitrag'}));
+  d.appendChild($('div',{cls:'body'},[paras(D.forum_muster.split('\n'))]));
+  red.appendChild(d);
+  const d2=$('details'); d2.appendChild($('summary',{text:'Правила письма'}));
+  const ul2=$('ul',{cls:'clean'});
+  (D.schreiben_rules||[]).forEach(r=>ul2.appendChild($('li',{text:r})));
+  d2.appendChild($('div',{cls:'body'},[ul2]));
+  red.appendChild(d2);
+  out.push(red); return out;
+}
+function vSB1(){
+  const v=D.sb1; curEid='SB1';
+  const out=[];
+  const card=head('Sprachbausteine Teil 1 (46–51) — '+v.topic,
+    src(v.page)+'  ·  6 × 0,5 = 3 бали',
+    'Вставте пропущені слова. Не всі варіанти використовуються.');
+  const qw=[], results=$('div');
+  const body=$('div',{cls:'txt doc ms'});
+  v.gaptext.split('\n').forEach(line=>{
+    const p=$('p');
+    line.split(/(\[\[\d\d\]\])/).forEach(seg=>{
+      const m=seg.match(/^\[\[(\d\d)\]\]$/);
+      if(!m){ p.appendChild(document.createTextNode(seg)); return; }
+      const n=parseInt(m[1],10), key='SB1_'+n;
+      const sel=$('select');
+      sel.appendChild($('option',{value:'',text:'— '+n+' —'}));
+      v.options.forEach(o=>sel.appendChild($('option',{value:o.key,text:o.key+') '+o.text})));
+      if(answers[key]) sel.value=answers[key];
+      sel.onchange=()=>{ if(!checked){answers[key]=sel.value; saveAnswers();} };
+      p.appendChild($('span',{cls:'gap'},[sel]));
+      const h=$('div',{cls:'q'});
+      h.appendChild($('div',{cls:'qh'},[$('span',{cls:'qn',text:String(n)}),$('div',{cls:'qt',text:'Lücke '+n})]));
+      h.appendChild($('div',{cls:'fb hid'}));
+      h._key=key; h._ans=(v.gaps[n]||{}).letter; h._sel=sel;
+      qw.push(h); results.appendChild(h);
+    });
+    body.appendChild(p);
+  });
+  card.appendChild(body);
+  card.appendChild($('h3',{text:'Варіанти'}));
+  const pool=$('div',{cls:'pool ms'});
+  v.options.forEach(o=>pool.appendChild($('div',{cls:'it'},[
+    $('span',{cls:'k',text:o.key+')'}),$('span',{text:o.text})])));
+  card.appendChild(pool);
+  card.appendChild(controls(qw,0.5,[mkTimer(12)]));
+  out.push(card);
+  const res=$('div',{cls:'card'});
+  res.appendChild($('h2',{text:'Перевірка по пропусках'}));
+  res.appendChild(results);
+  out.push(res); return out;
+}
+function vSB2(){
+  const v=D.sb2; curEid='SB2';
+  const out=[];
+  const tx=$('div',{cls:'card'});
+  tx.appendChild($('h2',{text:'Sprachbausteine Teil 2 (52–57) — '+v.topic}));
+  tx.appendChild($('p',{cls:'meta',text:src(v.page)+'  ·  6 × 0,5 = 3 бали'}));
+  const body=$('div',{cls:'txt doc ms'});
+  v.gaptext.split('\n').forEach(line=>{
+    const p=$('p');
+    line.split(/(\[\[\d\d\]\])/).forEach(seg=>{
+      const m=seg.match(/^\[\[(\d\d)\]\]$/);
+      if(m) p.appendChild($('span',{cls:'gapn',text:'('+m[1]+')'}));
+      else p.appendChild(document.createTextNode(seg));
+    });
+    body.appendChild(p);
+  });
+  tx.appendChild(body); out.push(tx);
+  const card=$('div',{cls:'card'});
+  card.appendChild($('h2',{text:'Aufgaben'}));
+  const qw=v.questions.map(q=>{
+    if(q.options && q.options.length>1)
+      return mcQuestion({n:q.n,text:'',options:q.options,answer:q.answer},'SB2_'+q.n);
+    const w=selQuestion({n:q.n,answer:q.answer},'SB2_'+q.n,['a','b','c'],'');
+    const g=(v.gaps[q.n]||{}).text;
+    if(g) w.insertBefore($('p',{cls:'meta',text:'у тексті: '+g}),w.querySelector('.fb'));
+    return w;
+  });
+  qw.forEach(w=>card.appendChild(w));
+  card.appendChild(controls(qw,0.5,[mkTimer(12)]));
+  out.push(card); return out;
+}
+
+/* ---------- HÖREN ---------- */
+function vHoeren(teil){
+  const it=D.hoeren.find(x=>x.teil===teil); curEid='H'+teil;
+  const PTS={1:'6 × 3 = 18 балів',2:'4 × 3 = 12 балів',3:'4 × 3 = 12 балів',4:'5 × 3 = 15 балів'};
+  const out=[];
+  const card=$('div',{cls:'card'});
+  card.appendChild($('h2',{text:'Hören Teil '+teil}));
+  card.appendChild($('p',{cls:'meta',text:src(it.page)+'  ·  '+PTS[teil]}));
+  if(it.intro) card.appendChild($('p',{cls:'meta',text:it.intro}));
+  if(teil===2 && it.match_options.length){
+    const pool=$('div',{cls:'pool ms'});
+    it.match_options.forEach(o=>pool.appendChild($('div',{cls:'it'},[
+      $('span',{cls:'k',text:o.key+')'}),$('span',{text:o.text})])));
+    card.appendChild($('h3',{text:'Sätze a–f'}));
+    card.appendChild(pool);
+  }
+  const letters=it.match_options.length?it.match_options.map(o=>o.key):['a','b','c','d','e','f'];
+  const qw=it.questions.map(q=>{
+    const key='H'+teil+'_'+q.n;
+    if(q.kind==='tf') return tfQuestion(q,key);
+    if(q.kind==='match') return selQuestion(q,key,letters,'Gespräch '+q.n+' → ');
+    return mcQuestion(q,key);
+  });
+  card.appendChild($('h3',{text:'Aufgaben'}));
+  qw.forEach(w=>card.appendChild(w));
+  card.appendChild(controls(qw,3,[mkTimer(teil===4?6:7)]));
+  out.push(card);
+  if(it.transcript.length){
+    const d=$('details');
+    d.appendChild($('summary',{text:'Transkript (спершу спробуйте без нього)'}));
+    d.appendChild($('div',{cls:'body'},[paras(it.transcript)]));
+    out.push($('div',{cls:'card'},[d]));
+  }
+  return out;
+}
+function vNotiz(){
+  const v=D.telefonnotiz; curEid=null;
+  const out=[];
+  const card=$('div',{cls:'card'});
+  card.appendChild($('h2',{text:'Telefonnotiz (41) — '+v.topic}));
+  card.appendChild($('p',{cls:'meta',text:src(v.page)+'  ·  3 бали  ·  5 хв  ·  два записи того самого завдання'}));
+  const fields=[['name','Name'],['tel','Telefonnummer'],['info','Weitere Informationen'],['todo','Zu erledigen']];
+  fields.forEach(([k,lab])=>{
+    card.appendChild($('h3',{text:lab}));
+    const el=(k==='info')?$('textarea',{style:'min-height:110px'}):$('input',{type:'text',style:'width:100%'});
+    el.value=store.get('TN_'+k,''); el.oninput=()=>store.set('TN_'+k,el.value);
+    card.appendChild(el);
+  });
+  const bShow=$('button',{cls:'btn',text:'Показати ключ'});
+  const keyBox=$('div',{cls:'hid'});
+  bShow.onclick=()=>{keyBox.classList.remove('hid'); bShow.classList.add('hid');};
+  card.appendChild($('div',{cls:'row'},[bShow,mkTimer(5)]));
+  v.blocks.forEach((b,i)=>{
+    keyBox.appendChild($('h3',{text:'Запис '+(i+1)+' — Lösung'}));
+    const t=$('table',{cls:'pts'});
+    const add=(a,bb)=>{const tr=$('tr');tr.appendChild($('th',{text:a}));tr.appendChild($('td',{text:bb}));t.appendChild(tr)};
+    add('Art', v.kind); add('Name', b.notiz.Name||'—'); add('Telefonnummer', b.notiz.Telefonnummer||'—');
+    add('Zu erledigen', b.notiz['Zu erledigen']||'—');
+    keyBox.appendChild(t);
+    if(b.notiz['Weitere Informationen'].length){
+      const ul=$('ul',{cls:'clean ms'});
+      b.notiz['Weitere Informationen'].forEach(x=>ul.appendChild($('li',{text:x})));
+      keyBox.appendChild(ul);
+    }
+  });
+  // self scoring, since this task is graded by hand
+  keyBox.appendChild($('h3',{text:'Скільки пунктів зараховано?'}));
+  const row=$('div',{cls:'row'});
+  [0,1,2,3].forEach(n=>{
+    const b=$('button',{cls:'opt','aria-pressed':String(store.get('TN_score',null)===n),
+      style:'width:auto;min-width:56px;justify-content:center'},[$('span',{text:String(n)})]);
+    b.onclick=()=>{store.set('TN_score',n);
+      row.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      doneSet['TN']={ok:n,tot:3}; saveDone();};
+    row.appendChild(b);
+  });
+  keyBox.appendChild(row);
+  card.appendChild(keyBox);
+  out.push(card);
+  const tr=$('div',{cls:'card'});
+  tr.appendChild($('h2',{text:'Texte'}));
+  v.blocks.forEach((b,i)=>{
+    const d=$('details');
+    d.appendChild($('summary',{text:'Запис '+(i+1)}));
+    d.appendChild($('div',{cls:'body'},[paras(b.transcript)]));
+    tr.appendChild(d);
+  });
+  out.push(tr); return out;
+}
+
+/* ---------- SUMMARY ---------- */
+const GROUPS=[
+  {part:'Lesen', max:60, items:[['L1','Teil 1',15],['L2','Teil 2',12],['L3','Teil 3',12],
+                                ['L4','Teil 4',15],['BE','Beschwerde 19–20',6]]},
+  {part:'Hören', max:60, items:[['H1','Teil 1',18],['H2','Teil 2',12],['H3','Teil 3',12],
+                                ['H4','Teil 4',15],['TN','Telefonnotiz',3]]},
+  {part:'Schreiben', max:60, items:[['SB1','Sprachbausteine 1',3],['SB2','Sprachbausteine 2',3]],
+   manual:[['Beschwerde-Brief (21)',7],['Forumsbeitrag (42–45)',12]]}
+];
+function ptsOf(eid,per){ const d=doneSet[eid]; if(!d) return null; return d.ok*per; }
+function keyed(qs){ return (qs||[]).filter(q=>q.answer && q.answer!=='x').length; }
+function maxAuto(){
+  let m = keyed(D.lesen1.questions)*3;
+  D.lesen2.forEach(t=>m+=keyed(t.questions)*3);
+  m += keyed(D.lesen3.questions)*3 + keyed(D.lesen4.questions)*3 + keyed(D.beschwerde.questions)*3;
+  D.hoeren.forEach(h=>m+=keyed(h.questions)*3);
+  m += 3;                                   // Telefonnotiz
+  m += Object.keys(D.sb1.gaps).length*0.5 + keyed(D.sb2.questions)*0.5;
+  return +m.toFixed(1);
+}
+function vSummary(){
+  curEid=null;
+  const out=[];
+  const c=$('div',{cls:'card'});
+  c.appendChild($('h2',{text:'Підсумок — тест '+D.code}));
+  c.appendChild($('p',{cls:'meta',text:'Рахуються лише перевірені блоки. Письмові завдання оцінює екзаменатор, тож у сумі вони не враховані.'}));
+  let grand=0, anyMissing=false;
+  GROUPS.forEach(g=>{
+    const t=$('table',{cls:'pts'});
+    const hr=$('tr'); ['Блок','Результат','Бали'].forEach(h=>hr.appendChild($('th',{text:h}))); t.appendChild(hr);
+    let sum=0;
+    g.items.forEach(([eid,lab,max])=>{
+      const d=doneSet[eid];
+      const per = eid==='TN' ? 1 : (eid.startsWith('SB') ? 0.5 : 3);
+      const p = d ? +(d.ok*per).toFixed(1) : null;
+      if(p===null) anyMissing=true; else sum+=p;
+      const tr=$('tr');
+      tr.appendChild($('td',{text:lab}));
+      tr.appendChild($('td',{text: d ? d.ok+' / '+d.tot : 'не пройдено'}));
+      tr.appendChild($('td',{text: (p===null?'—':p)+' / '+max}));
+      t.appendChild(tr);
+    });
+    (g.manual||[]).forEach(([lab,max])=>{
+      const tr=$('tr');
+      tr.appendChild($('td',{text:lab}));
+      tr.appendChild($('td',{text:'оцінює екзаменатор'}));
+      tr.appendChild($('td',{text:'— / '+max}));
+      t.appendChild(tr);
+    });
+    const tf=$('tr');
+    tf.appendChild($('th',{text:g.part}));
+    tf.appendChild($('th',{text:''}));
+    tf.appendChild($('th',{text:(+sum.toFixed(1))+' / '+g.max}));
+    t.appendChild(tf);
+    grand+=sum;
+    c.appendChild($('h3',{text:g.part}));
+    c.appendChild(t);
+  });
+  const mx=maxAuto();
+  c.appendChild($('div',{cls:'note',html:'<b>Разом автоматично: '+(+grand.toFixed(1))+' з '+mx+
+    '</b> — це все, що можна перевірити без екзаменатора. Решта 126 − '+mx+
+    ' б. припадає на питання без ключа у джерелі; Beschwerde-Brief, Forumsbeitrag і Sprechen оцінюються окремо.'+
+    (anyMissing?' Деякі блоки ще не перевірені.':'')}));
+  c.appendChild($('div',{cls:'note',html:'<b>Умова складання telc:</b> три частини — мінімум 36 балів кожна; одна частина — від 24 до 36; разом мінімум 144 з 240 (Lesen 60 · Hören 60 · Schreiben 60 · Sprechen 60).'}));
+  const wipe=$('button',{cls:'btn sec',text:'Очистити весь прогрес'});
+  wipe.onclick=()=>{
+    if(wipe.dataset.arm!=='1'){wipe.dataset.arm='1';wipe.textContent='Точно? Ще раз';
+      setTimeout(()=>{wipe.dataset.arm='0';wipe.textContent='Очистити весь прогрес'},3000);return}
+    answers={};doneSet={};saveAnswers();saveDone();render();
+  };
+  c.appendChild($('div',{cls:'row'},[wipe]));
+  out.push(c);
+  const s=$('div',{cls:'card'});
+  s.appendChild($('h2',{text:'Про цей варіант'}));
+  s.appendChild($('p',{text:'Тест '+D.code+' — наскрізний '+D.variant+' зі збірника «'+D.source+
+    '». Усі частини іспиту з одного тесту: Lesen, Lesen und Schreiben, Sprachbausteine, Schreiben, Hören.'}));
+  s.appendChild($('div',{cls:'note',text:'Hören Teil 2 у джерелі позначений як варіант №7, Teil 3 — як варіант №4; обидва належать до цього ж тесту. Lesen Teil 3, питання 12 — у збірнику ключа немає, тому не оцінюється.'}));
+  s.appendChild($('div',{cls:'note',text:'Виділяйте незнайомі слова подвійним кліком — вони збираються у словник праворуч унизу, звідки копіюються одним списком.'}));
+  out.push(s); return out;
+}
+
+
+/* ---------- router ---------- */
+function render(){
+  const nav=document.getElementById('nav'); nav.textContent='';
+  PARTS.forEach(p=>{
+    const b=$('button',{text:p.name,role:'tab','aria-selected':String(p.id===S.part)});
+    b.onclick=()=>{S.part=p.id;S.sub=(p.subs[0]||[''])[0];checked=false;saveNav();render();};
+    nav.appendChild(b);
+  });
+  const main=document.getElementById('main'); main.textContent='';
+  checked=false; curEid=null;
+  const part=PARTS.find(p=>p.id===S.part)||PARTS[0];
+  if(part.subs.length){
+    const sb=$('div',{cls:'sub'});
+    part.subs.forEach(([id,lab])=>{
+      const eid={t1:'L1',t2:'L2',t3:'L3',t4:'L4',s1:'SB1',s2:'SB2',
+                 h1:'H1',h2:'H2',h3:'H3',h4:'H4',tn:'TN'}[id];
+      const b=$('button',{'aria-selected':String(id===S.sub)},
+        [lab, (eid&&doneSet[eid])?$('span',{cls:'done',text:'✓'}):null]);
+      b.onclick=()=>{S.sub=id;checked=false;saveNav();render();};
+      sb.appendChild(b);
+    });
+    main.appendChild(sb);
+  }
+  let nodes=[];
+  if(S.part==='lesen')
+    nodes = S.sub==='t1'?vLesen1():S.sub==='t2'?vLesen2():S.sub==='t3'?vLesen3():vLesen4();
+  else if(S.part==='besch') nodes=vBeschwerde();
+  else if(S.part==='schreiben')
+    nodes = S.sub==='fo'?vForum():S.sub==='s1'?vSB1():vSB2();
+  else if(S.part==='hoeren')
+    nodes = S.sub==='tn'?vNotiz():vHoeren(parseInt(S.sub.slice(1),10));
+  else nodes=vSummary();
+  nodes.forEach(n=>main.appendChild(n));
+  applyMarks(main);
+  window.scrollTo({top:0});
+}
+document.getElementById('srcinfo').textContent=' · '+D.variant+' · '+D.source;
+initVoc();
+render();
+
+</script>
+</body>
+</html>
