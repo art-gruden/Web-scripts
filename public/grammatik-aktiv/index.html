@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grammatik aktiv B2 · Übersicht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+<style>
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:18px}
+  .t{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--sheet);border:1px solid var(--rule);
+     border-radius:8px;padding:14px 16px;transition:border-color .15s, transform .15s}
+  .t:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .t .kap{font-family:var(--f-num);font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+  .t h3{font-family:var(--f-text);margin:0;font-size:1.05rem;font-weight:600;line-height:1.3}
+  .t p{margin:0;color:var(--muted);font-size:.87rem;line-height:1.45}
+  .t .meta{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px}
+  .t .pb{flex:1;height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+  .t .pb i{display:block;height:100%;background:var(--ok);width:0}
+  .t .pct{font-family:var(--f-num);font-size:.7rem;color:var(--muted);min-width:4.5em;text-align:right}
+  .types{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .types span{font-size:.75rem;border:1px solid var(--rule);border-radius:999px;padding:3px 10px;color:var(--muted);background:var(--sheet)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../topic.html">← Deutsch B2 Beruf</a>
+  <div class="eyebrow">Grammatik aktiv B2/C1 · Cornelsen · Kapitel 1–86</div>
+  <h1>Grammatik-Trainer B2</h1>
+  <p class="lead">15 Trainer zu den Kapitelblöcken des Buches. Jeder Trainer hat einen kurzen Regelteil zum Nachschlagen und
+  mehrere Übungsblöcke mit Autokorrektur. <b>Der Fortschritt wird pro Gerät im Browser gespeichert</b> — jede Person, die hier übt,
+  hat also ihren eigenen Stand.</p>
+  <div class="types">
+    <span>Lückentext</span><span>Drag the Words</span><span>Multiple Choice</span><span>Mark the Words</span>
+    <span>Satzbau</span><span>Zuordnung</span><span>Umformung</span><span>Wortschatzkarten</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="summary" style="margin-top:34px">
+    <h2>So arbeiten Sie am besten damit</h2>
+    <div class="rows">
+      <div class="r"><span><b>1.</b> Erst der Regelteil oben — er ist zusammengeklappt und ersetzt das Nachschlagen im Buch.</span></div>
+      <div class="r"><span><b>2.</b> Dann die Übungsblöcke von oben nach unten. „Prüfen“ nach jeder Aufgabe, „Lösung“ nur im Notfall.</span></div>
+      <div class="r"><span><b>3.</b> Am Ende die <i>Bilanz</i> ansehen und mit „Nochmal“ die Blöcke wiederholen, die unter 80 % liegen.</span></div>
+      <div class="r"><span><b>4.</b> Wortschatz: die Karten in <i>Verben mit Präpositionen</i> täglich fünf Minuten, Modus „Nur schwierige“.</span></div>
+    </div>
+  </div>
+
+  <footer>Übungssätze eigens für diese Trainer geschrieben · Aufgabentypen nach dem Vorbild von h5p.org</footer>
+</div>
+
+<script>
+const T = [
+  { f:'wortstellung.html', k:'Kapitel 1–8', t:'Wortpositionen im Satz',
+    d:'Verbposition, Satzklammer, Dativ vor Akkusativ, TeKaMoLo, Position von nicht und auch.' },
+  { f:'konjunktiv-2.html', k:'Kapitel 9–13', t:'Konjunktiv 2',
+    d:'Formen der Gegenwart und Vergangenheit, Höflichkeit, Ratschläge, Vorwürfe, irreale Bedingungen.' },
+  { f:'passiv.html', k:'Kapitel 14–19', t:'Passiv und Passiversatz',
+    d:'Alle Zeiten, Passiv mit Modalverben, lassen / sein + zu / -bar, Passiv ohne Subjekt.' },
+  { f:'praepositionen.html', k:'Kapitel 20–30', t:'Präpositionen',
+    d:'Wechselpräpositionen, lokal, temporal, kausal und die Präpositionen mit Genitiv.' },
+  { f:'verben-praepositionen.html', k:'Kapitel 31–35, 80', t:'Verben mit Präpositionen',
+    d:'Wortschatzteil: feste Präpositionen mit Karten, Nomen und Adjektive, da(r)- und wo(r)-.' },
+  { f:'zeiten.html', k:'Kapitel 36–40', t:'Zeiten: Bildung und Gebrauch',
+    d:'haben oder sein, Präteritum, Plusquamperfekt, Futur I und II, hat gehen müssen.' },
+  { f:'modalverben.html', k:'Kapitel 41–46', t:'Modalverben und lassen',
+    d:'Grundbedeutung, Negation, Vermutung und Gerücht, lassen, trennbare Verben.' },
+  { f:'deklination.html', k:'Kapitel 47–54', t:'Nomen, Artikel, Pronomen',
+    d:'Genusregeln, Artikelgebrauch, Genitiv, n-Deklination, Indefinitpronomen.' },
+  { f:'adjektive.html', k:'Kapitel 55–58', t:'Adjektive',
+    d:'Endungen in allen drei Varianten, Artikelwörter, Komparation, Partizip I und II.' },
+  { f:'indirekte-rede.html', k:'Kapitel 59–61', t:'Indirekte Rede',
+    d:'Konjunktiv 1 und Ersatzform, Vergangenheit, Fragen, Gerüchte mit sollen und wollen.' },
+  { f:'nebensaetze.html', k:'Kapitel 62–69', t:'Nebensätze und Infinitivsätze',
+    d:'als/wenn, Grund und Gegengrund, indem, Infinitiv mit zu, um … zu oder damit.' },
+  { f:'relativsaetze.html', k:'Kapitel 70–72', t:'Relativsätze',
+    d:'Alle Kasus, dessen und deren, Präposition + Relativpronomen, was / wo / wer.' },
+  { f:'konnektoren.html', k:'Kapitel 73–76', t:'Doppelkonnektoren und Negation',
+    d:'entweder … oder, weder … noch, je … desto, Negationswörter, irgend…, Richtungen.' },
+  { f:'besondere-woerter.html', k:'Kapitel 77–81', t:'es, Funktionsverbgefüge, Partikeln',
+    d:'Wann braucht man es, Nomen-Verb-Verbindungen der Amtssprache, doch / ja / mal / eben.' },
+  { f:'umformung.html', k:'Kapitel 82–86', t:'Umformung von Sätzen',
+    d:'Präposition ↔ Nebensatz ↔ Verbindungsadverb, Nominalisierung, Attribute auflösen.' }
+];
+const ID = f => f.replace(/\.html$/, '');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function progress(id) {
+  // Fortschritt kommt aus demselben Speicher, den die Trainer benutzen.
+  try {
+    const raw = localStorage.getItem('ga:v1:' + id);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    let ok = 0, seen = 0;
+    Object.values(d.sets || {}).forEach(s => Object.values(s).forEach(v => { seen++; if (v) ok++; }));
+    Object.values(d.cards || {}).forEach(c => Object.values(c).forEach(v => { seen++; if (v) ok++; }));
+    return seen ? { ok, seen } : null;
+  } catch (e) { return null; }
+}
+
+const grid = document.getElementById('grid');
+T.forEach(x => {
+  const a = document.createElement('a');
+  a.className = 't'; a.href = x.f;
+  const p = progress(ID(x.f));
+  const pct = p ? Math.round(p.ok / p.seen * 100) : 0;
+  a.innerHTML = `<span class="kap">${esc(x.k)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>
+    <span class="meta"><span class="pb"><i style="width:${pct}%"></i></span>
+    <span class="pct">${p ? p.ok + '/' + p.seen : 'neu'}</span></span>`;
+  grid.appendChild(a);
+});
+</script>
+</body>
+</html>

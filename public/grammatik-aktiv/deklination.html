@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nomen, Artikel und Pronomen · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'deklination',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 47–54',
+  title: 'Nomen, Artikel und Pronomen',
+  chapters: 'Kapitel 47–54',
+  lead: 'Genusregeln, Artikelgebrauch, Genitiv, die **n-Deklination**, die drei Deklinationstypen und die Indefinitpronomen _man, jemand, jeder, beide, welche_.',
+  rules: [
+    { h: 'Genus an der Endung erkennen',
+      table: [
+        ['feminin', 'maskulin', 'neutrum'],
+        ['-ung, -heit, -keit, -schaft, -ion, -tät, -ur, -ik, -enz, -anz, -ie, -ei',
+         '-er, -ling, -ismus, -or, -ant, -ent, -ist, -eur, -ar',
+         '-chen, -lein, -ment, -um, -tum, -ma, Ge-…, -nis _(auch f.)_'],
+        ['die Leistung, die Sicherheit, die Möglichkeit, die Mannschaft, die Information, die Qualität',
+         'der Arbeitgeber, der Lehrling, der Kapitalismus, der Motor, der Praktikant, der Student',
+         'das Mädchen, das Dokument, das Datum, das Eigentum, das Gebäude']
+      ] },
+    { h: 'Artikel: der/die/das, ein/eine oder gar nichts?',
+      table: [
+        ['Nullartikel', 'unbestimmt (ein)', 'bestimmt (der)'],
+        ['Beruf, Funktion, Nationalität nach _sein/werden/als_: Sie ist **Ingenieurin**.',
+         'etwas zum ersten Mal genannt: Wir suchen **einen** Nachfolger.',
+         'schon bekannt: **Der** Nachfolger fängt im Mai an.'],
+        ['Stoffe und Abstrakta allgemein: Wir brauchen **Geduld**, **Wasser**, **Personal**.',
+         'ein Beispiel aus einer Gruppe: Das ist **ein** typischer Fehler.',
+         'eindeutig bestimmt: **die** erste Rate, **der** beste Preis, **die** Schweiz'],
+        ['Mengen- und Maßangaben: zwei Kilo **Mehl**, eine Tasse **Kaffee**.',
+         'nach _es gibt, haben, brauchen_: Hier gibt es **eine** Lösung.',
+         'Superlativ und Ordnungszahl: **das** größte Problem']
+      ] },
+    { h: 'Genitiv',
+      html: '<ul>' +
+        '<li>maskulin/neutrum: <b class="de">-s</b> oder <b class="de">-es</b> — des Vertrag<b>s</b>, des Kind<b>es</b> <span class="ru">(-es после -s, -ß, -x, -z, -tz и у односложных)</span></li>' +
+        '<li>feminin und Plural: keine Endung am Nomen — der Firma, der Verträge</li>' +
+        '<li>Namen: <span class="de">Annas Idee, Deutschlands Süden</span>; auf -s/-z: <span class="de">Thomas’ Auto</span> oder <span class="de">das Auto von Thomas</span></li>' +
+        '<li>gesprochene Sprache: lieber <b class="de">von + Dativ</b> — der Chef <em class="hl">von meiner Kollegin</em></li>' +
+        '<li>Nomen ohne Artikel/Adjektiv bleibt oft artikellos: <span class="de">die Qualität <em class="hl">des</em> Service / die Lieferung <em class="hl">von</em> Ersatzteilen</span></li>' +
+        '</ul>' },
+    { h: 'n-Deklination',
+      table: [
+        ['Kasus', 'der Kollege', 'der Herr', 'der Student', 'das Herz'],
+        ['Nominativ', 'der Kollege', 'der Herr', 'der Student', 'das Herz'],
+        ['Akkusativ', 'den Kollege**n**', 'den Herr**n**', 'den Student**en**', 'das Herz'],
+        ['Dativ', 'dem Kollege**n**', 'dem Herr**n**', 'dem Student**en**', 'dem Herz**en**'],
+        ['Genitiv', 'des Kollege**n**', 'des Herr**n**', 'des Student**en**', 'des Herz**ens**']
+      ] },
+    { h: 'Wer gehört dazu?',
+      html: '<p>Nur <b>maskuline</b> Nomen: auf <b class="de">-e</b> (Kollege, Kunde, Junge, Löwe, Name*), auf <b class="de">-ant, -ent, -ist, -at, -graf, -loge, -arch</b> (Praktikant, Student, Journalist, Soldat, Fotograf, Psychologe) sowie <b class="de">Herr, Mensch, Nachbar, Bauer, Held, Prinz, Christ, Nachbar</b>.</p>' +
+        '<p class="ru">* Группа на -e с генитивом на -ens: der Name – des Namens, ebenso Gedanke, Wille, Glaube, Buchstabe, Friede.</p>' },
+    { h: 'Drei Deklinationen nebeneinander',
+      table: [
+        ['Typ', 'Nominativ', 'Genitiv'],
+        ['normal', 'der Mann, das Kind', 'des Mannes, des Kindes'],
+        ['n-Deklination', 'der Herr, der Kunde', 'des Herrn, des Kunden'],
+        ['adjektivisch', 'der Angestellte / ein Angestellter, die Beamte / eine Beamtin', 'des Angestellten / eines Angestellten']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'genus', type: 'choice', title: 'Genusregeln', navTitle: 'Genus',
+      task: 'Welcher Artikel gehört zum Wort?',
+      items: [
+        { q: '___ Verantwortung', o: ['die', 'der', 'das'], a: 0, why: '-ung → feminin' },
+        { q: '___ Praktikant', o: ['der', 'die', 'das'], a: 0, why: '-ant → maskulin' },
+        { q: '___ Dokument', o: ['das', 'der', 'die'], a: 0, why: '-ment → neutrum' },
+        { q: '___ Sicherheit', o: ['die', 'der', 'das'], a: 0 },
+        { q: '___ Gebäude', o: ['das', 'der', 'die'], a: 0, why: 'Ge-…-e → neutrum' },
+        { q: '___ Qualität', o: ['die', 'der', 'das'], a: 0 },
+        { q: '___ Arbeitgeber', o: ['der', 'die', 'das'], a: 0, why: '-er (Person/Gerät) → maskulin' },
+        { q: '___ Datum', o: ['das', 'der', 'die'], a: 0, why: '-um → neutrum' },
+        { q: '___ Mannschaft', o: ['die', 'der', 'das'], a: 0 },
+        { q: '___ Kapitalismus', o: ['der', 'die', 'das'], a: 0 },
+        { q: '___ Mädchen', o: ['das', 'die', 'der'], a: 0, why: '-chen → immer neutrum, auch bei Personen.' },
+        { q: '___ Information', o: ['die', 'der', 'das'], a: 0 }
+      ]
+    },
+    {
+      id: 'artikel', type: 'blanks', title: 'Artikel oder Nullartikel?', navTitle: 'Artikel',
+      task: 'Ergänzen Sie den Artikel. **Steht kein Artikel, schreiben Sie ein Minuszeichen: –**',
+      items: [
+        { t: 'Meine Schwester ist *–|-* Ärztin von Beruf.', cue: 'Beruf nach _sein_ → kein Artikel' },
+        { t: 'Wir suchen *einen* Nachfolger für die Abteilung.' },
+        { t: '*Der* Nachfolger soll im Mai anfangen.', cue: 'jetzt schon bekannt' },
+        { t: 'Für dieses Projekt brauchen wir vor allem *–|-* Geduld.' },
+        { t: 'Nach dem Studium wurde er *–|-* Lehrer.' },
+        { t: 'Das ist *das* größte Problem unserer Abteilung.', cue: 'Superlativ' },
+        { t: 'Ich hätte gern zwei Kilo *–|-* Kartoffeln.' },
+        { t: 'Im Sommer fahren wir in *die* Schweiz.', cue: 'Länder mit Artikel' },
+        { t: 'Gibt es hier *eine* Möglichkeit, das Formular online einzureichen?' },
+        { t: 'Sie arbeitet als *–|-* Beraterin bei einer Bank.' }
+      ]
+    },
+    {
+      id: 'genitiv', type: 'blanks', title: 'Genitiv bilden', navTitle: 'Genitiv',
+      task: 'Ergänzen Sie Artikel und Nomenendung im Genitiv.',
+      items: [
+        { t: 'die Unterschrift *des* Geschäftsführer*s*' },
+        { t: 'der Inhalt *des* Vertrag*s|es*' },
+        { t: 'das Ergebnis *der* Prüfung', cue: 'feminin → keine Nomenendung' },
+        { t: 'die Qualität *der* Produkte', cue: 'Plural' },
+        { t: 'der Beginn *des* Semester*s*' },
+        { t: 'die Folgen *eines* Missverständnis*ses*', cue: 'nach -nis verdoppelt sich das s' },
+        { t: 'die Meinung *des* Kunde*n*', cue: 'n-Deklination' },
+        { t: 'die Adresse *der* Firma' },
+        { t: 'der Name *des* Kind*es*' },
+        { t: 'die Rolle *des* Mensch*en* in der Gesellschaft' }
+      ]
+    },
+    {
+      id: 'n-deklination', type: 'blanks', title: 'n-Deklination', navTitle: 'n-Deklination',
+      task: 'Ergänzen Sie die Endung — oder ein **–**, wenn keine Endung nötig ist.',
+      items: [
+        { t: 'Ich habe gestern mit dem Kollege*n* aus Hamburg telefoniert.' },
+        { t: 'Bitte schicken Sie die Unterlagen an Herr*n* Weber.' },
+        { t: 'Herr*–|-* Weber ist heute nicht im Haus.', cue: 'Nominativ Singular → keine Endung' },
+        { t: 'Wir haben einen neuen Praktikant*en* eingestellt.' },
+        { t: 'Der Praktikant*–|-* kommt aus Polen.' },
+        { t: 'Die Beschwerde des Kunde*n* liegt uns vor.' },
+        { t: 'Sprechen Sie bitte mit dem Nachbar*n* darüber.' },
+        { t: 'Für viele Mensch*en* ist das ein großes Problem.' },
+        { t: 'Der Name*–|-* des Kollege*n* steht im Protokoll.' },
+        { t: 'Wir danken dem Journalist*en* für den Hinweis.' },
+        { t: 'Ich habe den Fotograf*en* für Freitag gebucht.' },
+        { t: 'Das liegt mir sehr am Herz*en*.' }
+      ]
+    },
+    {
+      id: 'adjektivisch', type: 'choice', title: 'Adjektivische Deklination', navTitle: 'Adjektivisch',
+      task: 'Nomen wie _der Angestellte, der Beamte, der Deutsche, der Verwandte_ werden wie **Adjektive** dekliniert. Welche Form stimmt?',
+      items: [
+        { q: 'Er ist seit zehn Jahren ___ bei der Stadt.', o: ['Angestellter', 'Angestellte', 'Angestellten'], a: 0,
+          why: 'ohne Artikel/nach _ein_: ein Angestellt**er**.' },
+        { q: '___ wurde gestern befördert.', o: ['Der Angestellte', 'Der Angestellter', 'Den Angestellten'], a: 0 },
+        { q: 'Wir haben mit ___ gesprochen.', o: ['dem Angestellten', 'dem Angestellter', 'den Angestellte'], a: 0 },
+        { q: 'Sie arbeitet als ___ im Finanzamt.', o: ['Beamtin', 'Beamte', 'Beamter'], a: 0,
+          why: 'feminin: die Beamtin (nicht „die Beamte“ als Berufsbezeichnung nach _als_).' },
+        { q: 'Viele ___ waren von der Änderung betroffen.', o: ['Beamte', 'Beamten', 'Beamter'], a: 0,
+          why: 'Plural ohne Artikel: viele Beamt**e**.' },
+        { q: 'Ein ___ hat uns den Weg erklärt.', o: ['Deutscher', 'Deutsche', 'Deutschen'], a: 0 },
+        { q: 'Ich kenne ___ seit der Schulzeit.', o: ['die Verwandten', 'die Verwandte', 'der Verwandten'], a: 0,
+          why: 'Akkusativ Plural mit Artikel: die Verwandt**en**.' },
+        { q: 'Die Zahl ___ ist gestiegen.', o: ['der Arbeitslosen', 'die Arbeitslose', 'den Arbeitslosen'], a: 0 }
+      ]
+    },
+    {
+      id: 'indefinit', type: 'blanks', title: 'Indefinitpronomen', navTitle: 'Indefinit',
+      task: 'Ergänzen Sie _man, jemand, niemand, jeder, alle, keiner, einer, welche, beide(s), etwas, nichts_ in der richtigen Form.',
+      items: [
+        { t: 'In Deutschland sagt *man* zu Kolleginnen meistens „Sie“.' },
+        { t: 'Hat *jemand* meinen Ordner gesehen?' },
+        { t: 'Leider konnte mir *niemand* weiterhelfen.' },
+        { t: '*Jeder* Mitarbeiter bekommt einen eigenen Zugang.' },
+        { t: '*Alle* Teilnehmenden haben die Unterlagen bekommen.' },
+        { t: 'Ich habe noch Formulare. Brauchst du *welche*?', cue: 'Ersatz für einen Plural ohne Artikel' },
+        { t: 'Hast du einen Stift für mich? — Tut mir leid, ich habe *keinen*.' },
+        { t: 'Von den beiden Angeboten ist *keines|keins* wirklich gut.' },
+        { t: 'Sie hat zwei Vorschläge gemacht, und *beide* waren brauchbar.' },
+        { t: 'Kaffee oder Tee? — *Beides* bitte, wenn es geht.' },
+        { t: 'Ich muss Ihnen noch *etwas* Wichtiges sagen.' },
+        { t: 'Zu diesem Punkt gibt es *nichts* Neues.', cue: 'nach _etwas/nichts_ wird das Adjektiv großgeschrieben.' }
+      ]
+    },
+    {
+      id: 'endungen-match', type: 'match', title: 'Zuordnung: Endung und Genus', navTitle: 'Zuordnung',
+      task: 'Ordnen Sie die Endung dem Genus zu.',
+      items: [
+        { q: 'Runde 1', left: 'Endung', right: 'Artikel + Beispiel',
+          pairs: [
+            { l: '-ung', r: 'die Entscheidung' },
+            { l: '-ling', r: 'der Lehrling' },
+            { l: '-ment', r: 'das Dokument' },
+            { l: '-keit', r: 'die Möglichkeit' },
+            { l: '-ismus', r: 'der Journalismus' },
+            { l: '-chen', r: 'das Päckchen' }
+          ] },
+        { q: 'Runde 2', left: 'Endung', right: 'Artikel + Beispiel',
+          pairs: [
+            { l: '-ion', r: 'die Produktion' },
+            { l: '-or', r: 'der Motor' },
+            { l: '-um', r: 'das Praktikum' },
+            { l: '-schaft', r: 'die Belegschaft' },
+            { l: '-ent', r: 'der Student' },
+            { l: '-tum', r: 'das Eigentum' }
+          ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

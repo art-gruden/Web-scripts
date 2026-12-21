@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indirekte Rede und Konjunktiv 1 · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'indirekte-rede',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 59–61',
+  title: 'Indirekte Rede und Konjunktiv 1',
+  chapters: 'Kapitel 59–61',
+  lead: 'Die Form der Zeitungs- und Berichtssprache: Konjunktiv 1, der Ersatz durch Konjunktiv 2, die Vergangenheit der indirekten Rede sowie **Gerüchte mit sollen** und **Selbstaussagen mit wollen**.',
+  rules: [
+    { h: 'Formen des Konjunktiv 1',
+      table: [
+        ['Person', 'sagen', 'haben', 'sein', 'können'],
+        ['ich', 'sage _(= Indikativ → sagte)_', 'habe _(→ hätte)_', 'sei', 'könne'],
+        ['du', 'sagest', 'habest', 'seist', 'könnest'],
+        ['er/sie/es', '**sage**', '**habe**', '**sei**', '**könne**'],
+        ['wir', 'sagen _(= Indikativ → sagten)_', 'haben _(→ hätten)_', 'seien', 'können _(→ könnten)_'],
+        ['ihr', 'saget', 'habet', 'seiet', 'könnet'],
+        ['sie/Sie', 'sagen _(= Indikativ → sagten)_', 'haben _(→ hätten)_', 'seien', 'können _(→ könnten)_']
+      ] },
+    { h: 'Die wichtigste Regel',
+      html: '<p>Gebraucht wird vor allem die <b>3. Person Singular</b>: <span class="de">er sage, sie habe, er komme, sie wisse, er müsse</span>. Ist die Form des Konjunktiv 1 mit dem <b>Indikativ identisch</b> (meist bei <i>ich, wir, sie/Sie</i>), nimmt man den <b class="de">Konjunktiv 2</b>: <span class="de">sie sagten, sie hätten, sie könnten</span>; notfalls <span class="de">würde + Infinitiv</span>.</p>' +
+        '<p><b class="de">sein</b> ist die Ausnahme: <span class="de">sei / seien</span> sind immer eindeutig.</p>' },
+    { h: 'Zeitstufen — nur drei',
+      table: [
+        ['direkte Rede', 'indirekte Rede', 'Beispiel'],
+        ['Präsens', 'Konjunktiv 1 Gegenwart', '„Ich arbeite daran.“ → Er sagte, er **arbeite** daran.'],
+        ['Perfekt / Präteritum / Plusquamperfekt', '**eine** Vergangenheitsform: habe/sei + Partizip II', '„Ich habe es geschickt.“ / „Ich schickte es.“ → Er sagte, er **habe** es **geschickt**.'],
+        ['Futur I', 'werde + Infinitiv', '„Ich werde kommen.“ → Er sagte, er **werde kommen**.']
+      ] },
+    { h: 'Was sich sonst noch ändert',
+      html: '<ul>' +
+        '<li><b>Pronomen</b>: „<i>Ich</i> habe <i>meine</i> Mail geschickt.“ → Sie sagte, <i>sie</i> habe <i>ihre</i> Mail geschickt.</li>' +
+        '<li><b>Zeit- und Ortsangaben</b>: heute → an diesem Tag, morgen → am nächsten Tag, hier → dort.</li>' +
+        '<li><b>Ja/Nein-Fragen</b> mit <b class="de">ob</b>, W-Fragen mit dem W-Wort: Er fragte, <i>ob</i> wir Zeit hätten. / Er fragte, <i>wann</i> wir Zeit hätten.</li>' +
+        '<li><b>Aufforderungen</b> mit <b class="de">sollen</b> (oder höflich <b class="de">mögen</b>): „Rufen Sie mich an!“ → Er bat mich, ich <i>solle</i> ihn anrufen.</li>' +
+        '<li><b class="de">dass</b> ist möglich, aber nicht nötig: Er sagte, <i>dass</i> er komme. / Er sagte, er komme.</li>' +
+        '</ul>' },
+    { h: 'Gerücht, Selbstaussage, Distanz (Kapitel 61)',
+      table: [
+        ['Form', 'Bedeutung', 'Beispiel'],
+        ['**sollen**', 'Andere behaupten es — Gerücht', 'Die Firma **soll** Stellen streichen.'],
+        ['**wollen**', 'Die Person behauptet es über sich selbst', 'Er **will** von nichts gewusst haben.'],
+        ['**angeblich**', 'Distanz des Sprechers', '**Angeblich** war er krank.'],
+        ['Konjunktiv 1 allein', 'reine Wiedergabe, keine Wertung', 'Laut Bericht **liege** der Umsatz höher.']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'formen', type: 'blanks', title: 'Formen des Konjunktiv 1', navTitle: 'Formen',
+      task: 'Setzen Sie die Form der **3. Person** ein.',
+      items: [
+        { t: 'Er sagt, er *komme:kommen* gleich.' },
+        { t: 'Sie behauptet, sie *habe:haben* nichts davon gewusst.' },
+        { t: 'Der Kollege meint, das *sei:sein* kein Problem.' },
+        { t: 'Man sagt, er *wisse:wissen* mehr, als er zugibt.' },
+        { t: 'Die Leitung erklärt, sie *müsse:müssen* sparen.' },
+        { t: 'Er sagt, er *könne:können* den Termin nicht einhalten.' },
+        { t: 'Sie schreibt, sie *werde:werden* sich morgen melden.' },
+        { t: 'Der Bericht sagt, die Zahlen *seien:sein* gestiegen.', cue: 'Plural von sein' },
+        { t: 'Er betont, er *gebe:geben* sich große Mühe.' },
+        { t: 'Sie sagt, sie *nehme:nehmen* an der Schulung teil.' }
+      ]
+    },
+    {
+      id: 'ersatz', type: 'choice', title: 'Konjunktiv 1 oder Konjunktiv 2?', navTitle: 'Ersatzform',
+      task: 'Welche Form ist in der indirekten Rede üblich?',
+      items: [
+        { q: '„Wir haben keine Zeit.“ → Sie sagten, sie ___ keine Zeit.', o: ['hätten', 'haben', 'habe'], a: 0,
+          why: '_sie haben_ wäre mit dem Indikativ identisch → Konjunktiv 2.' },
+        { q: '„Er hat keine Zeit.“ → Sie sagte, er ___ keine Zeit.', o: ['habe', 'hätte', 'hat'], a: 0,
+          why: '3. Person Singular ist eindeutig → Konjunktiv 1.' },
+        { q: '„Wir sind zufrieden.“ → Sie erklärten, sie ___ zufrieden.', o: ['seien', 'wären', 'sind'], a: 0,
+          why: '_sein_ hat eine eigene Pluralform: seien.' },
+        { q: '„Die Kollegen arbeiten daran.“ → Er sagte, die Kollegen ___ daran.', o: ['arbeiteten', 'arbeiten', 'arbeite'], a: 0 },
+        { q: '„Ich verstehe das nicht.“ → Er sagte, er ___ das nicht.', o: ['verstehe', 'verstünde', 'versteht'], a: 0 },
+        { q: '„Wir können liefern.“ → Sie teilten mit, sie ___ liefern.', o: ['könnten', 'können', 'könne'], a: 0 },
+        { q: '„Sie bezahlen pünktlich.“ → Man sagt, sie ___ pünktlich.', o: ['würden pünktlich bezahlen', 'bezahlen pünktlich', 'bezahle pünktlich'], a: 0,
+          why: 'Wenn auch der Konjunktiv 2 ungewöhnlich klingt, hilft _würde_ + Infinitiv.' },
+        { q: '„Ich bin unschuldig.“ → Er beteuerte, er ___ unschuldig.', o: ['sei', 'wäre', 'ist'], a: 0 }
+      ]
+    },
+    {
+      id: 'gegenwart', type: 'transform', title: 'Direkte → indirekte Rede', navTitle: 'Gegenwart',
+      task: 'Geben Sie die Aussage indirekt wieder. Beginnen Sie mit der Vorgabe.',
+      items: [
+        { q: '„Ich arbeite gerade an dem Angebot.“ → Er sagt, …',
+          a: ['Er sagt, er arbeite gerade an dem Angebot'], h: 'Pronomen anpassen: ich → er' },
+        { q: '„Wir brauchen mehr Personal.“ → Die Abteilungsleiterin erklärt, …',
+          a: ['Die Abteilungsleiterin erklärt, sie brauchten mehr Personal'],
+          h: '_wir brauchen_ = Indikativ → Konjunktiv 2' },
+        { q: '„Das Gerät ist defekt.“ → Der Techniker meldet, …',
+          a: ['Der Techniker meldet, das Gerät sei defekt'] },
+        { q: '„Ich kann den Termin leider nicht einhalten.“ → Sie schreibt, …',
+          a: ['Sie schreibt, sie könne den Termin leider nicht einhalten'] },
+        { q: '„Die Lieferung kommt morgen an.“ → Der Lieferant sagt, …',
+          a: ['Der Lieferant sagt, die Lieferung komme am nächsten Tag an',
+              'Der Lieferant sagt, die Lieferung komme morgen an'],
+          h: 'Zeitangabe verschieben: morgen → am nächsten Tag' },
+        { q: '„Wir haben Ihre Mail nie bekommen.“ → Sie behaupten, …',
+          a: ['Sie behaupten, sie hätten meine Mail nie bekommen',
+              'Sie behaupten, sie hätten unsere Mail nie bekommen'] },
+        { q: '„Ich will mich bewerben.“ → Mein Kollege erzählt, …',
+          a: ['Mein Kollege erzählt, er wolle sich bewerben'] }
+      ]
+    },
+    {
+      id: 'vergangenheit', type: 'transform', title: 'Indirekte Rede in der Vergangenheit', navTitle: 'Vergangenheit',
+      task: 'Alle Vergangenheitsformen werden zu **habe / sei + Partizip II**.',
+      items: [
+        { q: '„Ich habe die Unterlagen gestern geschickt.“ → Er sagte, …',
+          a: ['Er sagte, er habe die Unterlagen am Tag zuvor geschickt',
+              'Er sagte, er habe die Unterlagen gestern geschickt'] },
+        { q: '„Wir waren pünktlich da.“ → Sie versicherten, …',
+          a: ['Sie versicherten, sie seien pünktlich da gewesen'] },
+        { q: '„Der Kunde rief mehrmals an.“ → Die Kollegin berichtete, …',
+          a: ['Die Kollegin berichtete, der Kunde habe mehrmals angerufen'] },
+        { q: '„Ich hatte von dem Problem nichts gewusst.“ → Er beteuerte, …',
+          a: ['Er beteuerte, er habe von dem Problem nichts gewusst'] },
+        { q: '„Die Maschine ist zweimal ausgefallen.“ → Der Bericht stellt fest, …',
+          a: ['Der Bericht stellt fest, die Maschine sei zweimal ausgefallen'] },
+        { q: '„Wir konnten nicht liefern.“ → Sie erklärten, …',
+          a: ['Sie erklärten, sie hätten nicht liefern können'],
+          h: 'Modalverb in der Vergangenheit: hätten + Infinitiv + Modalverb' }
+      ]
+    },
+    {
+      id: 'fragen', type: 'transform', title: 'Fragen und Aufforderungen', navTitle: 'Fragen',
+      task: 'Geben Sie Frage oder Aufforderung indirekt wieder.',
+      items: [
+        { q: '„Haben Sie das Formular ausgefüllt?“ → Er fragte, …',
+          a: ['Er fragte, ob ich das Formular ausgefüllt hätte',
+              'Er fragte, ob ich das Formular ausgefüllt habe'], h: 'Ja/Nein-Frage → ob' },
+        { q: '„Wann beginnt die Sitzung?“ → Sie wollte wissen, …',
+          a: ['Sie wollte wissen, wann die Sitzung beginne'] },
+        { q: '„Rufen Sie mich bitte morgen zurück!“ → Er bat mich, …',
+          a: ['Er bat mich, ich solle ihn am nächsten Tag zurückrufen',
+              'Er bat mich, ich solle ihn morgen zurückrufen'], h: 'Aufforderung → sollen' },
+        { q: '„Warum habt ihr nicht Bescheid gesagt?“ → Der Chef fragte, …',
+          a: ['Der Chef fragte, warum wir nicht Bescheid gesagt hätten'] },
+        { q: '„Schicken Sie die Rechnung bitte per Post!“ → Die Kundin verlangte, …',
+          a: ['Die Kundin verlangte, wir sollten die Rechnung per Post schicken'] },
+        { q: '„Können Sie das bis Freitag erledigen?“ → Sie fragte, …',
+          a: ['Sie fragte, ob ich das bis Freitag erledigen könne',
+              'Sie fragte, ob ich das bis Freitag erledigen könnte'] }
+      ]
+    },
+    {
+      id: 'geruecht', type: 'choice', title: 'Gerücht oder Selbstaussage?', navTitle: 'sollen/wollen',
+      task: 'Wer behauptet das?',
+      items: [
+        { q: 'Der Betrieb soll bald geschlossen werden.', o: ['andere Leute behaupten es', 'der Betrieb behauptet es selbst', 'es ist amtlich bestätigt'], a: 0 },
+        { q: 'Er will den Fehler sofort bemerkt haben.', o: ['er selbst behauptet es', 'andere behaupten es', 'alle wissen es sicher'], a: 0 },
+        { q: 'Die neue Leitung soll sehr jung sein.', o: ['Gerücht', 'Selbstaussage', 'eigene Beobachtung'], a: 0 },
+        { q: 'Sie will nie eine Mahnung erhalten haben.', o: ['Selbstaussage, die der Sprecher bezweifelt', 'Gerücht', 'Tatsache'], a: 0 },
+        { q: 'Angeblich wurde der Termin verschoben.', o: ['der Sprecher distanziert sich', 'der Sprecher ist sicher', 'der Sprecher war dabei'], a: 0 },
+        { q: 'Laut Pressemitteilung liege der Umsatz über dem Vorjahr.', o: ['neutrale Wiedergabe einer Quelle', 'Gerücht', 'Selbstaussage'], a: 0 }
+      ]
+    },
+    {
+      id: 'erkennen', type: 'mark', title: 'Konjunktiv-1-Formen erkennen', navTitle: 'Erkennen',
+      task: 'Markieren Sie **alle Verbformen im Konjunktiv 1 oder in der Ersatzform Konjunktiv 2**.',
+      items: [
+        { t: 'Der Sprecher erklärte, das Unternehmen *sei* gut aufgestellt und *plane* keine Entlassungen.' },
+        { t: 'Sie sagte, sie *habe* die Mail bereits beantwortet.' },
+        { t: 'Die Mitarbeitenden betonten, sie *hätten* von der Änderung nichts gewusst.' },
+        { t: 'Im Bericht heißt es, die Kosten *seien* deutlich *gestiegen*.' },
+        { t: 'Er fragte, ob wir den Vertrag schon *geprüft* *hätten*.' },
+        { t: 'Der Kunde meinte, er *werde* sich am nächsten Tag *melden*.' }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

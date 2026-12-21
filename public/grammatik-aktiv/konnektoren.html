@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doppelkonnektoren, Negation, irgend… · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'konnektoren',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 73–76',
+  title: 'Doppelkonnektoren, Negation, irgend…',
+  chapters: 'Kapitel 73–76',
+  lead: 'Zweiteilige Konnektoren wie **entweder … oder**, die Negationswörter von _nie_ bis _keineswegs_, die Wortfamilie **irgend…** und die Richtungswörter _rauf, rein, hin, her_.',
+  rules: [
+    { h: 'Doppelkonnektoren',
+      table: [
+        ['Konnektor', 'Bedeutung', 'Beispiel'],
+        ['entweder … oder', 'eins von beiden', '**Entweder** wir verschieben den Termin, **oder** wir arbeiten länger.'],
+        ['weder … noch', 'beides nicht — ohne weitere Verneinung!', 'Er hat **weder** angerufen **noch** geschrieben.'],
+        ['nicht nur … sondern auch', 'beides, das zweite überrascht', 'Sie spricht **nicht nur** Englisch, **sondern auch** Polnisch.'],
+        ['sowohl … als auch', 'beides gleichwertig', '**Sowohl** die Technik **als auch** der Service stimmen.'],
+        ['zwar … aber', 'Einräumung + Einwand', 'Das Angebot ist **zwar** günstig, **aber** die Lieferzeit ist lang.'],
+        ['einerseits … andererseits', 'zwei Seiten einer Sache', '**Einerseits** spart man Zeit, **andererseits** steigen die Kosten.'],
+        ['je … desto/umso', 'parallele Steigerung', '**Je** früher wir anfangen, **desto** ruhiger wird es.'],
+        ['mal … mal', 'wechselnd', '**Mal** funktioniert es, **mal** nicht.']
+      ] },
+    { h: 'Wortstellung bei Doppelkonnektoren',
+      html: '<ul>' +
+        '<li><b class="de">entweder</b> auf Position 1 → Verb folgt; oder nach dem Verb: <span class="de">Entweder <em class="hl">rufen</em> wir an oder wir schreiben. / Wir rufen entweder an oder wir schreiben.</span></li>' +
+        '<li><b class="de">weder … noch</b>: Nach <i>noch</i> folgt das <b>Verb</b>, wenn ein ganzer Satz kommt: <span class="de">Er hat nicht angerufen, noch <em class="hl">hat</em> er geschrieben.</span> _(gehoben)_</li>' +
+        '<li><b class="de">zwar … aber</b>: <i>zwar</i> steht im Mittelfeld oder auf Position 1, <i>aber</i> ist Position 0.</li>' +
+        '<li><b class="de">je … desto</b>: <i>je</i> + Komparativ leitet einen <b>Nebensatz</b> ein (Verb am Ende), <i>desto</i> + Komparativ steht im <b>Hauptsatz</b> vor dem Verb.</li>' +
+        '</ul>' },
+    { h: 'Negationswörter',
+      table: [
+        ['Wort', 'negiert', 'Beispiel'],
+        ['nicht / kein', 'Satz oder Nomen', 'Ich habe **keine** Zeit. Ich komme **nicht**.'],
+        ['nie, niemals, nie wieder', 'Zeit', 'Das ist mir **noch nie** passiert.'],
+        ['nirgends, nirgendwo, nirgendwohin', 'Ort und Richtung', 'Ich finde die Datei **nirgends**.'],
+        ['niemand, keiner', 'Person', '**Niemand** hat Bescheid gesagt.'],
+        ['nichts', 'Sache', 'Davon weiß ich **nichts**.'],
+        ['nicht mehr / noch nicht', 'Veränderung in der Zeit', 'Er arbeitet hier **nicht mehr**. Sie ist **noch nicht** da.'],
+        ['keineswegs, auf keinen Fall, gar nicht', 'Verstärkung', 'Das war **keineswegs** beabsichtigt.'],
+        ['kaum', 'fast nicht', 'Ich habe **kaum** geschlafen.']
+      ] },
+    { h: 'irgend…',
+      html: '<p><b class="de">irgend-</b> macht das Wort unbestimmt: <span class="de">irgendwer, irgendjemand, irgendetwas, irgendwo, irgendwohin, irgendwann, irgendwie, irgendein, irgendwelche</span>.</p>' +
+        '<p class="de">Hat <em class="hl">irgendjemand</em> <em class="hl">irgendetwas</em> gesehen? — Nein, <em class="hl">niemand</em> hat <em class="hl">etwas</em> gesehen.</p>' +
+        '<p class="ru">В отрицательном ответе <b>irgend…</b> превращается в niemand / nichts / nirgends, и второго отрицания уже не ставят: «niemand hat <i>etwas</i> gesehen», а не «niemand hat nichts gesehen».</p>' },
+    { h: 'Position und Direktion',
+      table: [
+        ['Richtung (wohin?)', 'Ort (wo?)'],
+        ['hinauf / rauf, hinunter / runter, hinein / rein, hinaus / raus, herüber / rüber',
+         'oben, unten, drinnen, draußen, vorn, hinten'],
+        ['**hin-** = vom Sprecher weg: Geh bitte **hin**ein.', '**her-** = zum Sprecher: Komm **her**ein!'],
+        ['Kommen Sie bitte **rein**! _(umgangssprachlich für herein)_', 'Er wartet schon **drinnen**.']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'doppel', type: 'blanks', title: 'Doppelkonnektoren einsetzen', navTitle: 'Doppelkonnektoren',
+      task: 'Ergänzen Sie beide Teile.',
+      items: [
+        { t: '*Entweder* wir verschieben den Termin *oder* wir arbeiten am Samstag.' },
+        { t: 'Er hat sich *weder* gemeldet *noch* die Unterlagen geschickt.' },
+        { t: 'Sie spricht *nicht* *nur* Englisch, *sondern* *auch* fließend Polnisch.' },
+        { t: '*Sowohl* die Qualität *als* *auch* der Preis haben uns überzeugt.' },
+        { t: 'Das Angebot ist *zwar* günstig, *aber* die Lieferzeit ist zu lang.' },
+        { t: '*Je* mehr Leute mitreden, *desto* länger dauert die Entscheidung.' },
+        { t: '*Einerseits* spart die Umstellung Zeit, *andererseits* kostet sie viel Geld.' },
+        { t: '*Mal* klappt die Verbindung, *mal* bricht sie nach zwei Minuten ab.' },
+        { t: 'Wir brauchen *entweder* mehr Personal *oder* weniger Aufträge.' },
+        { t: 'Ich habe *weder* Zeit *noch* Lust, das noch einmal zu erklären.' }
+      ]
+    },
+    {
+      id: 'doppel-bau', type: 'order', title: 'Wortstellung bei Doppelkonnektoren', navTitle: 'Wortstellung',
+      task: 'Bilden Sie den Satz.',
+      items: [
+        { cue: 'Beginn mit _entweder_ — Verb auf Position 2', a: ['Entweder rufen wir an oder wir schreiben eine Mail'] },
+        { cue: '_weder … noch_ im Mittelfeld', a: ['Er hat weder angerufen noch eine Nachricht hinterlassen'] },
+        { cue: '_nicht nur … sondern auch_', a: ['Wir suchen nicht nur einen Entwickler, sondern auch eine Projektleiterin'] },
+        { cue: '_zwar … aber_, Beginn mit dem Subjekt', a: ['Die Software ist zwar teuer, aber sie spart viel Zeit'] },
+        { cue: '_je … desto_ — Nebensatz zuerst', a: ['Je genauer die Vorgaben sind, desto weniger Rückfragen gibt es'] },
+        { cue: '_sowohl … als auch_ als Subjekt', a: ['Sowohl die Technik als auch der Service haben funktioniert'] }
+      ]
+    },
+    {
+      id: 'negation', type: 'blanks', title: 'Negationswörter', navTitle: 'Negation',
+      task: 'Setzen Sie das passende Negationswort ein.',
+      items: [
+        { t: 'Ich habe den Ordner *nirgends|nirgendwo* finden können.' },
+        { t: '*Niemand* wusste, wer den Termin abgesagt hatte.' },
+        { t: 'Von dieser Regelung weiß ich *nichts*.' },
+        { t: 'So etwas ist mir noch *nie* passiert.' },
+        { t: 'Er arbeitet seit Mai *nicht* *mehr* bei uns.' },
+        { t: 'Die Lieferung ist leider *noch* *nicht* angekommen.' },
+        { t: 'Das war *keineswegs* als Kritik gemeint.' },
+        { t: 'Ich habe letzte Nacht *kaum* geschlafen.' },
+        { t: 'Auf *keinen* Fall dürfen die Daten weitergegeben werden.' },
+        { t: 'Sie hat *keine* einzige Rückfrage gestellt.' }
+      ]
+    },
+    {
+      id: 'irgend', type: 'blanks', title: 'irgend… und die Antwort darauf', navTitle: 'irgend…',
+      task: 'Ergänzen Sie ein Wort mit **irgend…** — oder im negativen Satz das passende Negationswort.',
+      items: [
+        { t: 'Hat *irgendjemand|irgendwer* meinen Schlüssel gesehen? — Nein, *niemand*.' },
+        { t: 'Ist *irgendetwas* passiert? — Nein, es ist *nichts* passiert.' },
+        { t: 'Haben Sie den Bericht *irgendwo* gesehen? — Nein, *nirgends|nirgendwo*.' },
+        { t: 'Wir müssen das *irgendwie* lösen, auch wenn ich noch nicht weiß, wie.' },
+        { t: 'Melden Sie sich *irgendwann* nächste Woche, der Tag ist mir egal.' },
+        { t: 'Gibt es *irgendwelche* Einwände? — Nein, *keine*.' },
+        { t: 'Haben Sie *irgendeinen* Nachweis dabei? — Leider *keinen*.' },
+        { t: 'Ich würde am liebsten *irgendwohin* fahren, wo es ruhig ist.' }
+      ]
+    },
+    {
+      id: 'richtung', type: 'choice', title: 'Position und Direktion', navTitle: 'Richtung',
+      task: 'Welche Form passt?',
+      items: [
+        { q: 'Der Chef ruft von drinnen: „Kommen Sie bitte ___!“', o: ['herein', 'hinein', 'drinnen'], a: 0,
+          why: '_her-_ = zum Sprecher hin.' },
+        { q: 'Ich stehe vor der Tür und sage zum Kollegen: „Geh schon mal ___.“', o: ['hinein', 'herein', 'drinnen'], a: 0 },
+        { q: 'Warten Sie bitte ___, der Raum ist noch besetzt.', o: ['draußen', 'hinaus', 'heraus'], a: 0,
+          why: 'Frage _wo?_ → Ortsangabe.' },
+        { q: 'Die Akten müssen noch ___ in den Keller.', o: ['runter', 'unten', 'herunten'], a: 0 },
+        { q: 'Der Drucker steht ___ im zweiten Stock.', o: ['oben', 'rauf', 'hinauf'], a: 0 },
+        { q: 'Können Sie die Kiste bitte ___tragen? _(zu mir, in den ersten Stock)_', o: ['herauf', 'hinauf', 'oben'], a: 0 }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

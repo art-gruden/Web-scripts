@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Konjunktiv 2 · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'konjunktiv-2',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 9–13',
+  title: 'Konjunktiv 2',
+  chapters: 'Kapitel 9–13',
+  lead: 'Formen der Gegenwart und der Vergangenheit, Höflichkeit, Ratschläge, Vorwürfe, irreale Wünsche, Bedingungen und Vergleiche. **Aufgaben nach den Übungstypen des Buches — eigene Sätze zum gleichen Stoff.**',
+  rules: [
+    { h: 'Formen: Gegenwart',
+      html: '<p>Grundform: <b class="de">würde + Infinitiv</b>. Nur bei wenigen Verben benutzt man die eigene Form — bei <i>sein, haben</i>, den Modalverben und einigen starken Verben.</p>',
+      table: [
+        ['eigene Form üblich', 'Beispiel', 'mit würde (umgangssprachlich/sonst)'],
+        ['sein, haben', '**wäre**, **hätte**', '—'],
+        ['Modalverben', '**könnte, müsste, dürfte, sollte, wollte**', '—'],
+        ['werden, wissen, brauchen', '**würde, wüsste, bräuchte**', '—'],
+        ['häufige starke Verben', '**käme, ginge, gäbe, bliebe, ließe, fände**', 'würde kommen, würde gehen …'],
+        ['alle übrigen Verben', '—', '**würde** + arbeiten, lernen, fahren …']
+      ] },
+    { h: 'Formen: Vergangenheit',
+      html: '<p>Für die Vergangenheit gibt es <b>nur eine</b> Form: <b class="de">hätte / wäre + Partizip II</b>.</p>' +
+            '<ul>' +
+            '<li>Ich <em class="hl">hätte</em> dich gern <em class="hl">angerufen</em>. — <span class="ru">я бы тебе позвонил</span></li>' +
+            '<li>Wir <em class="hl">wären</em> früher <em class="hl">losgefahren</em>. — <span class="ru">мы бы выехали раньше</span></li>' +
+            '<li>Mit Modalverb: Ich <em class="hl">hätte</em> früher <em class="hl">losfahren müssen</em>. ' +
+            '<span class="ru">(hätte + Infinitiv + Modalverb im Infinitiv — никакого Partizip II!)</span></li>' +
+            '</ul>' },
+    { h: 'Funktionen',
+      table: [
+        ['Funktion', 'Beispiel', 'Signal'],
+        ['Höflichkeit', 'Könnten Sie mir bitte helfen?', 'Frage mit könnte/würde/dürfte'],
+        ['Vorschlag', 'Wir könnten das Treffen verschieben.', 'könnte'],
+        ['Ratschlag', 'An deiner Stelle würde ich mich bewerben.', 'an deiner Stelle, sollte'],
+        ['Vorwurf (Vergangenheit)', 'Du hättest früher Bescheid sagen sollen.', 'hätte + sollen/müssen'],
+        ['Wunsch', 'Ich hätte gern einen Termin am Montag.', 'immer mit gern(e)/lieber/am liebsten'],
+        ['irrealer Wunsch', 'Wenn ich doch mehr Zeit hätte! / Hätte ich doch mehr Zeit!', 'doch, bloß, nur'],
+        ['irreale Bedingung', 'Wenn ich Zeit hätte, würde ich mitkommen.', 'wenn …, sonst, ohne …'],
+        ['irrealer Vergleich', 'Er tut so, als ob er alles wüsste. / als wüsste er alles.', 'als ob + Endstellung / als + Verb'],
+        ['irreale Folge', 'Die Frist ist zu kurz, als dass wir das schaffen könnten.', 'zu …, als dass']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'formen-gegenwart', type: 'blanks', title: 'Formen der Gegenwart', navTitle: 'Formen',
+      task: 'Setzen Sie den Konjunktiv 2 der Gegenwart ein. Bei Verben ohne eigene Form benutzen Sie **würde + Infinitiv**.',
+      items: [
+        { t: 'Wenn ich mehr Zeit *hätte:haben*, *würde* ich einen Sprachkurs *besuchen*.' },
+        { t: 'An Ihrer Stelle *wäre:sein* ich vorsichtiger.' },
+        { t: '*Könnten:können* Sie mir bitte die Unterlagen bis Freitag schicken?' },
+        { t: 'Ohne deine Hilfe *wüsste:wissen* ich nicht weiter.' },
+        { t: 'Wir *müssten:müssen* eigentlich schon im Büro sein.' },
+        { t: 'Ich *bräuchte:brauchen* dafür noch zwei Tage.', cue: 'Umgangssprachlich auch: _würde … brauchen_.' },
+        { t: 'Wenn er pünktlicher *käme:kommen*, *gäbe:geben* es weniger Ärger.' },
+        { t: 'Das *dürfte:dürfen* kaum ein Problem sein.', cue: 'Vermutung: „wahrscheinlich kein Problem“.' },
+        { t: 'Mein Kollege *würde* nie etwas ohne Absprache *entscheiden*.', cue: 'entscheiden — kein eigener Konjunktiv 2 mehr üblich.' },
+        { t: 'Was *würdest* du an meiner Stelle *machen*?' },
+        { t: 'Wenn das Team zusammenhielte, *bliebe:bleiben* die Stimmung besser.' },
+        { t: 'Ich *sollte:sollen* mich wirklich einmal bei ihr melden.' }
+      ]
+    },
+    {
+      id: 'funktion', type: 'choice', title: 'Welche Funktion?', navTitle: 'Funktion',
+      task: 'Was drückt der Satz aus? Wählen Sie die passende Bedeutung.',
+      items: [
+        { q: 'Würden Sie bitte das Fenster schließen?', o: ['höfliche Bitte', 'irrealer Wunsch', 'Vorwurf'], a: 0,
+          why: 'Frage mit _würden Sie_ = Höflichkeit, kein Irrealis.' },
+        { q: 'Du hättest mich ruhig anrufen können.', o: ['Vorwurf über die Vergangenheit', 'höflicher Vorschlag', 'irreale Bedingung'], a: 0,
+          why: '_hätte_ + Infinitiv + Modalverb = Vorwurf: Es ist nicht passiert und nicht mehr zu ändern.' },
+        { q: 'Wenn ich doch nur früher davon erfahren hätte!', o: ['irrealer Wunsch (Bedauern)', 'Ratschlag', 'Vermutung'], a: 0,
+          why: 'Partikel _doch nur_ + Konjunktiv 2 Vergangenheit = Bedauern.' },
+        { q: 'Wir könnten den Termin auch auf nächste Woche legen.', o: ['Vorschlag', 'Vorwurf', 'irrealer Vergleich'], a: 0 },
+        { q: 'Sie tut so, als ob sie das Protokoll nie gelesen hätte.', o: ['irrealer Vergleich', 'höfliche Bitte', 'irreale Folge'], a: 0,
+          why: '_als ob_ + Konjunktiv 2 — die Wirklichkeit ist anders: Sie hat es gelesen.' },
+        { q: 'Ich hätte gern einen Termin bei Frau Berger.', o: ['Wunsch', 'irreale Bedingung', 'Vorwurf'], a: 0,
+          why: '_hätte gern_ ist ein normaler, höflich formulierter Wunsch.' },
+        { q: 'An deiner Stelle würde ich noch einmal nachfragen.', o: ['Ratschlag', 'irrealer Wunsch', 'Vermutung'], a: 0 },
+        { q: 'Das Angebot ist zu teuer, als dass wir es annehmen könnten.', o: ['irreale Folge', 'Ratschlag', 'höfliche Bitte'], a: 0,
+          why: '_zu …, als dass_ + Konjunktiv 2: Die Folge tritt gerade nicht ein.' },
+        { q: 'Hätten wir bloß einen Plan B gehabt!', o: ['irrealer Wunsch (Vergangenheit)', 'Vorschlag', 'Höflichkeit'], a: 0,
+          why: 'Verb auf Position 1 + _bloß_ — der Wunschsatz steht allein, ohne Hauptsatz.' },
+        { q: 'Dürfte ich Sie kurz unterbrechen?', o: ['sehr höfliche Bitte', 'Vorwurf', 'irreale Bedingung'], a: 0 }
+      ]
+    },
+    {
+      id: 'ratschlaege', type: 'transform', title: 'Ratschläge und Vorschläge', navTitle: 'Ratschläge',
+      task: 'Formulieren Sie einen Ratschlag im Konjunktiv 2 der Gegenwart. Benutzen Sie die Vorgabe in Klammern.',
+      items: [
+        { q: 'Ich schlafe in letzter Zeit sehr schlecht. _(an deiner Stelle · abends keinen Kaffee mehr trinken)_',
+          a: ['An deiner Stelle würde ich abends keinen Kaffee mehr trinken'],
+          h: 'An deiner Stelle + würde + ich + …', ph: 'An deiner Stelle würde ich …' },
+        { q: 'Mein Chef weiß nichts von dem Problem. _(du · ihn so bald wie möglich informieren · sollen)_',
+          a: ['Du solltest ihn so bald wie möglich informieren'], h: 'sollte = Ratschlag' },
+        { q: 'Wir kommen mit dem Projekt nicht weiter. _(wir · einen externen Berater holen · können)_',
+          a: ['Wir könnten einen externen Berater holen'] },
+        { q: 'Die Bewerbungsfrist läuft morgen ab. _(ich an Ihrer Stelle · die Unterlagen heute abschicken)_',
+          a: ['Ich würde an Ihrer Stelle die Unterlagen heute abschicken',
+              'An Ihrer Stelle würde ich die Unterlagen heute abschicken'] },
+        { q: 'Meine Kollegin versteht die neue Software nicht. _(sie · an einer Schulung teilnehmen · sollen)_',
+          a: ['Sie sollte an einer Schulung teilnehmen'] },
+        { q: 'Ich bin ständig im Stress. _(du · dir feste Pausen einplanen · sollen)_',
+          a: ['Du solltest dir feste Pausen einplanen'] },
+        { q: 'Das Meeting dauert immer zu lange. _(man · eine Tagesordnung schreiben · können)_',
+          a: ['Man könnte eine Tagesordnung schreiben'] },
+        { q: 'Ich habe die Rechnung noch nicht bezahlt. _(du · das besser heute erledigen)_',
+          a: ['Du würdest das besser heute erledigen', 'Das würdest du besser heute erledigen'],
+          h: 'würde + besser + Infinitiv am Satzende' }
+      ]
+    },
+    {
+      id: 'vorwuerfe', type: 'transform', title: 'Vorwürfe und Bedauern (Vergangenheit)', navTitle: 'Vorwürfe',
+      task: 'Es ist schiefgegangen und nicht mehr zu ändern. Schreiben Sie den Satz im **Konjunktiv 2 der Vergangenheit**.',
+      items: [
+        { q: 'Du hast mir nicht Bescheid gesagt. _(du · mir Bescheid sagen · können)_',
+          a: ['Du hättest mir Bescheid sagen können'], h: 'hätte + Infinitiv + Modalverb im Infinitiv' },
+        { q: 'Wir sind zu spät losgefahren. _(wir · früher losfahren · müssen)_',
+          a: ['Wir hätten früher losfahren müssen'] },
+        { q: 'Ich habe mich nicht beworben, jetzt ist die Stelle weg. _(ich · mich sofort bewerben · sollen)_',
+          a: ['Ich hätte mich sofort bewerben sollen'] },
+        { q: 'Niemand hat das Protokoll gelesen. _(ihr · das Protokoll wenigstens überfliegen · können)_',
+          a: ['Ihr hättet das Protokoll wenigstens überfliegen können'] },
+        { q: 'Sie hat den Termin vergessen. _(sie · sich eine Erinnerung einstellen · können)_',
+          a: ['Sie hätte sich eine Erinnerung einstellen können'] },
+        { q: 'Schade — wir haben keine Karten gekauft. _(wir · ins Theater gehen · können)_',
+          a: ['Wir hätten ins Theater gehen können'] },
+        { q: 'Leider habe ich kein Wort gesagt. _(ich · etwas sagen · müssen)_',
+          a: ['Ich hätte etwas sagen müssen'] },
+        { q: 'Du hast ohne Absprache entschieden. _(du · das nicht allein entscheiden · dürfen)_',
+          a: ['Du hättest das nicht allein entscheiden dürfen'] }
+      ]
+    },
+    {
+      id: 'bedingungen', type: 'dragtext', title: 'Irreale Bedingungen', navTitle: 'Bedingungen',
+      task: 'Ziehen Sie die passende Form in die Lücke (oder tippen Sie Wort und Lücke nacheinander an).',
+      items: [
+        { t: 'Wenn ich mehr Urlaub *hätte*, würde ich eine Weltreise machen.', pool: ['habe', 'hatte'] },
+        { t: 'Wenn wir letztes Jahr gespart *hätten*, hätten wir die Reise schon gemacht.', pool: ['haben', 'wären'] },
+        { t: 'Ich hatte keine Zeit. Sonst *wäre* ich natürlich gekommen.', pool: ['bin', 'würde'] },
+        { t: 'Ohne deinen Hinweis *hätte* ich den Fehler nie gefunden.', pool: ['habe', 'wäre'] },
+        { t: 'Mit etwas mehr Geduld *könnten* wir das Problem lösen.', pool: ['konnten', 'können'] },
+        { t: 'Selbst wenn er sich entschuldigt *hätte*, wäre das Vertrauen weg.', pool: ['hat', 'wäre'] },
+        { t: '*Wäre* das Wetter besser gewesen, hätten wir draußen gefeiert.', pool: ['Hätte', 'War'],
+          cue: 'Bedingungssatz ohne _wenn_: Das Verb steht auf Position 1.' },
+        { t: 'Wenn die Bahn pünktlich *käme*, *müsste* ich nicht so früh aufstehen.', pool: ['kommt', 'muss'] }
+      ]
+    },
+    {
+      id: 'satzbau-k2', type: 'order', title: 'Satzbau: Wunsch- und Bedingungssätze', navTitle: 'Satzbau',
+      task: 'Bilden Sie den Satz. Tippen Sie die Wörter in der richtigen Reihenfolge an.',
+      items: [
+        { cue: 'irrealer Wunsch mit _wenn_', a: ['Wenn ich doch mehr Zeit für meine Familie hätte'] },
+        { cue: 'derselbe Wunsch ohne _wenn_ — Verb auf Position 1', a: ['Hätte ich doch mehr Zeit für meine Familie'] },
+        { cue: 'irreale Bedingung, Nebensatz zuerst', a: ['Wenn ich besser Deutsch sprechen würde, hätte ich den Job bekommen'] },
+        { cue: 'Vorwurf mit Modalverb', a: ['Du hättest dich rechtzeitig um die Verlängerung kümmern müssen'] },
+        { cue: 'höfliche Bitte als Frage', a: ['Könnten Sie mir bitte kurz bei der Anmeldung helfen'] },
+        { cue: 'irrealer Vergleich mit _als ob_', a: ['Er redet so, als ob er der Chef wäre'] },
+        { cue: 'Bedauern über die Vergangenheit', a: ['Wir wären gern länger geblieben, aber der Zug fuhr ab'] }
+      ]
+    },
+    {
+      id: 'vergangenheit', type: 'blanks', title: 'Konjunktiv 2 der Vergangenheit', navTitle: 'Vergangenheit',
+      task: 'Ergänzen Sie **hätte / wäre** und das Partizip II — bei Modalverben zwei Infinitive am Satzende.',
+      items: [
+        { t: 'Ich *hätte* dich gern früher *informiert:informieren*.' },
+        { t: 'Wir *wären* fast zu spät *gekommen:kommen*.' },
+        { t: 'Das *hättest* du mir ruhig *sagen* können.', cue: 'Reihenfolge: hätte … Infinitiv + Modalverb.' },
+        { t: 'Wenn sie den Zug genommen *hätte:haben*, wäre sie pünktlich gewesen.' },
+        { t: 'Ohne das Navi *wären:sein* wir nie rechtzeitig *angekommen:ankommen*.' },
+        { t: 'Er *hätte* die Prüfung bestehen *können:können*, wenn er gelernt hätte.' },
+        { t: 'Beinahe *wäre:sein* mir die Tasse *heruntergefallen:herunterfallen*.' },
+        { t: 'Ich *hätte* mich beinahe *verfahren:verfahren*.' },
+        { t: 'Ihr *hättet* euch früher anmelden *müssen:müssen*.' },
+        { t: 'An deiner Stelle *hätte:haben* ich nachgefragt.' }
+      ]
+    },
+    {
+      id: 'vergleiche', type: 'mark', title: 'Irreale Vergleiche erkennen', navTitle: 'Vergleiche',
+      task: 'Markieren Sie **alle Verbformen im Konjunktiv 2** (anklicken, dann „Prüfen“).',
+      items: [
+        { t: 'Sie sieht aus, als ob sie die ganze Nacht gearbeitet *hätte*.' },
+        { t: 'Er tut so, als *wüsste* er von nichts.' },
+        { t: 'Das klingt, als *hätten* wir ein ernsthaftes Problem.' },
+        { t: 'Mir ist, als *hätte* ich diese Stimme schon einmal gehört.' },
+        { t: 'Sie redet mit mir, als *wäre* ich ein Praktikant.' },
+        { t: 'Die Aufgabe ist zu umfangreich, als dass eine Person sie allein schaffen *könnte*.' },
+        { t: 'Er benimmt sich, als ob ihm die Firma *gehören* *würde*.' }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Präpositionen · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'praepositionen',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 20–30',
+  title: 'Präpositionen',
+  chapters: 'Kapitel 20–30',
+  lead: 'Wechselpräpositionen, lokale und temporale Präpositionen, kausale Präpositionen und die wichtigen **Präpositionen mit Genitiv** — mit Kasus, Bedeutung und den Verben des Stellens und Legens.',
+  rules: [
+    { h: 'Kasus nach der Präposition',
+      table: [
+        ['Akkusativ', 'Dativ', 'Genitiv'],
+        ['durch, für, gegen, ohne, um, bis, entlang _(nachgestellt)_',
+         'aus, bei, mit, nach, seit, von, zu, gegenüber, entsprechend, laut, zufolge _(nachgestellt)_',
+         'während, wegen, trotz, statt, aufgrund, infolge, anlässlich, hinsichtlich, mittels, anhand, innerhalb, außerhalb'],
+        ['**Wechselpräpositionen** mit Akkusativ: an, auf, hinter, in, neben, über, unter, vor, zwischen — auf die Frage **wohin?**',
+         'dieselben mit Dativ — auf die Frage **wo?**',
+         '_wegen_ und _laut_ auch mit Dativ: wegen dem Wetter _(ugs.)_, laut dem Bericht']
+      ] },
+    { h: 'Wohin? oder Wo?',
+      table: [
+        ['Bewegung (wohin? + Akkusativ)', 'Ort (wo? + Dativ)'],
+        ['**stellen** — Ich stelle die Tasse auf den Tisch.', '**stehen** — Die Tasse steht auf dem Tisch.'],
+        ['**legen** — Er legt die Akte in die Schublade.', '**liegen** — Die Akte liegt in der Schublade.'],
+        ['**setzen** — Sie setzt sich an den Schreibtisch.', '**sitzen** — Sie sitzt am Schreibtisch.'],
+        ['**hängen** _(regelmäßig)_ — Ich hänge das Bild an die Wand.', '**hängen** _(hing, gehangen)_ — Das Bild hängt an der Wand.'],
+        ['**stecken** — Er steckt den Brief in den Umschlag.', '**stecken** — Der Brief steckt im Umschlag.']
+      ] },
+    { h: 'Temporal — die wichtigsten',
+      table: [
+        ['Präposition', 'Gebrauch', 'Beispiel'],
+        ['am, im, um', 'Tag/Tageszeit · Monat/Jahreszeit · Uhrzeit', 'am Montag, im Mai, um 8 Uhr'],
+        ['gegen, um … herum', 'ungefähre Zeit', 'gegen 18 Uhr'],
+        ['seit, vor', 'Beginn in der Vergangenheit · Zeitpunkt davor', 'seit zwei Jahren, vor einer Woche'],
+        ['in, nach', 'Zeitpunkt in der Zukunft · danach', 'in drei Tagen, nach dem Urlaub'],
+        ['ab, von … an', 'Beginn, der weitergeht', 'ab Montag, von morgen an'],
+        ['bis, von … bis', 'Endpunkt · Zeitraum', 'bis Freitag, von 9 bis 17 Uhr'],
+        ['während, innerhalb _(+ G)_', 'Zeitraum', 'während der Sitzung, innerhalb einer Woche'],
+        ['über, zu _(+ D)_', 'Dauer über etwas hinweg · Feiertage', 'über die Feiertage, zu Ostern']
+      ] },
+    { h: 'Kausal und Referenz',
+      table: [
+        ['Präposition', 'Bedeutung', 'Beispiel'],
+        ['wegen + G', 'Grund, neutral', 'wegen des Streiks'],
+        ['aufgrund + G', 'Grund, formell, oft Ursache mit Folge', 'aufgrund eines technischen Fehlers'],
+        ['infolge + G', 'Folge eines Ereignisses', 'infolge des Unfalls'],
+        ['aus + D', 'innerer Grund, Gefühl bewusst', 'aus Angst, aus Höflichkeit'],
+        ['vor + D', 'Gefühl, unkontrolliert, körperliche Reaktion', 'vor Wut zittern, vor Kälte'],
+        ['dank + D/G', 'positiver Grund', 'dank deiner Hilfe'],
+        ['mangels + G', 'weil etwas fehlt', 'mangels Beweisen'],
+        ['laut + D/G, zufolge + D, hinsichtlich + G, entsprechend + D', 'Quelle, Bezug', 'laut dem Bericht · dem Bericht zufolge · hinsichtlich der Kosten']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'wechsel', type: 'blanks', title: 'Wechselpräpositionen: wohin oder wo?', navTitle: 'Wechsel',
+      task: 'Ergänzen Sie Präposition und Artikel — oft in der Kurzform (_ins, im, ans, am, aufs_).',
+      items: [
+        { t: 'Ich habe die Unterlagen *auf* *den* Schreibtisch gelegt.', cue: 'wohin? → Akkusativ' },
+        { t: 'Die Unterlagen liegen *auf* *dem* Schreibtisch.', cue: 'wo? → Dativ' },
+        { t: 'Hängen Sie den Mantel bitte *an* *die* Garderobe.' },
+        { t: 'Der Mantel hängt schon *an* *der* Garderobe.' },
+        { t: 'Setzen Sie sich bitte *an* *den* Tisch.' },
+        { t: 'Wir sitzen gerade *am|an dem* Tisch und besprechen die Zahlen.' },
+        { t: 'Sie stellt die Pflanze *zwischen* *die* beiden Fenster.' },
+        { t: 'Die Pflanze steht *zwischen* *den* beiden Fenstern.' },
+        { t: 'Stecken Sie die Karte *in* *den* Automaten.' },
+        { t: 'Die Karte steckt noch *im|in dem* Automaten.' },
+        { t: 'Ich gehe jetzt *ins|in das* Büro.', cue: 'Bewegung in einen Raum hinein.' },
+        { t: 'Ich arbeite seit drei Jahren *im|in dem* selben Büro.' }
+      ]
+    },
+    {
+      id: 'stellen-stehen', type: 'choice', title: 'stellen / stehen, legen / liegen …', navTitle: 'Verben',
+      task: 'Welches Verb passt?',
+      items: [
+        { q: 'Er ___ den Ordner ins Regal.', o: ['stellt', 'steht', 'stand'], a: 0, why: 'Bewegung + Akkusativ: _stellen_ (stellte, gestellt).' },
+        { q: 'Der Ordner ___ im Regal.', o: ['steht', 'stellt', 'stellte'], a: 0 },
+        { q: 'Bitte ___ Sie das Formular auf den Stapel.', o: ['legen', 'liegen', 'lagen'], a: 0 },
+        { q: 'Das Formular ___ schon seit Tagen auf dem Stapel.', o: ['liegt', 'legt', 'legte'], a: 0 },
+        { q: 'Die Kinder ___ sich auf das Sofa.', o: ['setzen', 'sitzen', 'saßen'], a: 0 },
+        { q: 'Die Kinder ___ auf dem Sofa und lesen.', o: ['sitzen', 'setzen', 'setzten'], a: 0 },
+        { q: 'Wo ___ du den Schlüssel hingehängt?', o: ['hast', 'bist', 'wirst'], a: 0, why: '_hängen_ (wohin) ist regelmäßig: hängte, hat gehängt.' },
+        { q: 'Der Schlüssel ___ gestern noch am Haken.', o: ['hing', 'hängte', 'hat gehängt'], a: 0, why: '_hängen_ (wo) ist unregelmäßig: hing, hat gehangen.' }
+      ]
+    },
+    {
+      id: 'temporal', type: 'blanks', title: 'Temporale Präpositionen', navTitle: 'Temporal',
+      task: 'Setzen Sie die passende Präposition ein.',
+      items: [
+        { t: 'Die Besprechung beginnt *um* 9 Uhr.' },
+        { t: '*Am* Montag habe ich einen Termin beim Steuerberater.' },
+        { t: '*Im* Dezember ist bei uns immer viel zu tun.' },
+        { t: 'Ich arbeite hier *seit* drei Jahren.', cue: 'Beginn in der Vergangenheit, dauert an.' },
+        { t: '*Vor* zwei Wochen habe ich den Antrag abgeschickt.' },
+        { t: 'Der Urlaub fängt *in* zehn Tagen an.', cue: 'Zeitpunkt in der Zukunft.' },
+        { t: '*Ab* Oktober gilt der neue Vertrag.' },
+        { t: 'Wir brauchen Ihre Antwort *bis* Freitag.' },
+        { t: 'Das Büro ist *von* 8 *bis* 16 Uhr besetzt.' },
+        { t: '*Während* der Sitzung sind Handys bitte auszuschalten.', cue: '+ Genitiv' },
+        { t: 'Bitte melden Sie sich *innerhalb* einer Woche zurück.', cue: '+ Genitiv' },
+        { t: '*Über* die Feiertage bleibt die Firma geschlossen.' }
+      ]
+    },
+    {
+      id: 'kausal', type: 'choice', title: 'Kausale Präpositionen', navTitle: 'Kausal',
+      task: 'Welche Präposition passt in der Bedeutung am besten?',
+      items: [
+        { q: '___ des schlechten Wetters wurde das Fest abgesagt.', o: ['Wegen', 'Vor', 'Aus'], a: 0 },
+        { q: 'Sie zitterte ___ Kälte.', o: ['vor', 'aus', 'wegen'], a: 0, why: 'Körperliche, unkontrollierte Reaktion → _vor + D_.' },
+        { q: 'Er hat ___ Höflichkeit nichts gesagt.', o: ['aus', 'vor', 'infolge'], a: 0, why: 'Bewusster innerer Grund → _aus + D_.' },
+        { q: '___ eines technischen Defekts fällt der Zug aus.', o: ['Aufgrund', 'Dank', 'Trotz'], a: 0 },
+        { q: '___ deiner Unterstützung haben wir es geschafft.', o: ['Dank', 'Wegen', 'Infolge'], a: 0, why: 'Positiver Grund → _dank_.' },
+        { q: 'Das Verfahren wurde ___ Beweisen eingestellt.', o: ['mangels', 'infolge', 'anlässlich'], a: 0 },
+        { q: '___ des Unfalls kam es zu langen Staus.', o: ['Infolge', 'Anhand', 'Hinsichtlich'], a: 0 },
+        { q: '___ der Kosten müssen wir noch einmal sprechen.', o: ['Hinsichtlich', 'Infolge', 'Mangels'], a: 0, why: '_hinsichtlich + G_ = in Bezug auf.' },
+        { q: 'Dem Bericht ___ sind die Zahlen gestiegen.', o: ['zufolge', 'laut', 'gemäß'], a: 0, why: '_zufolge_ steht nach dem Nomen und verlangt Dativ.' },
+        { q: '___ des Jubiläums gibt es einen Empfang.', o: ['Anlässlich', 'Während', 'Außerhalb'], a: 0 }
+      ]
+    },
+    {
+      id: 'genitiv-praep', type: 'blanks', title: 'Präpositionen mit Genitiv — Endungen', navTitle: 'Genitiv',
+      task: 'Ergänzen Sie Artikel und Endungen im **Genitiv**.',
+      items: [
+        { t: 'Wegen *des* Streik*s* fuhren keine Busse.', cue: 'der Streik → des Streik**s**' },
+        { t: 'Trotz *der* schlechten Nachrichten blieb sie ruhig.' },
+        { t: 'Während *der* Besprechung hat niemand widersprochen.' },
+        { t: 'Innerhalb *des* nächsten Monat*s* bekommen Sie Bescheid.' },
+        { t: 'Außerhalb *der* Geschäftszeiten erreichen Sie uns per Mail.' },
+        { t: 'Statt *einer* Antwort kam nur ein kurzes Nicken.' },
+        { t: 'Aufgrund *eines* Missverständnis*ses* ist der Termin geplatzt.' },
+        { t: 'Anhand *der* Unterlagen konnten wir alles klären.' },
+        { t: 'Mithilfe *eines* Kollege*n* habe ich es geschafft.', cue: 'n-Deklination: der Kollege → des Kollegen' },
+        { t: 'Hinsichtlich *der* Kosten gibt es noch Fragen.' }
+      ]
+    },
+    {
+      id: 'lokal', type: 'dragtext', title: 'Lokale Präpositionen: wohin, wo, woher', navTitle: 'Lokal',
+      task: 'Ziehen Sie die passende Präposition in die Lücke.',
+      items: [
+        { t: 'Ich fahre morgen *nach* Berlin.', pool: ['in', 'zu'], cue: 'Städte und Länder ohne Artikel' },
+        { t: 'Wir fahren im Sommer *in* die Schweiz.', pool: ['nach', 'zu'], cue: 'Länder mit Artikel' },
+        { t: 'Gehst du heute *zum* Arzt?', pool: ['nach', 'ins'], cue: 'Personen und Einrichtungen' },
+        { t: 'Sie arbeitet *bei* einer großen Versicherung.', pool: ['in', 'an'], cue: 'Arbeitgeber' },
+        { t: 'Er kommt gerade *aus* dem Besprechungsraum.', pool: ['von', 'außer'] },
+        { t: 'Ich komme eben *vom* Chef.', pool: ['aus', 'ab'], cue: 'von Personen: von + D' },
+        { t: 'Das Hotel liegt *außerhalb* der Stadt.', pool: ['innerhalb', 'gegenüber'] },
+        { t: 'Die Apotheke ist genau *gegenüber* dem Bahnhof.', pool: ['entlang', 'außer'] },
+        { t: 'Wir sind den ganzen Weg *am* Fluss *entlang* gelaufen.', pool: ['durch', 'über'],
+          cue: '_entlang_ steht nach dem Nomen.' }
+      ]
+    },
+    {
+      id: 'kasus-zuordnung', type: 'match', title: 'Zuordnung: Präposition und Kasus', navTitle: 'Kasus',
+      task: 'Ordnen Sie jeder Präposition den richtigen Kasus zu. Klicken Sie links und dann rechts.',
+      items: [
+        { q: 'Runde 1', left: 'Präposition', right: 'Kasus',
+          pairs: [
+            { l: 'wegen', r: 'Genitiv (ugs. auch Dativ)' },
+            { l: 'gegenüber', r: 'Dativ, oft nachgestellt' },
+            { l: 'ohne', r: 'Akkusativ' },
+            { l: 'zufolge', r: 'Dativ, immer nachgestellt' },
+            { l: 'innerhalb', r: 'Genitiv' },
+            { l: 'seit', r: 'Dativ, nur temporal' }
+          ] },
+        { q: 'Runde 2', left: 'Präposition', right: 'Kasus und Bedeutung',
+          pairs: [
+            { l: 'durch', r: 'Akkusativ — Mittel oder Weg hindurch' },
+            { l: 'bei', r: 'Dativ — Ort, Person, gleichzeitiger Vorgang' },
+            { l: 'trotz', r: 'Genitiv — Gegengrund' },
+            { l: 'entsprechend', r: 'Dativ — gemäß, laut' },
+            { l: 'um', r: 'Akkusativ — Uhrzeit oder Bewegung herum' },
+            { l: 'mittels', r: 'Genitiv — formelles Werkzeug/Mittel' }
+          ] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

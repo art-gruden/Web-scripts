@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passiv und Passiversatz · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'passiv',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 14–19',
+  title: 'Passiv und Passiversatz',
+  chapters: 'Kapitel 14–19',
+  lead: 'Passiv in allen Zeiten, Passiv mit Modalverben, Formen mit Passivbedeutung (**lassen, sein + zu, -bar**), Passiv ohne Subjekt und die Frage: wann geht Passiv überhaupt?',
+  rules: [
+    { h: 'Vorgangspassiv: werden + Partizip II',
+      table: [
+        ['Zeit', 'Aktiv', 'Passiv'],
+        ['Präsens', 'Man prüft den Antrag.', 'Der Antrag **wird** geprüft.'],
+        ['Präteritum', 'Man prüfte den Antrag.', 'Der Antrag **wurde** geprüft.'],
+        ['Perfekt', 'Man hat den Antrag geprüft.', 'Der Antrag **ist** geprüft **worden**.'],
+        ['Plusquamperfekt', 'Man hatte den Antrag geprüft.', 'Der Antrag **war** geprüft **worden**.'],
+        ['Futur I', 'Man wird den Antrag prüfen.', 'Der Antrag **wird** geprüft **werden**.']
+      ] },
+    { h: 'Wichtige Details',
+      html: '<ul>' +
+        '<li>Im Perfekt heißt es <b class="de">worden</b>, nicht <i>geworden</i>: <span class="ru">«geworden» — только для «становиться».</span></li>' +
+        '<li>Das Akkusativobjekt des Aktivsatzes wird zum <b>Subjekt im Nominativ</b>; das Dativobjekt bleibt Dativ: <span class="de">Dem Kunden wurde geholfen.</span></li>' +
+        '<li>Wer handelt, steht — wenn nötig — mit <b class="de">von + D</b> (Person) oder <b class="de">durch + A</b> (Mittel/Ursache): <span class="de">Der Fehler wurde von der Praktikantin durch einen Test gefunden.</span></li>' +
+        '<li><b>Modalverb:</b> Modalverb konjugiert + Partizip II + <b class="de">werden</b>: <span class="de">Das Formular muss ausgefüllt werden.</span> — Perfekt: <span class="de">Das Formular hat ausgefüllt werden müssen.</span></li>' +
+        '</ul>' },
+    { h: 'Zustandspassiv und Vorgangspassiv',
+      table: [
+        ['Form', 'Bedeutung', 'Beispiel'],
+        ['**werden** + Partizip II', 'Vorgang, etwas passiert gerade', 'Das Büro **wird** gerade renoviert.'],
+        ['**sein** + Partizip II', 'Zustand, Ergebnis', 'Das Büro **ist** jetzt renoviert.']
+      ] },
+    { h: 'Formen mit Passivbedeutung (Passiversatz)',
+      table: [
+        ['Form', 'Beispiel', 'entspricht'],
+        ['**sich lassen** + Infinitiv', 'Das Problem **lässt sich** lösen.', 'kann gelöst werden'],
+        ['**sein + zu** + Infinitiv', 'Der Antrag **ist** bis Freitag **einzureichen**.', 'muss eingereicht werden'],
+        ['Adjektiv auf **-bar / -lich**', 'Die Datei ist **lesbar**. / Der Termin ist **verschiebbar**.', 'kann gelesen / verschoben werden'],
+        ['**man**', '**Man** repariert das heute noch.', 'wird repariert'],
+        ['**bekommen** + Partizip II', 'Sie **bekommt** den Vertrag **zugeschickt**.', 'Ihr wird der Vertrag zugeschickt'],
+        ['Gerundiv (Attribut)', 'die **zu klärenden** Fragen', 'die Fragen, die geklärt werden müssen']
+      ] },
+    { h: 'Passiv ohne Subjekt und ohne Passiv',
+      html: '<ul>' +
+        '<li>Ohne Subjekt (nur der Vorgang zählt): <span class="de">Es wird hier viel gelacht.</span> → Steht ein anderes Satzglied auf Position 1, fällt <i>es</i> weg: <span class="de">Hier wird viel gelacht.</span></li>' +
+        '<li><b>Kein Passiv</b> bei Verben ohne Akkusativobjekt und bei: <span class="de">haben, bekommen, kennen, wissen, kosten, es gibt, enthalten, umfassen</span> sowie bei reflexiven Verben. <span class="ru">Поэтому «Es wird geregnet» невозможно.</span></li>' +
+        '</ul>' }
+  ],
+  sets: [
+    {
+      id: 'zeiten', type: 'blanks', title: 'Passiv in allen Zeiten', navTitle: 'Zeiten',
+      task: 'Ergänzen Sie die Passivform in der angegebenen Zeit.',
+      items: [
+        { t: 'Präsens: Die Rechnung *wird* jeden Monat automatisch *verschickt:verschicken*.' },
+        { t: 'Präteritum: Das Gebäude *wurde* 1998 *gebaut:bauen*.' },
+        { t: 'Perfekt: Der Vertrag *ist* gestern *unterschrieben:unterschreiben* *worden*.' },
+        { t: 'Plusquamperfekt: Die Ware *war* schon *geliefert:liefern* *worden*, als wir anriefen.' },
+        { t: 'Futur I: Die Ergebnisse *werden* nächste Woche *veröffentlicht:veröffentlichen* *werden*.' },
+        { t: 'Präsens, Plural: Die Anträge *werden* von zwei Kolleginnen *bearbeitet:bearbeiten*.' },
+        { t: 'Perfekt: Wir *sind* über die Änderung nicht *informiert:informieren* *worden*.' },
+        { t: 'Präteritum, Dativ bleibt Dativ: Dem Kunden *wurde* sofort *geholfen:helfen*.' },
+        { t: 'Präsens mit durch: Der Zugang *wird* *durch* ein Passwort geschützt.' },
+        { t: 'Perfekt: Die Stelle *ist* leider schon *besetzt:besetzen* *worden*.' }
+      ]
+    },
+    {
+      id: 'aktiv-passiv', type: 'transform', title: 'Aktiv → Passiv', navTitle: 'Umformung',
+      task: 'Formen Sie ins Passiv um. **Die handelnde Person nennen Sie nur, wenn sie im Satz steht.**',
+      items: [
+        { q: 'Man prüft die Unterlagen sorgfältig.', a: ['Die Unterlagen werden sorgfältig geprüft'],
+          h: '_man_ fällt im Passiv weg.' },
+        { q: 'Die Technikerin hat den Drucker repariert.', a: ['Der Drucker ist von der Technikerin repariert worden'],
+          h: 'Perfekt Passiv: ist … worden' },
+        { q: 'Unser Team entwickelt gerade eine neue App.', a: ['Eine neue App wird gerade von unserem Team entwickelt',
+            'Gerade wird eine neue App von unserem Team entwickelt'] },
+        { q: 'Der Sturm beschädigte das Dach.', a: ['Das Dach wurde durch den Sturm beschädigt'],
+          h: 'Ursache, keine Person → _durch + A_' },
+        { q: 'Man hatte die Gäste nicht begrüßt.', a: ['Die Gäste waren nicht begrüßt worden'] },
+        { q: 'Die Firma wird die Mitarbeiter morgen informieren.', a: ['Die Mitarbeiter werden morgen von der Firma informiert werden',
+            'Morgen werden die Mitarbeiter von der Firma informiert werden'] },
+        { q: 'Jemand hat mir die Tasche gestohlen.', a: ['Mir ist die Tasche gestohlen worden',
+            'Die Tasche ist mir gestohlen worden'] },
+        { q: 'Man half den Betroffenen schnell.', a: ['Den Betroffenen wurde schnell geholfen'],
+          h: '_helfen_ + Dativ: Der Dativ bleibt, das Passiv hat kein Subjekt.' }
+      ]
+    },
+    {
+      id: 'modalpassiv', type: 'blanks', title: 'Passiv mit Modalverben', navTitle: 'Modalverben',
+      task: 'Ergänzen Sie Partizip II und **werden** in der richtigen Form.',
+      items: [
+        { t: 'Das Formular muss bis Freitag *abgegeben:abgeben* *werden*.' },
+        { t: 'Die Daten dürfen nicht *weitergegeben:weitergeben* *werden*.' },
+        { t: 'Der Termin konnte leider nicht *verschoben:verschieben* *werden*.' },
+        { t: 'Solche Fehler sollten künftig *vermieden:vermeiden* *werden*.' },
+        { t: 'Perfekt: Die Maschine hat dringend *gewartet:warten* werden *müssen*.',
+          cue: 'Perfekt mit Modalverb: hat + Partizip II + werden + Modalverb im Infinitiv.' },
+        { t: 'Die Software muss erst *installiert:installieren* *werden*, bevor wir anfangen können.' },
+        { t: 'Alle Rechnungen mussten noch einmal *geprüft:prüfen* *werden*.' },
+        { t: 'Das Paket kann auch an die Nachbarn *geliefert:liefern* *werden*.' }
+      ]
+    },
+    {
+      id: 'moeglich', type: 'choice', title: 'Passiv — möglich oder nicht?', navTitle: 'Möglich?',
+      task: 'Welche Variante ist korrekt?',
+      items: [
+        { q: 'Aktiv: _Es regnet seit Stunden._',
+          o: ['Kein Passiv möglich.', 'Es wird seit Stunden geregnet.', 'Seit Stunden wird geregnet.'], a: 0,
+          why: '_regnen_ hat kein Akkusativobjekt und keinen Handelnden — Passiv ist ausgeschlossen.' },
+        { q: 'Aktiv: _Die Kollegen arbeiten im Großraumbüro._',
+          o: ['Im Großraumbüro wird gearbeitet.', 'Das Großraumbüro wird gearbeitet.', 'Kein Passiv möglich.'], a: 0,
+          why: 'Subjektloses Passiv: Der Vorgang steht im Mittelpunkt.' },
+        { q: 'Aktiv: _Der Kurs kostet 300 Euro._',
+          o: ['Kein Passiv möglich.', '300 Euro werden vom Kurs gekostet.', 'Der Kurs wird 300 Euro gekostet.'], a: 0,
+          why: '_kosten_ bildet kein Passiv (wie _haben, bekommen, kennen, wissen, es gibt_).' },
+        { q: 'Aktiv: _Man hat dem Praktikanten alles erklärt._',
+          o: ['Dem Praktikanten ist alles erklärt worden.', 'Der Praktikant ist alles erklärt worden.', 'Kein Passiv möglich.'], a: 0,
+          why: 'Das Dativobjekt bleibt im Dativ, Subjekt wird das Akkusativobjekt _alles_.' },
+        { q: 'Aktiv: _Ich freue mich über die Nachricht._',
+          o: ['Kein Passiv möglich.', 'Es wird sich über die Nachricht gefreut.', 'Die Nachricht wird gefreut.'], a: 0,
+          why: 'Reflexive Verben bilden kein Passiv.' },
+        { q: 'Aktiv: _Die Firma bekommt viele Bewerbungen._',
+          o: ['Kein Passiv möglich.', 'Viele Bewerbungen werden von der Firma bekommen.', 'Die Firma wird viele Bewerbungen bekommen.'], a: 0 },
+        { q: 'Aktiv: _Niemand hat die Tür abgeschlossen._',
+          o: ['Die Tür ist nicht abgeschlossen worden.', 'Die Tür ist nicht abgeschlossen geworden.', 'Kein Passiv möglich.'], a: 0,
+          why: 'Im Vorgangspassiv Perfekt steht immer _worden_.' },
+        { q: 'Zustand oder Vorgang? _Das Fenster ist seit gestern geöffnet._',
+          o: ['Zustandspassiv — ein Ergebnis wird beschrieben.', 'Vorgangspassiv — jemand öffnet es gerade.', 'Kein Passiv.'], a: 0 }
+      ]
+    },
+    {
+      id: 'ersatz', type: 'transform', title: 'Passiversatz: lassen, sein + zu, -bar', navTitle: 'Passiversatz',
+      task: 'Formen Sie um — die Vorgabe in Klammern sagt, welche Form Sie benutzen sollen.',
+      items: [
+        { q: 'Das Problem kann gelöst werden. _(sich lassen)_', a: ['Das Problem lässt sich lösen'] },
+        { q: 'Der Antrag muss bis Montag eingereicht werden. _(sein + zu)_', a: ['Der Antrag ist bis Montag einzureichen'] },
+        { q: 'Die Handschrift kann man nicht lesen. _(Adjektiv auf -lich)_', a: ['Die Handschrift ist unleserlich'],
+          h: 'Negation steckt in der Vorsilbe _un-_.' },
+        { q: 'Dieser Termin kann verschoben werden. _(Adjektiv auf -bar)_', a: ['Dieser Termin ist verschiebbar'] },
+        { q: 'Die Frage muss noch geklärt werden. _(sein + zu)_', a: ['Die Frage ist noch zu klären'] },
+        { q: 'Der Fehler konnte schnell behoben werden. _(sich lassen)_', a: ['Der Fehler ließ sich schnell beheben'] },
+        { q: 'Ihr wird der Vertrag zugeschickt. _(bekommen + Partizip II)_', a: ['Sie bekommt den Vertrag zugeschickt'] },
+        { q: 'die Fragen, die noch beantwortet werden müssen _(Gerundiv als Attribut)_',
+          a: ['die noch zu beantwortenden Fragen'], h: 'zu + Partizip I + Adjektivendung' },
+        { q: 'Das Gerät kann man nicht reparieren. _(sich lassen, negativ)_', a: ['Das Gerät lässt sich nicht reparieren'] }
+      ]
+    },
+    {
+      id: 'ohne-subjekt', type: 'dragtext', title: 'Passiv ohne Subjekt', navTitle: 'Ohne Subjekt',
+      task: 'Setzen Sie die passende Form ein. Denken Sie daran: **es** steht nur auf Position 1.',
+      items: [
+        { t: 'In der Kantine *wird* ab zwölf Uhr gegessen.', pool: ['werden', 'es wird'] },
+        { t: '*Es* wird auf dieser Baustelle auch am Samstag gearbeitet.', pool: ['Hier', 'Dort'],
+          cue: 'Position 1 ist frei → _es_ füllt sie.' },
+        { t: 'Bei uns *wird* über Gehälter nicht gesprochen.', pool: ['werden', 'ist'] },
+        { t: 'Gestern *wurde* bis Mitternacht diskutiert.', pool: ['wurden', 'ist'] },
+        { t: 'Im Labor *darf* nicht gegessen und getrunken werden.', pool: ['dürfen', 'wird'] },
+        { t: 'Auf der Feier *ist* viel gelacht *worden*.', pool: ['hat', 'geworden'] }
+      ]
+    },
+    {
+      id: 'zustand', type: 'mark', title: 'Zustandspassiv erkennen', navTitle: 'Zustand',
+      task: 'Markieren Sie die Verbform, die einen **Zustand** (ein Ergebnis) ausdrückt. Steht im Satz ein **Vorgang**, markieren Sie nichts und klicken Sie gleich auf „Prüfen“.',
+      items: [
+        { t: 'Die Tür *ist* seit heute Morgen *abgeschlossen*.', why: 'sein + Partizip II = Zustand.' },
+        { t: 'Die Tür wird gerade abgeschlossen.', why: 'werden + Partizip II = Vorgang — hier war nichts zu markieren.' },
+        { t: 'Der Bericht *ist* endlich *fertiggestellt*.', why: 'Ergebnis: Er liegt fertig vor.' },
+        { t: 'Das Formular wird von der Sachbearbeiterin ausgefüllt.', why: 'Vorgang — nichts markieren.' },
+        { t: 'Alle Fenster *waren* bereits *geschlossen*, als wir kamen.', why: 'Zustand in der Vergangenheit.' },
+        { t: 'Das Paket ist gestern verschickt worden.', why: 'Vorgangspassiv im Perfekt (_ist … worden_) — nichts markieren.' }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

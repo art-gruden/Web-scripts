@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modalverben, lassen und trennbare Verben · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'modalverben',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 41–46',
+  title: 'Modalverben, lassen und trennbare Verben',
+  chapters: 'Kapitel 41–46',
+  lead: 'Grundbedeutungen und Negation, die **zweite Bedeutung** der Modalverben (Vermutung und Redewiedergabe), das Verb **lassen** in allen Bedeutungen sowie trennbare und untrennbare Verben.',
+  rules: [
+    { h: 'Grundbedeutung und Negation',
+      table: [
+        ['Modalverb', 'Bedeutung', 'Negation bedeutet'],
+        ['können', 'Fähigkeit, Möglichkeit, Erlaubnis', 'nicht können = unmöglich'],
+        ['müssen', 'Notwendigkeit, Zwang', '**nicht müssen = nicht nötig** _(kein Verbot!)_'],
+        ['dürfen', 'Erlaubnis', '**nicht dürfen = verboten**'],
+        ['sollen', 'Auftrag von außen, Empfehlung', 'nicht sollen = man rät davon ab'],
+        ['wollen', 'eigener Wille, Absicht', 'nicht wollen = Weigerung'],
+        ['möchte(n)', 'höflicher Wunsch', 'nicht möchten = kein Wunsch'],
+        ['nicht brauchen **zu** + Inf.', 'Ersatz für _nicht müssen_', 'Du brauchst nicht zu kommen. _(ugs. auch ohne zu)_']
+      ] },
+    { h: 'Zweite Bedeutung: Vermutung über die Gegenwart',
+      table: [
+        ['Form', 'Sicherheit', 'Beispiel'],
+        ['**muss**', 'fast sicher — es gibt klare Hinweise', 'Das Licht brennt, sie **muss** noch im Büro sein.'],
+        ['**dürfte**', 'wahrscheinlich, vorsichtig geschätzt', 'Das **dürfte** etwa zwei Stunden dauern.'],
+        ['**kann / könnte**', 'möglich, aber offen', 'Der Fehler **könnte** am Netzwerk liegen.'],
+        ['**mag**', 'einräumend: mag sein, aber …', 'Das **mag** stimmen, überzeugt mich aber nicht.'],
+        ['**kann nicht**', 'ausgeschlossen', 'Das **kann** nicht stimmen.']
+      ] },
+    { h: 'Zweite Bedeutung: Redewiedergabe',
+      html: '<ul>' +
+        '<li><b class="de">sollen</b> = Gerücht, andere behaupten es: <span class="de">Die Firma <em class="hl">soll</em> Stellen streichen.</span> <span class="ru">(говорят, что …)</span></li>' +
+        '<li><b class="de">wollen</b> = die Person behauptet es über sich selbst: <span class="de">Er <em class="hl">will</em> nichts davon gewusst haben.</span> <span class="ru">(он утверждает, что …)</span></li>' +
+        '<li><b>Vergangenheit</b>: Modalverb im Präsens + <b class="de">Partizip II + haben/sein</b>: <span class="de">Sie muss den Zug verpasst haben. · Er soll früher Lehrer gewesen sein.</span></li>' +
+        '</ul>' },
+    { h: 'Das Verb lassen',
+      table: [
+        ['Bedeutung', 'Beispiel', 'Umschreibung'],
+        ['veranlassen (jemand anders tut es)', 'Ich **lasse** das Auto reparieren.', 'jemand repariert es für mich'],
+        ['erlauben / zulassen', 'Mein Chef **lässt** mich im Homeoffice arbeiten.', 'erlaubt mir'],
+        ['unterlassen / aufhören', '**Lass** das bitte!', 'hör damit auf'],
+        ['zurücklassen, vergessen', 'Ich habe den Schirm im Büro **gelassen**.', 'dort gelassen'],
+        ['sich lassen = Möglichkeit', 'Das **lässt sich** klären.', 'kann geklärt werden'],
+        ['Perfekt mit zweitem Verb', 'Ich **habe** es reparieren **lassen**.', 'Ersatzinfinitiv']
+      ] },
+    { h: 'Trennbar, untrennbar, beides',
+      table: [
+        ['immer untrennbar (unbetont)', 'immer trennbar (betont)', 'mal so, mal so'],
+        ['be-, ge-, er-, ver-, zer-, ent-, emp-, miss-',
+         'ab-, an-, auf-, aus-, bei-, ein-, mit-, nach-, vor-, zu-, zurück-, weg-, her-, hin-, fest-, frei-',
+         'durch-, über-, um-, unter-, wider-, wieder-'],
+        ['verstehen → Ich verstehe · hat verstanden _(kein ge-)_',
+         'ankommen → Ich komme an · ist angekommen',
+         'Er **um**fährt das Schild. _(trennbar: er fährt es um)_ / Er um**fährt** das Schild. _(untrennbar: er fährt darum herum)_']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'grundbedeutung', type: 'choice', title: 'Grundbedeutung', navTitle: 'Grundbedeutung',
+      task: 'Welches Modalverb passt in der Bedeutung?',
+      items: [
+        { q: 'Ein Schild sagt: „Zutritt verboten.“ Also: Man ___ hier nicht hinein.', o: ['darf', 'muss', 'möchte'], a: 0 },
+        { q: 'Die Arbeit ist fertig. Du ___ nicht länger bleiben.', o: ['musst', 'darfst', 'willst'], a: 0,
+          why: '_nicht müssen_ = nicht nötig. _nicht dürfen_ wäre ein Verbot.' },
+        { q: 'Der Arzt hat es empfohlen: Ich ___ mich mehr bewegen.', o: ['soll', 'will', 'darf'], a: 0,
+          why: '_sollen_ = Auftrag oder Rat von außen.' },
+        { q: 'Sie hat drei Jahre in Spanien gelebt, deshalb ___ sie gut Spanisch.', o: ['kann', 'darf', 'soll'], a: 0 },
+        { q: 'Ich habe mich fest entschieden: Ich ___ den Job wechseln.', o: ['will', 'soll', 'darf'], a: 0 },
+        { q: 'Im Restaurant, höflich: „Ich ___ bitte einen Kaffee.“', o: ['möchte', 'will', 'muss'], a: 0 },
+        { q: 'Du hast schon bezahlt — du ___ dich nicht zu beeilen.', o: ['brauchst', 'musst', 'darfst'], a: 0,
+          why: '_nicht brauchen zu_ ersetzt _nicht müssen_.' },
+        { q: 'Die Frist läuft morgen ab. Wir ___ heute noch antworten.', o: ['müssen', 'dürfen', 'mögen'], a: 0 }
+      ]
+    },
+    {
+      id: 'vermutung', type: 'choice', title: 'Wie sicher ist die Vermutung?', navTitle: 'Vermutung',
+      task: 'Ordnen Sie dem Satz den **Grad der Sicherheit** zu.',
+      items: [
+        { q: 'Sie muss noch im Haus sein — ihr Mantel hängt an der Garderobe.',
+          o: ['fast sicher', 'nur möglich', 'Gerücht'], a: 0 },
+        { q: 'Die Reparatur dürfte etwa 200 Euro kosten.',
+          o: ['wahrscheinlich, vorsichtig geschätzt', 'völlig sicher', 'ausgeschlossen'], a: 0 },
+        { q: 'Der Fehler könnte auch am Kabel liegen.',
+          o: ['möglich, aber offen', 'fast sicher', 'verboten'], a: 0 },
+        { q: 'Das kann nicht stimmen, die Zahlen passen nicht zusammen.',
+          o: ['ausgeschlossen', 'wahrscheinlich', 'erlaubt'], a: 0 },
+        { q: 'Das Unternehmen soll den Standort schließen.',
+          o: ['andere behaupten es (Gerücht)', 'der Sprecher ist sicher', 'der Sprecher hat es selbst gesehen'], a: 0 },
+        { q: 'Er will von der Absprache nichts gewusst haben.',
+          o: ['er selbst behauptet es', 'alle wissen es sicher', 'es ist bewiesen'], a: 0 },
+        { q: 'Das mag ja sein, aber es hilft uns gerade nicht weiter.',
+          o: ['einräumend: möglich, aber unwichtig', 'sehr sicher', 'Verbot'], a: 0 },
+        { q: 'Sie muss den Zug verpasst haben.',
+          o: ['Vermutung über die Vergangenheit, fast sicher', 'Notwendigkeit in der Vergangenheit', 'Gerücht über die Vergangenheit'], a: 0,
+          why: 'Modalverb + Partizip II + _haben/sein_ = Vermutung über Vergangenes.' },
+        { q: 'Er soll früher in Hamburg gearbeitet haben.',
+          o: ['Gerücht über die Vergangenheit', 'Auftrag in der Vergangenheit', 'eigene Behauptung'], a: 0 },
+        { q: 'Er musste früher in Hamburg arbeiten.',
+          o: ['echte Notwendigkeit in der Vergangenheit', 'Gerücht', 'Vermutung'], a: 0,
+          why: 'Präteritum des Modalverbs = Grundbedeutung, keine Vermutung.' }
+      ]
+    },
+    {
+      id: 'vermutung-bilden', type: 'transform', title: 'Vermutungen formulieren', navTitle: 'Umformen',
+      task: 'Drücken Sie denselben Inhalt mit einem **Modalverb** aus.',
+      items: [
+        { q: 'Ich bin ziemlich sicher: Sie ist krank. _(Gegenwart)_',
+          a: ['Sie muss krank sein'], h: 'muss + Infinitiv' },
+        { q: 'Es ist möglich, dass er den Termin vergessen hat.',
+          a: ['Er kann den Termin vergessen haben', 'Er könnte den Termin vergessen haben'] },
+        { q: 'Man sagt, die Firma plant eine Fusion.',
+          a: ['Die Firma soll eine Fusion planen'], h: 'sollen = Gerücht' },
+        { q: 'Er behauptet von sich, er habe die Mail nie bekommen.',
+          a: ['Er will die Mail nie bekommen haben'], h: 'wollen = Selbstaussage' },
+        { q: 'Wahrscheinlich dauert die Sitzung zwei Stunden. _(vorsichtige Schätzung)_',
+          a: ['Die Sitzung dürfte zwei Stunden dauern'] },
+        { q: 'Es ist ausgeschlossen, dass das Paket schon da ist.',
+          a: ['Das Paket kann noch nicht da sein'] },
+        { q: 'Ich bin fast sicher: Sie hat den Bus genommen.',
+          a: ['Sie muss den Bus genommen haben'] },
+        { q: 'Angeblich war er früher Profisportler.',
+          a: ['Er soll früher Profisportler gewesen sein'] }
+      ]
+    },
+    {
+      id: 'negation', type: 'blanks', title: 'nicht müssen oder nicht dürfen?', navTitle: 'Negation',
+      task: 'Ergänzen Sie das passende Modalverb.',
+      items: [
+        { t: 'Hier ist Rauchen verboten: Sie *dürfen* hier nicht rauchen.' },
+        { t: 'Die Anmeldung ist freiwillig: Du *musst* dich nicht anmelden.' },
+        { t: 'Das Dokument ist vertraulich: Es *darf* nicht weitergegeben werden.' },
+        { t: 'Ich habe schon eingekauft: Du *brauchst* nichts mehr mitzubringen.' },
+        { t: 'Die Software ist kostenlos: Wir *müssen* nichts bezahlen.' },
+        { t: 'Ohne Helm ist der Zutritt untersagt: Man *darf* die Baustelle nicht ohne Helm betreten.' },
+        { t: 'Die Sitzung fällt aus: Ihr *müsst* morgen nicht früh da sein.' },
+        { t: 'Das ist streng geheim: Davon *darf* niemand erfahren.' }
+      ]
+    },
+    {
+      id: 'lassen', type: 'choice', title: 'Welche Bedeutung hat lassen?', navTitle: 'lassen',
+      task: 'Was bedeutet **lassen** in diesem Satz?',
+      items: [
+        { q: 'Wir lassen die Heizung jedes Jahr warten.', o: ['veranlassen — jemand anders macht es', 'erlauben', 'vergessen'], a: 0 },
+        { q: 'Mein Chef lässt mich zwei Tage im Homeoffice arbeiten.', o: ['erlauben', 'veranlassen', 'aufhören'], a: 0 },
+        { q: 'Lass das Handy bitte in der Tasche!', o: ['unterlassen / nicht benutzen', 'veranlassen', 'ermöglichen'], a: 0 },
+        { q: 'Ich habe meinen Ausweis zu Hause gelassen.', o: ['zurücklassen', 'erlauben', 'veranlassen'], a: 0 },
+        { q: 'Das Problem lässt sich in zehn Minuten lösen.', o: ['Möglichkeit — kann gelöst werden', 'Erlaubnis', 'Auftrag'], a: 0 },
+        { q: 'Lassen Sie uns gleich zum nächsten Punkt kommen.', o: ['Vorschlag — „wir wollen …“', 'Verbot', 'Vermutung'], a: 0 },
+        { q: 'Sie hat sich die Haare schneiden lassen.', o: ['veranlassen — der Friseur hat es gemacht', 'selbst gemacht', 'erlaubt'], a: 0 },
+        { q: 'Diese Tür lässt sich nicht abschließen.', o: ['Es ist unmöglich, sie abzuschließen.', 'Es ist verboten.', 'Jemand schließt sie für mich ab.'], a: 0 }
+      ]
+    },
+    {
+      id: 'trennbar', type: 'blanks', title: 'Trennbar oder untrennbar?', navTitle: 'Trennbar',
+      task: 'Setzen Sie das Verb in der richtigen Form ein — trennbare Vorsilben rücken ans Satzende.',
+      items: [
+        { t: 'Der Zug *kommt* um 14 Uhr in Leipzig *an*.', cue: 'ankommen' },
+        { t: 'Ich *verstehe* die Frage leider nicht.', cue: 'verstehen — untrennbar' },
+        { t: 'Bitte *füllen* Sie das Formular vollständig *aus*.', cue: 'ausfüllen' },
+        { t: 'Wir *besprechen* das morgen im Team.', cue: 'besprechen — untrennbar' },
+        { t: 'Sie *bereitet* die Präsentation gerade *vor*.', cue: 'vorbereiten' },
+        { t: 'Das Angebot *enthält* alle Nebenkosten.', cue: 'enthalten — untrennbar' },
+        { t: 'Wann *fängst* du mit dem neuen Projekt *an*?', cue: 'anfangen' },
+        { t: 'Der Kollege *missversteht* mich ständig.', cue: 'missverstehen — untrennbar' },
+        { t: 'Ich *rufe* Sie morgen Vormittag *zurück*.', cue: 'zurückrufen' },
+        { t: 'Perfekt: Sie *hat* den Termin *abgesagt:absagen*.', cue: 'absagen — ge- steht in der Mitte' },
+        { t: 'Perfekt: Wir *haben* das Thema schon *besprochen:besprechen*.', cue: 'untrennbar: kein ge-' },
+        { t: 'Perfekt: Der Vertrag *ist* im Mai *unterschrieben:unterschreiben* worden.', cue: 'unterschreiben — hier untrennbar' }
+      ]
+    },
+    {
+      id: 'variabel', type: 'choice', title: 'durch-, über-, um-, unter- — zwei Bedeutungen', navTitle: 'Variabel',
+      task: 'Welche Bedeutung hat das Verb in diesem Satz?',
+      items: [
+        { q: 'Er **umfährt** die Baustelle weiträumig. _(Betonung auf dem Verbstamm)_',
+          o: ['Er fährt darum herum.', 'Er fährt die Baustelle über den Haufen.', 'Er fährt hindurch.'], a: 0,
+          why: 'Untrennbar (um**fáhren**) = herumfahren.' },
+        { q: 'Er **fährt** die Mülltonne **um**. _(trennbar)_',
+          o: ['Die Tonne fällt um.', 'Er fährt darum herum.', 'Er transportiert sie.'], a: 0 },
+        { q: 'Sie **übersetzt** den Vertrag ins Polnische.',
+          o: ['untrennbar — sie überträgt den Text', 'trennbar — sie bringt ihn ans andere Ufer', 'beides gleich'], a: 0 },
+        { q: 'Der Fährmann **setzt** die Gäste ans andere Ufer **über**.',
+          o: ['trennbar — er bringt sie hinüber', 'untrennbar — er übersetzt einen Text', 'beides falsch'], a: 0 },
+        { q: 'Die Kosten **übersteigen** unser Budget.',
+          o: ['untrennbar — sie sind höher als das Budget', 'trennbar — jemand steigt hinüber', 'Vermutung'], a: 0 },
+        { q: 'Bitte **unterschreiben** Sie hier.',
+          o: ['untrennbar — die Unterschrift leisten', 'trennbar — darunter schreiben', 'beides möglich'], a: 0 }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

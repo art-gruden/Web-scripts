@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wortpositionen im Satz · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'wortstellung',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 1–8',
+  title: 'Wortpositionen im Satz',
+  chapters: 'Kapitel 1–8',
+  lead: 'Verbposition im Haupt- und Nebensatz, Satzklammer, Stellung von Dativ und Akkusativ, TeKaMoLo, Position von **nicht** und von Fokuspartikeln.',
+  rules: [
+    { h: 'Satzklammer: wo steht das Verb?',
+      table: [
+        ['Satzart', 'Position 1', 'Position 2', 'Satzende'],
+        ['Aussagesatz', 'ein Satzglied: _Morgen_', '**konjugiertes Verb**: _muss_', 'zweiter Verbteil: _abgeben_'],
+        ['W-Frage', '_Wann_', '**muss**', '_abgeben_'],
+        ['Ja/Nein-Frage, Imperativ', '**Verb** auf Position 1: _Muss / Geben Sie_', '—', '_abgeben / ab_'],
+        ['Nebensatz', 'Konnektor: _weil_', '—', '**alles Verbale am Ende**: _abgeben muss_']
+      ] },
+    { h: 'Konnektoren und die Verbposition',
+      table: [
+        ['Typ', 'Wörter', 'Was folgt?'],
+        ['Position 0 (Hauptsatz + Hauptsatz)', 'und, aber, denn, oder, sondern', 'normaler Hauptsatz: Subjekt + Verb'],
+        ['Position 1 (Verbindungsadverbien)', 'deshalb, deswegen, darum, trotzdem, dennoch, dann, danach, außerdem, sonst, allerdings', '**Verb direkt danach** — das Subjekt rückt nach hinten'],
+        ['Nebensatzkonnektoren', 'weil, da, obwohl, dass, wenn, als, damit, sodass, während, bevor, nachdem, seitdem, falls, indem, ob', 'Verb am **Satzende**'],
+        ['Nebensatz vorn', '_Weil es regnete,_', 'Hauptsatz beginnt mit dem **Verb**: _blieben wir zu Hause._']
+      ] },
+    { h: 'Objekte: Dativ und Akkusativ',
+      html: '<ul>' +
+        '<li>zwei Nomen: <b>Dativ vor Akkusativ</b> — Er bringt <em class="hl">der Kundin</em> <em class="hl">die Unterlagen</em>.</li>' +
+        '<li>zwei Pronomen: <b>Akkusativ vor Dativ</b> — Er bringt <em class="hl">sie</em> <em class="hl">ihr</em>.</li>' +
+        '<li>gemischt: <b>Pronomen vor Nomen</b> — Er bringt <em class="hl">sie</em> der Kundin. / Er bringt <em class="hl">ihr</em> die Unterlagen.</li>' +
+        '<li>Faustregel: <span class="ru">короткое и известное — вперёд, новое — в конец.</span></li>' +
+        '</ul>' },
+    { h: 'Angaben: TeKaMoLo',
+      html: '<p><b class="de">Te</b>mporal (wann?) → <b class="de">Ka</b>usal (warum?) → <b class="de">Mo</b>dal (wie?) → <b class="de">Lo</b>kal (wo/wohin?)</p>' +
+        '<p class="de">Ich fahre <em class="hl">morgen</em> <em class="hl">wegen eines Termins</em> <em class="hl">mit dem Zug</em> <em class="hl">nach Berlin</em>.</p>' +
+        '<p class="ru">Обстоятельство можно вынести на позицию 1 — тогда оно в фокусе, а остальные сохраняют порядок.</p>' },
+    { h: 'nicht, auch, nur, sogar',
+      table: [
+        ['Fall', 'Position von _nicht_', 'Beispiel'],
+        ['Satznegation', 'so weit rechts wie möglich — vor dem zweiten Verbteil', 'Ich habe den Bericht **nicht** gelesen.'],
+        ['vor Adjektiv / Adverb', 'direkt davor', 'Der Text ist **nicht** besonders klar.'],
+        ['vor Präpositionalergänzung', 'direkt davor', 'Ich warte **nicht** auf eine Antwort.'],
+        ['vor Lokalangabe', 'direkt davor', 'Wir treffen uns **nicht** im Büro.'],
+        ['Teilnegation', 'direkt vor dem negierten Teil', '**Nicht** heute, sondern morgen.'],
+        ['Fokuspartikeln', '_auch, nur, sogar, selbst, besonders_ stehen direkt vor dem Wort im Fokus', 'Kommst du morgen **auch** ins Büro?']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'verbposition', type: 'choice', title: 'Konnektor und Verbposition', navTitle: 'Verbposition',
+      task: 'Welche Fortsetzung ist richtig?',
+      items: [
+        { q: 'Der Drucker ist kaputt, deshalb …', o: ['… müssen wir die Unterlagen kopieren lassen.', '… wir müssen die Unterlagen kopieren lassen.', '… wir die Unterlagen kopieren lassen müssen.'], a: 0,
+          why: '_deshalb_ besetzt Position 1, das Verb folgt direkt.' },
+        { q: 'Ich konnte nicht anrufen, weil …', o: ['… mein Akku leer war.', '… war mein Akku leer.', '… mein Akku war leer.'], a: 0,
+          why: '_weil_ ist Nebensatzkonnektor: Verb ans Ende.' },
+        { q: 'Sie hat sich beworben, aber …', o: ['… sie hat noch keine Antwort bekommen.', '… hat sie noch keine Antwort bekommen.', '… sie noch keine Antwort bekommen hat.'], a: 0,
+          why: '_aber_ steht auf Position 0 und zählt nicht mit — danach normaler Hauptsatz.' },
+        { q: 'Obwohl die Frist knapp war, …', o: ['… haben wir alles rechtzeitig geschafft.', '… wir haben alles rechtzeitig geschafft.', '… wir alles rechtzeitig geschafft haben.'], a: 0,
+          why: 'Der Nebensatz füllt Position 1, der Hauptsatz beginnt mit dem konjugierten Verb.' },
+        { q: 'Zuerst klären wir den Preis, dann …', o: ['… unterschreiben wir den Vertrag.', '… wir unterschreiben den Vertrag.', '… wir den Vertrag unterschreiben.'], a: 0 },
+        { q: 'Er wusste von dem Termin nichts, denn …', o: ['… niemand hatte ihn informiert.', '… hatte ihn niemand informiert.', '… niemand ihn informiert hatte.'], a: 0,
+          why: '_denn_ ist Position 0 — kein Nebensatz.' },
+        { q: 'Bitte schicken Sie die Rechnung, sonst …', o: ['… können wir die Zahlung nicht freigeben.', '… wir können die Zahlung nicht freigeben.', '… wir die Zahlung nicht freigeben können.'], a: 0 },
+        { q: 'Nachdem wir das Angebot geprüft hatten, …', o: ['… riefen wir den Lieferanten an.', '… wir riefen den Lieferanten an.', '… wir den Lieferanten anriefen.'], a: 0 },
+        { q: 'Die Software ist teuer, trotzdem …', o: ['… lohnt sich die Anschaffung.', '… die Anschaffung lohnt sich.', '… sich die Anschaffung lohnt.'], a: 0 },
+        { q: 'Ich weiß noch nicht, ob …', o: ['… ich an der Schulung teilnehmen kann.', '… kann ich an der Schulung teilnehmen.', '… ich kann an der Schulung teilnehmen.'], a: 0 }
+      ]
+    },
+    {
+      id: 'satzbau', type: 'order', title: 'Satzbau: Hauptsatz und Nebensatz', navTitle: 'Satzbau',
+      task: 'Bilden Sie den Satz. Achten Sie auf die Satzklammer.',
+      items: [
+        { cue: 'Aussagesatz mit Modalverb, Beginn mit der Zeitangabe', a: ['Morgen muss ich den Bericht abgeben'] },
+        { cue: 'Perfekt, Beginn mit dem Subjekt', a: ['Die Kollegin hat das Protokoll schon geschrieben'] },
+        { cue: 'Nebensatz mit _dass_', a: ['Ich hoffe, dass wir den Termin verschieben können'] },
+        { cue: 'Nebensatz vorn, Hauptsatz danach', a: ['Weil der Zug Verspätung hatte, kam ich zu spät'] },
+        { cue: 'Frage mit Trennbarkeit', a: ['Wann fängt die Besprechung heute an'] },
+        { cue: 'Verbindungsadverb auf Position 1', a: ['Deswegen haben wir den Auftrag nicht angenommen'] },
+        { cue: 'Nebensatz mit Modalverb am Ende', a: ['Er ärgert sich, weil er die Datei nicht öffnen konnte'] },
+        { cue: 'Imperativ (Sie-Form) mit trennbarem Verb', a: ['Rufen Sie mich bitte morgen Vormittag zurück'] }
+      ]
+    },
+    {
+      id: 'objekte', type: 'order', title: 'Dativ- und Akkusativobjekt', navTitle: 'Objekte',
+      task: 'Stellen Sie die Objekte richtig. **Pronomen stehen vor Nomen, zwei Pronomen: Akkusativ zuerst.**',
+      items: [
+        { cue: 'zwei Nomen', a: ['Der Praktikant bringt dem Chef den Kaffee'] },
+        { cue: 'Akkusativ als Pronomen', a: ['Der Praktikant bringt ihn dem Chef'] },
+        { cue: 'Dativ als Pronomen', a: ['Der Praktikant bringt ihm den Kaffee'] },
+        { cue: 'zwei Pronomen', a: ['Der Praktikant bringt ihn ihm'] },
+        { cue: 'zwei Nomen, Beginn mit der Zeitangabe', a: ['Gestern habe ich meiner Kollegin die Unterlagen gegeben'] },
+        { cue: 'beide Objekte als Pronomen, Perfekt', a: ['Ich habe sie ihr gestern gegeben'] },
+        { cue: 'Pronomen vor der Zeitangabe', a: ['Wir schicken Ihnen das Angebot morgen zu'] }
+      ]
+    },
+    {
+      id: 'tekamolo', type: 'dragtext', title: 'TeKaMoLo: Reihenfolge der Angaben', navTitle: 'TeKaMoLo',
+      task: 'Welche Angabe gehört in welche Lücke? **temporal → kausal → modal → lokal**',
+      items: [
+        { t: 'Ich fahre *morgen* *wegen einer Schulung* *mit dem Auto* *nach Leipzig*.',
+          cue: 'morgen · wegen einer Schulung · mit dem Auto · nach Leipzig' },
+        { t: 'Wir haben *letzte Woche* *aus Zeitgründen* *telefonisch* *im Projektbüro* entschieden.',
+          cue: 'letzte Woche · aus Zeitgründen · telefonisch · im Projektbüro' },
+        { t: 'Sie ist *gestern* *wegen des Streiks* *zu Fuß* *ins Büro* gekommen.',
+          cue: 'gestern · wegen des Streiks · zu Fuß · ins Büro' },
+        { t: 'Der Kurs findet *ab Oktober* *wegen der Nachfrage* *in zwei Gruppen* *an der Volkshochschule* statt.',
+          cue: 'ab Oktober · wegen der Nachfrage · in zwei Gruppen · an der Volkshochschule' },
+        { t: 'Ich habe *am Montag* *vor Aufregung* *sehr schnell* gesprochen.',
+          cue: 'am Montag · vor Aufregung · sehr schnell' },
+        { t: 'Die Firma hat *im letzten Jahr* *aufgrund der Krise* *deutlich* *in Süddeutschland* gespart.',
+          cue: 'im letzten Jahr · aufgrund der Krise · deutlich · in Süddeutschland' }
+      ]
+    },
+    {
+      id: 'tekamolo-bau', type: 'order', title: 'Angaben selbst einordnen', navTitle: 'Angaben',
+      task: 'Bilden Sie den Satz mit allen Angaben in der üblichen Reihenfolge.',
+      items: [
+        { cue: 'heute · wegen des Termins · in Eile · zum Bahnhof', a: ['Ich gehe heute wegen des Termins in Eile zum Bahnhof'] },
+        { cue: 'Beginn mit der Zeitangabe', a: ['Am Freitag hat der Chef wegen der Zahlen lange mit uns diskutiert'] },
+        { cue: 'nächste Woche · aus Kostengründen · online', a: ['Die Besprechung findet nächste Woche aus Kostengründen online statt'] },
+        { cue: 'seit Januar · mit großem Erfolg · auf dem polnischen Markt', a: ['Wir arbeiten seit Januar mit großem Erfolg auf dem polnischen Markt'] }
+      ]
+    },
+    {
+      id: 'nicht', type: 'choice', title: 'Position von nicht', navTitle: 'nicht',
+      task: 'Welche Stellung von **nicht** ist richtig?',
+      items: [
+        { q: 'Satznegation, Perfekt', o: ['Ich habe den Vertrag nicht unterschrieben.', 'Ich habe nicht den Vertrag unterschrieben.', 'Nicht ich habe den Vertrag unterschrieben.'], a: 0,
+          why: 'Satznegation steht vor dem zweiten Verbteil.' },
+        { q: 'vor einem Adjektiv', o: ['Die Lösung ist nicht besonders elegant.', 'Die Lösung ist besonders elegant nicht.', 'Nicht die Lösung ist besonders elegant.'], a: 0 },
+        { q: 'vor der Präpositionalergänzung', o: ['Wir rechnen nicht mit einer Antwort.', 'Wir rechnen mit einer Antwort nicht.', 'Nicht wir rechnen mit einer Antwort.'], a: 0 },
+        { q: 'vor der Lokalangabe', o: ['Das Seminar findet nicht in Dresden statt.', 'Das Seminar findet in Dresden nicht statt.', 'Nicht das Seminar findet in Dresden statt.'], a: 0 },
+        { q: 'mit Modalverb', o: ['Ich kann dir heute leider nicht helfen.', 'Ich kann nicht dir heute leider helfen.', 'Ich nicht kann dir heute leider helfen.'], a: 0 },
+        { q: 'Teilnegation mit Gegensatz', o: ['Nicht die Technik ist das Problem, sondern die Organisation.', 'Die Technik ist nicht das Problem, sondern die Organisation ist es.', 'Die Technik ist das Problem nicht, sondern die Organisation.'], a: 0,
+          why: 'Teilnegation: _nicht_ steht direkt vor dem Satzglied, das verneint wird.' },
+        { q: 'Dativobjekt und Satznegation', o: ['Sie hat mir die Wahrheit nicht gesagt.', 'Sie hat nicht mir die Wahrheit gesagt.', 'Sie hat mir nicht die Wahrheit gesagt.'], a: 0 },
+        { q: 'mit Zeitangabe', o: ['Wir liefern die Ware morgen nicht.', 'Wir nicht liefern die Ware morgen.', 'Nicht wir liefern die Ware morgen.'], a: 0 }
+      ]
+    },
+    {
+      id: 'fokus', type: 'choice', title: 'auch, nur, sogar — direkt vor dem Fokus', navTitle: 'Fokuspartikeln',
+      task: 'Die Partikel steht **direkt vor dem Satzglied, das betont wird**. Welcher Satz drückt die angegebene Bedeutung aus?',
+      items: [
+        { q: 'Bedeutung: _Nicht nur ich, sondern auch die Kollegin hat am Samstag gearbeitet._',
+          o: ['Am Samstag hat auch die Kollegin gearbeitet.', 'Auch am Samstag hat die Kollegin gearbeitet.', 'Am Samstag hat die Kollegin auch gearbeitet.'], a: 0,
+          why: '_auch_ steht direkt vor _die Kollegin_ — sie ist die zusätzliche Person.' },
+        { q: 'Bedeutung: _Sie hat an anderen Tagen gearbeitet — und zusätzlich am Samstag._',
+          o: ['Auch am Samstag hat die Kollegin gearbeitet.', 'Am Samstag hat auch die Kollegin gearbeitet.', 'Die Kollegin hat am Samstag auch gearbeitet.'], a: 0,
+          why: 'Jetzt ist die Zeitangabe im Fokus: _auch am Samstag_.' },
+        { q: 'Bedeutung: _Er hat nichts weiter getan als eine Mail zu schreiben._',
+          o: ['Er hat nur eine Mail geschrieben.', 'Nur er hat eine Mail geschrieben.', 'Er hat eine Mail nur geschrieben.'], a: 0 },
+        { q: 'Bedeutung: _Niemand sonst hat eine Mail geschrieben._',
+          o: ['Nur er hat eine Mail geschrieben.', 'Er hat nur eine Mail geschrieben.', 'Er hat eine Mail geschrieben, nur er.'], a: 0 },
+        { q: 'Bedeutung: _Überraschend: Diese Person wusste nichts davon._',
+          o: ['Selbst der Chef wusste nichts davon.', 'Der Chef wusste selbst nichts davon.', 'Der Chef selbst wusste nichts davon.'], a: 0,
+          why: '_selbst_ vor dem Nomen = Fokuspartikel („sogar“). Nach dem Nomen bedeutet _selbst_ „persönlich“.' },
+        { q: 'Bedeutung: _Die Sitzung war länger als erwartet._',
+          o: ['Die Sitzung dauerte sogar zwei Stunden.', 'Sogar die Sitzung dauerte zwei Stunden.', 'Die Sitzung dauerte zwei Stunden sogar.'], a: 0 }
+      ]
+    },
+    {
+      id: 'fehler', type: 'mark', title: 'Fehlersuche: Wort an der falschen Position', navTitle: 'Fehlersuche',
+      task: 'In jedem Satz steht **ein Wort an der falschen Stelle**. Markieren Sie es.',
+      items: [
+        { t: 'Ich glaube, dass er morgen *kommt* nicht.',
+          why: 'Im Nebensatz steht das Verb ganz am Ende: _…, dass er morgen nicht kommt._' },
+        { t: 'Deshalb *wir* haben den Termin abgesagt.',
+          why: 'Nach _deshalb_ (Position 1) folgt sofort das Verb: _Deshalb haben wir …_' },
+        { t: 'Weil ich *war* krank, blieb ich zu Hause.',
+          why: '_Weil ich krank war, …_ — das Verb steht am Ende des Nebensatzes.' },
+        { t: 'Gestern ich *habe* sehr lange gearbeitet.',
+          why: 'Position 2 gehört dem konjugierten Verb: _Gestern habe ich …_' },
+        { t: 'Wir fahren nach Berlin *morgen* mit dem Zug.',
+          why: 'TeKaMoLo: _Wir fahren morgen mit dem Zug nach Berlin._' },
+        { t: 'Sie hat das Protokoll gelesen *nicht*.',
+          why: 'Satznegation steht vor dem zweiten Verbteil: _… nicht gelesen._' },
+        { t: 'Er bringt der Kundin *sie* nach dem Gespräch.',
+          why: 'Pronomen vor Nomen: _Er bringt sie der Kundin …_' }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

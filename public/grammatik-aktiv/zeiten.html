@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zeiten: Bildung und Gebrauch · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'zeiten',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 36–40',
+  title: 'Zeiten: Bildung und Gebrauch',
+  chapters: 'Kapitel 36–40',
+  lead: 'Perfekt mit **haben** oder **sein**, Präteritum, Plusquamperfekt und Vorzeitigkeit, besondere Perfektformen (_hat gehen müssen, hat machen lassen_) sowie Futur I und II für Zukunft und Vermutung.',
+  rules: [
+    { h: 'Perfekt: haben oder sein?',
+      table: [
+        ['**sein**', '**haben**'],
+        ['Ortsveränderung: gehen, fahren, fliegen, kommen, steigen, reisen', 'alle Verben mit Akkusativobjekt: lesen, schreiben, machen, sehen'],
+        ['Zustandsänderung: aufwachen, einschlafen, wachsen, sterben, aufstehen', 'alle reflexiven Verben: sich freuen, sich setzen, sich erinnern'],
+        ['sein, bleiben, werden, passieren, geschehen, gelingen, begegnen', 'Modalverben, Wetterverben: regnen, schneien'],
+        ['Ich **bin** nach Dresden gefahren.', 'Ich **habe** das Auto gefahren. _(mit Akkusativobjekt!)_']
+      ] },
+    { h: 'Dasselbe Verb, zwei Bedeutungen',
+      html: '<p class="de">Das Glas <em class="hl">ist</em> zerbrochen. <span class="ru">(стекло разбилось — само)</span> — Wer <em class="hl">hat</em> das Glas zerbrochen? <span class="ru">(кто разбил — есть объект)</span></p>' +
+        '<p>Ebenso: <span class="de">Das Wasser ist gefroren / Ich habe das Obst gefroren _(selten)_, Der Zug ist abgefahren / Ich habe die Strecke abgefahren.</span></p>' },
+    { h: 'Besondere Perfektformen',
+      table: [
+        ['Verb', 'Perfekt', 'Beispiel'],
+        ['Modalverb + Infinitiv', '**hat** + Infinitiv + Modalverb-**Infinitiv**', 'Ich **habe** länger bleiben **müssen**.'],
+        ['Modalverb allein', 'normales Partizip II', 'Das **habe** ich nicht **gewollt**.'],
+        ['lassen', 'Ersatzinfinitiv', 'Wir **haben** das Auto reparieren **lassen**.'],
+        ['sehen, hören', 'Ersatzinfinitiv (oder Partizip)', 'Ich **habe** ihn kommen **sehen**.'],
+        ['Nebensatz mit zwei Infinitiven', 'konjugiertes Verb **vor** den Infinitiven', '…, weil ich **habe** bleiben müssen.']
+      ] },
+    { h: 'Gebrauch der Vergangenheitszeiten',
+      table: [
+        ['Form', 'typisch für', 'Beispiel'],
+        ['Perfekt', 'gesprochene Sprache, Mails, Ergebnis zählt', 'Ich habe die Datei schon geschickt.'],
+        ['Präteritum', 'geschriebene Texte, Berichte, Erzählungen', 'Die Firma eröffnete 1995 ihr erstes Werk.'],
+        ['Präteritum auch mündlich', 'sein, haben, Modalverben, wissen, es gibt', 'Ich war gestern krank. Ich musste zum Arzt.'],
+        ['Plusquamperfekt', 'etwas liegt **vor** einem anderen Ereignis in der Vergangenheit', 'Nachdem wir unterschrieben hatten, begann die Arbeit.']
+      ] },
+    { h: 'Futur I und Futur II',
+      table: [
+        ['Form', 'Bildung', 'Bedeutung'],
+        ['Futur I', 'werden + Infinitiv', 'Zukunft, Absicht, Versprechen: Ich **werde** mich darum **kümmern**.'],
+        ['Futur I + wohl', 'werden + wohl + Infinitiv', 'Vermutung über die **Gegenwart**: Sie **wird** jetzt **wohl** im Zug **sitzen**.'],
+        ['Futur II', 'werden + Partizip II + haben/sein', 'Vermutung über die **Vergangenheit**: Er **wird** den Zug **verpasst haben**.'],
+        ['Hinweis', '—', 'Im Alltag steht für die Zukunft oft das **Präsens** + Zeitangabe: _Morgen rufe ich an._']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'haben-sein', type: 'blanks', title: 'Perfekt: haben oder sein', navTitle: 'haben/sein',
+      task: 'Ergänzen Sie das Hilfsverb und das Partizip II.',
+      items: [
+        { t: 'Ich *bin* gestern mit dem Zug nach Dresden *gefahren:fahren*.' },
+        { t: 'Mein Kollege *hat* den Firmenwagen nach Dresden *gefahren:fahren*.', cue: 'mit Akkusativobjekt → haben' },
+        { t: 'Wir *sind* um sechs Uhr *aufgestanden:aufstehen*.' },
+        { t: 'Sie *hat* den ganzen Bericht noch einmal *gelesen:lesen*.' },
+        { t: 'Was *ist* denn hier *passiert:passieren*?' },
+        { t: 'Das Projekt *ist* leider nicht *gelungen:gelingen*.' },
+        { t: 'Ich *habe* mich sehr über die Nachricht *gefreut:freuen*.', cue: 'reflexiv → immer haben' },
+        { t: 'Der Vertrag *ist* im Mai *ausgelaufen:auslaufen*.' },
+        { t: 'Gestern *hat* es den ganzen Tag *geregnet:regnen*.' },
+        { t: 'Im Treppenhaus *bin* ich meiner Nachbarin *begegnet:begegnen*.' },
+        { t: 'Die Tasse *ist* mir aus der Hand gefallen und *zerbrochen:zerbrechen*.' },
+        { t: 'Wer *hat* die Tasse *zerbrochen:zerbrechen*?' }
+      ]
+    },
+    {
+      id: 'praeteritum', type: 'blanks', title: 'Präteritum', navTitle: 'Präteritum',
+      task: 'Setzen Sie das Verb ins **Präteritum** — so wie in einem schriftlichen Bericht.',
+      items: [
+        { t: 'Das Unternehmen *gründete:gründen* 1990 eine Tochterfirma in Polen.' },
+        { t: 'Die Mitarbeiterzahl *stieg:steigen* innerhalb von fünf Jahren auf 300.' },
+        { t: 'Im Jahr 2008 *geriet:geraten* der Betrieb in Schwierigkeiten.' },
+        { t: 'Die Geschäftsführung *beschloss:beschließen*, den Standort zu verlagern.' },
+        { t: 'Viele Beschäftigte *verloren:verlieren* damals ihre Stelle.' },
+        { t: 'Erst 2015 *fand:finden* man einen neuen Investor.' },
+        { t: 'Der neue Eigentümer *brachte:bringen* frisches Kapital ins Unternehmen.' },
+        { t: 'Die Produktion *lief:laufen* ab 2016 wieder normal.' },
+        { t: 'Niemand *wusste:wissen* damals, wie es weitergehen würde.' },
+        { t: 'Man *musste:müssen* jede Ausgabe einzeln begründen.' }
+      ]
+    },
+    {
+      id: 'plusquam', type: 'transform', title: 'Vorzeitigkeit mit nachdem', navTitle: 'Plusquamperfekt',
+      task: 'Verbinden Sie die beiden Sätze mit **nachdem**. Das frühere Ereignis steht im **Plusquamperfekt**.',
+      items: [
+        { q: 'Zuerst: Wir haben den Vertrag geprüft. Dann: Wir unterschrieben ihn.',
+          a: ['Nachdem wir den Vertrag geprüft hatten, unterschrieben wir ihn'],
+          h: 'Nachdem + Plusquamperfekt, Hauptsatz im Präteritum.' },
+        { q: 'Zuerst: Der Kunde hat sich beschwert. Dann: Wir änderten den Ablauf.',
+          a: ['Nachdem sich der Kunde beschwert hatte, änderten wir den Ablauf',
+              'Nachdem der Kunde sich beschwert hatte, änderten wir den Ablauf'] },
+        { q: 'Zuerst: Sie ist aus dem Urlaub zurückgekommen. Dann: Sie fand 300 Mails vor.',
+          a: ['Nachdem sie aus dem Urlaub zurückgekommen war, fand sie 300 Mails vor'] },
+        { q: 'Zuerst: Ich habe die Software installiert. Dann: Alles lief schneller.',
+          a: ['Nachdem ich die Software installiert hatte, lief alles schneller'] },
+        { q: 'Zuerst: Das Team hat die Zahlen ausgewertet. Dann: Es erstellte eine Präsentation.',
+          a: ['Nachdem das Team die Zahlen ausgewertet hatte, erstellte es eine Präsentation'] },
+        { q: 'Zuerst: Wir sind umgezogen. Dann: Der Papierkram begann.',
+          a: ['Nachdem wir umgezogen waren, begann der Papierkram'] },
+        { q: 'Zuerst: Er hat die Prüfung bestanden. Dann: Er bewarb sich sofort.',
+          a: ['Nachdem er die Prüfung bestanden hatte, bewarb er sich sofort'] }
+      ]
+    },
+    {
+      id: 'gebrauch', type: 'choice', title: 'Welche Zeit passt?', navTitle: 'Gebrauch',
+      task: 'Wählen Sie die Form, die in dieser Situation üblich ist.',
+      items: [
+        { q: 'Gespräch in der Kaffeeküche: „Und, wie war dein Wochenende?“ — „___“',
+          o: ['Ich habe eine Wanderung gemacht.', 'Ich machte eine Wanderung.', 'Ich werde eine Wanderung machen.'], a: 0,
+          why: 'Gesprochene Sprache → Perfekt.' },
+        { q: 'Firmenchronik auf der Website:', o: ['1995 eröffnete das Unternehmen sein erstes Werk.', '1995 hat das Unternehmen sein erstes Werk eröffnet.', '1995 wird das Unternehmen sein erstes Werk eröffnet haben.'], a: 0,
+          why: 'Schriftlicher Bericht → Präteritum.' },
+        { q: 'Mündlich, mit _sein_:', o: ['Ich war gestern beim Arzt.', 'Ich bin gestern beim Arzt gewesen.', 'Beides geht, aber die erste Form ist üblicher.'], a: 2,
+          why: 'Bei _sein, haben, Modalverben, wissen_ ist auch mündlich das Präteritum üblich — beide Formen sind korrekt.' },
+        { q: 'Zwei Ereignisse, eines früher: „Als ich ankam, ___ die Sitzung schon ___.“',
+          o: ['war … begonnen', 'hat … begonnen', 'wird … begonnen haben'], a: 0,
+          why: 'Vorzeitigkeit in der Vergangenheit → Plusquamperfekt (_beginnen_ mit _sein_).' },
+        { q: 'Versprechen an einen Kunden:', o: ['Ich werde mich noch heute darum kümmern.', 'Ich kümmere mich noch heute darum.', 'Beide Sätze sind möglich.'], a: 2,
+          why: 'Futur I betont die Zusage, Präsens + Zeitangabe ist im Alltag genauso üblich.' },
+        { q: 'Vermutung über jetzt: „Sie ist noch nicht da. Sie ___ im Stau ___.“',
+          o: ['wird … stehen', 'wird … gestanden haben', 'ist … gestanden'], a: 0,
+          why: 'Futur I (+ wohl) = Vermutung über die Gegenwart.' },
+        { q: 'Vermutung über früher: „Das Paket ist nicht angekommen. Es ___ verloren ___.“',
+          o: ['wird … gegangen sein', 'wird … gehen', 'ist … gehen'], a: 0,
+          why: 'Futur II = Vermutung über die Vergangenheit.' },
+        { q: 'Nebensatz mit Modalverb im Perfekt:', o: ['…, weil ich länger habe arbeiten müssen.', '…, weil ich länger arbeiten müssen habe.', '…, weil ich länger gearbeitet müssen habe.'], a: 0,
+          why: 'Bei zwei Infinitiven rückt das konjugierte Verb **vor** die Infinitivgruppe.' }
+      ]
+    },
+    {
+      id: 'futur', type: 'blanks', title: 'Futur I und Futur II', navTitle: 'Futur',
+      task: 'Ergänzen Sie die Futurform. **Futur II** = werden + Partizip II + haben/sein.',
+      items: [
+        { t: 'Ich *werde* mich morgen um die Anmeldung *kümmern:kümmern*.' },
+        { t: 'Vermutung jetzt: Er *wird* wohl noch im Meeting *sitzen:sitzen*.' },
+        { t: 'Vermutung früher: Sie *wird* den Termin *vergessen:vergessen* *haben*.' },
+        { t: 'Vermutung früher: Der Bote *wird* schon *gewesen:sein* *sein*.' },
+        { t: 'Wir *werden* Sie rechtzeitig *informieren:informieren*.' },
+        { t: 'Vermutung früher: Die Mail *wird* im Spam-Ordner *gelandet:landen* *sein*.' },
+        { t: 'Bis Ende des Jahres *werden* wir das Projekt *abgeschlossen:abschließen* *haben*.',
+          cue: 'Futur II kann auch eine bis dahin erledigte Zukunft ausdrücken.' },
+        { t: 'Vermutung jetzt: Das *wird* schon seine Richtigkeit *haben:haben*.' }
+      ]
+    },
+    {
+      id: 'ersatzinfinitiv', type: 'blanks', title: 'Perfekt mit Modalverben, lassen, sehen, hören', navTitle: 'Ersatzinfinitiv',
+      task: 'Bilden Sie das Perfekt. Achtung: Statt des Partizips steht oft der **Infinitiv**.',
+      items: [
+        { t: 'Ich *habe* gestern länger bleiben *müssen*.' },
+        { t: 'Wir *haben* den Drucker reparieren *lassen*.' },
+        { t: 'Sie *hat* das Auto nicht selbst gewaschen, sondern waschen *lassen*.' },
+        { t: 'Ich *habe* ihn schon von Weitem kommen *sehen*.' },
+        { t: 'Wir *haben* die Nachbarn streiten *hören*.' },
+        { t: 'Das *habe* ich so nie *gewollt:wollen*.', cue: 'Modalverb ohne zweites Verb → normales Partizip II.' },
+        { t: 'Er *hat* den Termin leider nicht wahrnehmen *können*.' },
+        { t: 'Nebensatz: …, weil wir das Angebot *haben* ablehnen *müssen*.',
+          cue: 'Im Nebensatz steht _haben_ **vor** den beiden Infinitiven.' }
+      ]
+    },
+    {
+      id: 'zeiten-mark', type: 'mark', title: 'Zeiten erkennen', navTitle: 'Erkennen',
+      task: 'Markieren Sie **alle Teile der Verbform**, die zum Plusquamperfekt oder Futur II gehören. Steht im Satz eine andere Zeit, markieren Sie nichts.',
+      items: [
+        { t: 'Als wir ankamen, *war* der Vertrag schon *unterschrieben* *worden*.', why: 'Plusquamperfekt Passiv: war … worden.' },
+        { t: 'Sie hat den Bericht gestern abgegeben.', why: 'Perfekt — hier war nichts zu markieren.' },
+        { t: 'Er *wird* den Bus wohl *verpasst* *haben*.', why: 'Futur II: Vermutung über die Vergangenheit.' },
+        { t: 'Nachdem er sich *beworben* *hatte*, wartete er wochenlang.', why: 'Plusquamperfekt im Nebensatz.' },
+        { t: 'Morgen werden wir über die Ergebnisse sprechen.', why: 'Futur I — nichts zu markieren.' },
+        { t: 'Bis Freitag *werden* alle Unterlagen *eingegangen* *sein*.', why: 'Futur II mit _sein_.' }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

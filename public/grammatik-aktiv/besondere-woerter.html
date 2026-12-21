@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>es, Funktionsverbgefüge und Modalpartikeln · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'besondere-woerter',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 77–81',
+  title: 'es, Funktionsverbgefüge und Modalpartikeln',
+  chapters: 'Kapitel 77–81',
+  lead: 'Wann braucht man **es** und wann fällt es weg, die festen Nomen-Verb-Verbindungen der Amtssprache (_eine Entscheidung treffen, in Kraft treten_) und die kleinen Wörter, die den Ton machen: **doch, ja, mal, denn, eben, wohl**.',
+  rules: [
+    { h: 'Wann braucht man es?',
+      table: [
+        ['Fall', 'es ist …', 'Beispiel'],
+        ['Wetter, Zeit, Befinden', 'obligatorisch — echtes Subjekt', '**Es** regnet. **Es** ist schon spät. Wie geht **es** Ihnen?'],
+        ['feste Wendungen', 'obligatorisch', '**Es** gibt … · **Es** handelt sich um … · **Es** kommt darauf an …'],
+        ['Platzhalter auf Position 1', 'fällt weg, wenn dort etwas anderes steht', '**Es** wurde lange diskutiert. → Gestern wurde lange diskutiert.'],
+        ['Korrelat vor dass-/Infinitivsatz', 'meist obligatorisch', 'Ich finde **es** gut, dass Sie nachfragen.'],
+        ['Korrelat am Satzanfang', 'oft weglassbar', '(**Es**) freut mich, dass es geklappt hat.'],
+        ['festes Akkusativ-es', 'obligatorisch', 'Ich habe **es** eilig. Sie meint **es** gut. Er hat **es** weit gebracht.']
+      ] },
+    { h: 'Funktionsverbgefüge: Nomen trägt die Bedeutung',
+      table: [
+        ['Funktionsverbgefüge', 'einfaches Verb', 'Register'],
+        ['eine Entscheidung **treffen**', 'entscheiden', 'Amtssprache, Schriftsprache'],
+        ['in Frage **stellen**', 'bezweifeln', '—'],
+        ['zur Verfügung **stellen**', 'geben, bereitstellen', '—'],
+        ['Rücksicht **nehmen** auf + A', 'berücksichtigen', '—'],
+        ['Bezug **nehmen** auf + A', 'sich beziehen auf', 'Briefstil'],
+        ['in Betrieb **nehmen**', 'starten', 'Technik'],
+        ['in Kraft **treten**', 'gültig werden', 'Recht'],
+        ['zur Sprache **bringen**', 'ansprechen', '—'],
+        ['Kritik **üben** an + D', 'kritisieren', '—'],
+        ['Verantwortung **übernehmen** für + A', 'verantworten', '—'],
+        ['Anwendung **finden**', 'angewendet werden', 'passivisch'],
+        ['in Vergessenheit **geraten**', 'vergessen werden', 'passivisch']
+      ] },
+    { h: 'Aktiv oder passiv? — das Funktionsverb entscheidet',
+      table: [
+        ['aktivisch (jemand tut etwas)', 'passivisch (etwas geschieht)'],
+        ['in Aufregung **versetzen**', 'in Aufregung **geraten**'],
+        ['zur Diskussion **stellen**', 'zur Diskussion **stehen**'],
+        ['in Gang **setzen**', 'in Gang **kommen**'],
+        ['zum Ausdruck **bringen**', 'zum Ausdruck **kommen**'],
+        ['in Ordnung **bringen**', 'in Ordnung **sein / kommen**']
+      ] },
+    { h: 'Modalpartikeln — der Ton der Aussage',
+      table: [
+        ['Partikel', 'Wirkung', 'Beispiel'],
+        ['**denn**', 'freundliches Interesse in Fragen', 'Wie spät ist **denn** schon?'],
+        ['**doch**', 'Erinnerung an Bekanntes / Nachdruck bei Bitten', 'Das weißt du **doch**. · Komm **doch** mit!'],
+        ['**ja**', 'Erstaunen oder gemeinsames Wissen', 'Das ist **ja** interessant!'],
+        ['**mal**', 'macht Aufforderungen locker', 'Schau **mal** kurz drüber.'],
+        ['**eben / halt**', 'das ist nun so, nicht zu ändern', 'Dann müssen wir **eben** warten.'],
+        ['**wohl**', 'Vermutung', 'Er hat es **wohl** vergessen.'],
+        ['**etwa**', 'Frage mit befürchteter Antwort', 'Hast du **etwa** abgesagt?'],
+        ['**bloß / nur**', 'Dringlichkeit, Warnung', 'Vergiss **bloß** nicht die Unterschrift!'],
+        ['**ruhig**', 'beruhigende Erlaubnis', 'Fragen Sie **ruhig** nach.'],
+        ['**einfach**', 'unkompliziert, ohne Umschweife', 'Ruf **einfach** an.']
+      ] },
+    { h: 'Wörter mit da-',
+      html: '<p><b class="de">da</b> zeigt zurück auf Ort, Zeit oder den ganzen Vorsatz; <b class="de">dabei, dadurch, damit, davon, danach, dennoch</b> verbinden Texte:</p>' +
+        '<p class="de">Wir haben die Abläufe umgestellt. <em class="hl">Dadurch</em> sparen wir Zeit. <em class="hl">Dabei</em> war das gar nicht geplant. <em class="hl">Davon</em> hat aber niemand etwas gemerkt.</p>' }
+  ],
+  sets: [
+    {
+      id: 'es', type: 'blanks', title: 'es — nötig oder nicht?', navTitle: 'es',
+      task: 'Ergänzen Sie **es**, wo es stehen muss. Wo kein _es_ stehen darf, schreiben Sie **–**.',
+      items: [
+        { t: '*Es* regnet seit heute Morgen ohne Pause.' },
+        { t: 'Gestern wurde *–|-* bis Mitternacht diskutiert.', cue: 'Position 1 ist schon besetzt.' },
+        { t: '*Es* wurde bis Mitternacht diskutiert.' },
+        { t: 'Wie geht *es* Ihnen nach dem Umzug?' },
+        { t: 'In diesem Gebäude gibt *es* keinen Aufzug.' },
+        { t: 'Ich finde *es* gut, dass Sie nachgefragt haben.' },
+        { t: 'Bei dem Problem handelt *es* sich um einen Softwarefehler.' },
+        { t: '*Es* kommt darauf an, wie schnell die Freigabe kommt.' },
+        { t: 'Heute ist *es* mir leider nicht möglich, früher zu kommen.' },
+        { t: 'Ich habe *es* eilig, können wir das morgen besprechen?' },
+        { t: 'Mir ist *–|-* aufgefallen, dass die Zahlen nicht stimmen.', cue: 'Position 1 ist besetzt, _es_ entfällt.' },
+        { t: 'Sie meint *es* bestimmt nicht böse.' }
+      ]
+    },
+    {
+      id: 'fvg-verb', type: 'blanks', title: 'Funktionsverbgefüge: welches Verb?', navTitle: 'FVG',
+      task: 'Ergänzen Sie das Funktionsverb in der richtigen Form.',
+      items: [
+        { t: 'Wir müssen jetzt endlich eine Entscheidung *treffen*.' },
+        { t: 'Die neue Verordnung *tritt* am 1. Januar in Kraft.' },
+        { t: 'Wir *stellen* Ihnen die Unterlagen gern zur Verfügung.' },
+        { t: 'Niemand hat seine Kompetenz in Frage *gestellt*.' },
+        { t: 'Bitte *nehmen* Sie Rücksicht auf die Kollegen im Großraumbüro.' },
+        { t: 'Ich *nehme* Bezug auf Ihr Schreiben vom 12. Mai.' },
+        { t: 'Die Anlage wurde im Mai in Betrieb *genommen*.' },
+        { t: 'Diesen Punkt sollten wir im Meeting zur Sprache *bringen*.' },
+        { t: 'Der Betriebsrat hat scharfe Kritik an dem Plan *geübt*.' },
+        { t: 'Wer *übernimmt* die Verantwortung für den Fehler?' },
+        { t: 'Das Verfahren *findet* nur bei Neukunden Anwendung.' },
+        { t: 'Die alte Regelung ist längst in Vergessenheit *geraten*.' }
+      ]
+    },
+    {
+      id: 'fvg-aktiv', type: 'choice', title: 'Aktiv oder passiv?', navTitle: 'Aktiv/Passiv',
+      task: 'Welche Variante passt zur Bedeutung?',
+      items: [
+        { q: 'Die Nachricht hat alle sehr beunruhigt. → Die Nachricht hat alle in Aufregung ___.',
+          o: ['versetzt', 'geraten', 'gekommen'], a: 0 },
+        { q: 'Alle waren sehr beunruhigt. → Alle sind in Aufregung ___.',
+          o: ['geraten', 'versetzt', 'gestellt'], a: 0 },
+        { q: 'Wir möchten den Vorschlag diskutieren lassen. → Wir ___ den Vorschlag zur Diskussion.',
+          o: ['stellen', 'stehen', 'kommen'], a: 0 },
+        { q: 'Der Vorschlag wird gerade diskutiert. → Der Vorschlag ___ zur Diskussion.',
+          o: ['steht', 'stellt', 'bringt'], a: 0 },
+        { q: 'Endlich hat das Projekt begonnen. → Das Projekt ist endlich in Gang ___.',
+          o: ['gekommen', 'gesetzt', 'gebracht'], a: 0 },
+        { q: 'Die Leitung hat das Projekt gestartet. → Die Leitung hat das Projekt in Gang ___.',
+          o: ['gesetzt', 'gekommen', 'getreten'], a: 0 },
+        { q: 'In dem Brief zeigt sich seine Enttäuschung. → Seine Enttäuschung ___ in dem Brief zum Ausdruck.',
+          o: ['kommt', 'bringt', 'stellt'], a: 0 },
+        { q: 'Er hat seine Enttäuschung deutlich gezeigt. → Er hat seine Enttäuschung deutlich zum Ausdruck ___.',
+          o: ['gebracht', 'gekommen', 'gestanden'], a: 0 }
+      ]
+    },
+    {
+      id: 'fvg-match', type: 'match', title: 'Zuordnung: Funktionsverbgefüge und einfaches Verb', navTitle: 'Zuordnung',
+      task: 'Ordnen Sie zu.',
+      items: [
+        { q: 'Runde 1', left: 'Funktionsverbgefüge', right: 'einfaches Verb',
+          pairs: [
+            { l: 'eine Entscheidung treffen', r: 'entscheiden' },
+            { l: 'in Frage stellen', r: 'bezweifeln' },
+            { l: 'Rücksicht nehmen auf', r: 'berücksichtigen' },
+            { l: 'in Kraft treten', r: 'gültig werden' },
+            { l: 'zur Verfügung stellen', r: 'bereitstellen' },
+            { l: 'Kritik üben an', r: 'kritisieren' }
+          ] },
+        { q: 'Runde 2', left: 'Funktionsverbgefüge', right: 'einfaches Verb',
+          pairs: [
+            { l: 'Bezug nehmen auf', r: 'sich beziehen auf' },
+            { l: 'zur Sprache bringen', r: 'ansprechen' },
+            { l: 'in Betrieb nehmen', r: 'in Gebrauch nehmen, starten' },
+            { l: 'Anwendung finden', r: 'angewendet werden' },
+            { l: 'in Vergessenheit geraten', r: 'vergessen werden' },
+            { l: 'Abschied nehmen von', r: 'sich verabschieden von' }
+          ] }
+      ]
+    },
+    {
+      id: 'fvg-umformen', type: 'transform', title: 'Einfaches Verb → Funktionsverbgefüge', navTitle: 'Umformen',
+      task: 'Schreiben Sie den Satz im **förmlichen Stil** mit einem Funktionsverbgefüge.',
+      items: [
+        { q: 'Wir haben uns gestern entschieden.', a: ['Wir haben gestern eine Entscheidung getroffen'] },
+        { q: 'Das Gesetz wird im März gültig.', a: ['Das Gesetz tritt im März in Kraft'] },
+        { q: 'Niemand bezweifelt ihre Qualifikation.', a: ['Niemand stellt ihre Qualifikation in Frage'] },
+        { q: 'Ich beziehe mich auf Ihre Anfrage vom Montag.', a: ['Ich nehme Bezug auf Ihre Anfrage vom Montag'] },
+        { q: 'Der Betriebsrat kritisierte die Pläne.', a: ['Der Betriebsrat übte Kritik an den Plänen'] },
+        { q: 'Wir stellen Ihnen die Räume gern zur Nutzung bereit.', a: ['Wir stellen Ihnen die Räume gern zur Verfügung'] }
+      ]
+    },
+    {
+      id: 'partikeln', type: 'choice', title: 'Modalpartikeln: welche Wirkung?', navTitle: 'Partikeln',
+      task: 'Was drückt die Partikel aus?',
+      items: [
+        { q: 'Wo warst du **denn** so lange?', o: ['freundliches Interesse', 'Vorwurf und Drohung', 'Vermutung'], a: 0 },
+        { q: 'Das haben wir **doch** letzte Woche besprochen.', o: ['Erinnerung an Bekanntes', 'neue Information', 'höfliche Bitte'], a: 0 },
+        { q: 'Du bist **ja** schon da!', o: ['Erstaunen', 'Vorwurf', 'Zweifel'], a: 0 },
+        { q: 'Schauen Sie **mal** kurz über den Text.', o: ['macht die Bitte locker', 'macht die Bitte streng', 'drückt Zweifel aus'], a: 0 },
+        { q: 'Dann müssen wir **eben** einen neuen Termin suchen.', o: ['das ist nicht zu ändern', 'das ist überraschend', 'das ist verboten'], a: 0 },
+        { q: 'Er hat den Termin **wohl** vergessen.', o: ['Vermutung', 'Gewissheit', 'Vorwurf'], a: 0 },
+        { q: 'Hast du **etwa** ohne Rücksprache zugesagt?', o: ['Frage mit befürchteter Antwort', 'neutrale Frage', 'Bitte'], a: 0 },
+        { q: 'Vergiss **bloß** nicht die Unterschrift!', o: ['Dringlichkeit, Warnung', 'Gleichgültigkeit', 'Erstaunen'], a: 0 },
+        { q: 'Fragen Sie **ruhig** nach, dafür bin ich da.', o: ['beruhigende Erlaubnis', 'Verbot', 'Vermutung'], a: 0 },
+        { q: 'Ruf **einfach** an, wenn etwas unklar ist.', o: ['ohne Umschweife, unkompliziert', 'nur im Notfall', 'auf keinen Fall'], a: 0 }
+      ]
+    },
+    {
+      id: 'partikeln-setzen', type: 'dragtext', title: 'Modalpartikeln einsetzen', navTitle: 'Ton treffen',
+      task: 'Welche Partikel passt zum beschriebenen Ton?',
+      items: [
+        { t: 'Freundliche Nachfrage: Wie läuft *denn* das Projekt?', pool: ['bloß', 'etwa'] },
+        { t: 'Lockere Bitte: Geben Sie mir *mal* kurz Bescheid.', pool: ['etwa', 'denn'] },
+        { t: 'Nachdruck bei einer Einladung: Kommen Sie *doch* einfach vorbei!', pool: ['etwa', 'wohl'] },
+        { t: 'Vermutung: Die Mail ist *wohl* im Spam gelandet.', pool: ['ja', 'mal'] },
+        { t: 'Resignation: Dann machen wir es *eben* nächste Woche.', pool: ['denn', 'etwa'] },
+        { t: 'Erstaunen: Das ist *ja* eine Überraschung!', pool: ['bloß', 'denn'] },
+        { t: 'Warnung: Sag das *bloß* nicht dem Chef.', pool: ['ruhig', 'ja'] },
+        { t: 'Beruhigung: Sie können *ruhig* ehrlich sein.', pool: ['bloß', 'etwa'] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

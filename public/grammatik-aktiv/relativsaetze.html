@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relativsätze · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'relativsaetze',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 70–72',
+  title: 'Relativsätze',
+  chapters: 'Kapitel 70–72',
+  lead: 'Relativpronomen im Nominativ, Akkusativ und Dativ, der **Genitiv mit dessen / deren**, Präposition + Relativpronomen und die Formen mit **w-**: _was, wo, wer, worüber_.',
+  rules: [
+    { h: 'Die Formen',
+      table: [
+        ['Kasus', 'maskulin', 'feminin', 'neutrum', 'Plural'],
+        ['Nominativ', 'der', 'die', 'das', 'die'],
+        ['Akkusativ', 'den', 'die', 'das', 'die'],
+        ['Dativ', 'dem', 'der', 'dem', '**denen**'],
+        ['Genitiv', '**dessen**', '**deren**', '**dessen**', '**deren**']
+      ] },
+    { h: 'Woher kommt der Kasus?',
+      html: '<p><b>Genus und Numerus</b> kommen vom Bezugswort im Hauptsatz, der <b>Kasus</b> vom Verb oder der Präposition <b>im Relativsatz</b>.</p>' +
+        '<p class="de">Das ist die Kollegin, <em class="hl">die</em> das Projekt leitet. <span class="ru">(она — подлежащее → Nominativ)</span><br>' +
+        'Das ist die Kollegin, <em class="hl">die</em> ich gestern angerufen habe. <span class="ru">(её — дополнение → Akkusativ)</span><br>' +
+        'Das ist die Kollegin, <em class="hl">der</em> ich die Unterlagen gegeben habe. <span class="ru">(ей → Dativ)</span></p>' +
+        '<p>Das Relativpronomen steht <b>immer am Anfang</b> des Relativsatzes, das Verb am <b>Ende</b>. Eine Präposition steht <b>vor</b> dem Pronomen.</p>' },
+    { h: 'Genitiv: dessen und deren',
+      html: '<p>Das Relativpronomen im Genitiv ersetzt ein Possessivpronomen. Danach folgt das Nomen <b>ohne Artikel</b>:</p>' +
+        '<p class="de">Der Kunde, <em class="hl">dessen</em> Rechnung noch offen ist, hat sich gemeldet.<br>' +
+        'Die Firma, <em class="hl">deren</em> Angebot wir angenommen haben, sitzt in Leipzig.<br>' +
+        'Die Kollegen, <em class="hl">deren</em> Verträge auslaufen, wurden informiert.</p>' +
+        '<p class="ru">Форма зависит от рода/числа того, <b>чьё</b> это: мужской и средний род → dessen, женский род и множественное число → deren.</p>' },
+    { h: 'Formen mit w-',
+      table: [
+        ['Form', 'Gebrauch', 'Beispiel'],
+        ['**was**', 'nach _alles, nichts, etwas, vieles, das, einiges_ und nach dem Superlativ im Neutrum', 'Das ist alles, **was** ich weiß. · Das Beste, **was** uns passieren konnte.'],
+        ['**was**', 'Bezug auf den **ganzen Satz**', 'Sie hat sofort geantwortet, **was** mich gefreut hat.'],
+        ['**wo(r)** + Präposition', 'wenn sich _was_ mit einer Präposition verbindet', 'Es gibt etwas, **worüber** wir reden müssen.'],
+        ['**wo**', 'Ort (statt _in dem / an dem_), auch bei Zeitangaben', 'die Stadt, **wo** ich studiert habe · der Tag, **an dem** / **wo** alles begann'],
+        ['**wer / wen / wem**', 'generalisierend, ohne Bezugswort', '**Wer** zu spät kommt, bekommt keinen Platz mehr.']
+      ] }
+  ],
+  sets: [
+    {
+      id: 'grundformen', type: 'blanks', title: 'Nominativ, Akkusativ, Dativ', navTitle: 'Grundformen',
+      task: 'Ergänzen Sie das Relativpronomen.',
+      items: [
+        { t: 'Das ist der Kollege, *der* neu im Team ist.' },
+        { t: 'Das ist der Kollege, *den* ich dir empfohlen habe.' },
+        { t: 'Das ist der Kollege, *dem* ich die Aufgabe übergeben habe.' },
+        { t: 'Die Mail, *die* heute Morgen kam, war sehr unfreundlich.' },
+        { t: 'Die Kundin, *die* wir gestern beraten haben, hat gekauft.' },
+        { t: 'Die Kundin, *der* wir das Angebot geschickt haben, meldet sich nicht.' },
+        { t: 'Das Projekt, *das* im Mai startet, ist gut finanziert.' },
+        { t: 'Das Formular, *das* Sie ausfüllen müssen, finden Sie online.' },
+        { t: 'Die Unterlagen, *die* noch fehlen, brauchen wir bis Freitag.' },
+        { t: 'Die Mitarbeitenden, *denen* wir gekündigt haben, bekommen eine Abfindung.',
+          cue: 'Dativ Plural → eigene Form' },
+        { t: 'Das Gerät, *dem* nichts fehlt, muss nicht zur Reparatur.' },
+        { t: 'Alle Teilnehmenden, *die* sich angemeldet haben, bekommen die Unterlagen.' }
+      ]
+    },
+    {
+      id: 'genitiv', type: 'blanks', title: 'dessen oder deren?', navTitle: 'Genitiv',
+      task: 'Ergänzen Sie **dessen** oder **deren**.',
+      items: [
+        { t: 'Der Kunde, *dessen* Rechnung noch offen ist, hat angerufen.' },
+        { t: 'Die Firma, *deren* Angebot am günstigsten war, bekommt den Auftrag.' },
+        { t: 'Das Unternehmen, *dessen* Zahlen wir geprüft haben, steht gut da.' },
+        { t: 'Die Kolleginnen, *deren* Verträge auslaufen, wurden bereits informiert.' },
+        { t: 'Ein Mitarbeiter, *dessen* Arbeit niemand sieht, verliert die Motivation.' },
+        { t: 'Die Stadt, *deren* Verwaltung wir beraten, hat 80 000 Einwohner.' },
+        { t: 'Das Projekt, *dessen* Budget gekürzt wurde, läuft trotzdem weiter.' },
+        { t: 'Die Lieferanten, *deren* Preise gestiegen sind, haben uns informiert.' }
+      ]
+    },
+    {
+      id: 'praeposition', type: 'blanks', title: 'Präposition + Relativpronomen', navTitle: 'Präposition',
+      task: 'Ergänzen Sie Präposition und Relativpronomen. **Die Präposition kommt vom Verb im Relativsatz.**',
+      items: [
+        { t: 'Das ist die Firma, *bei* *der* ich seit drei Jahren arbeite.' },
+        { t: 'Das Thema, *über* *das* wir gesprochen haben, ist heikel.' },
+        { t: 'Der Termin, *auf* *den* wir alle warten, steht noch nicht fest.' },
+        { t: 'Die Kollegin, *mit* *der* ich das Projekt mache, ist im Urlaub.' },
+        { t: 'Das Problem, *an* *dem* wir gerade arbeiten, ist komplex.' },
+        { t: 'Die Entscheidung, *von* *der* alles abhängt, fällt morgen.' },
+        { t: 'Die Konferenz, *an* *der* ich teilgenommen habe, war gut organisiert.' },
+        { t: 'Der Betrag, *um* *den* es geht, ist nicht hoch.' }
+      ]
+    },
+    {
+      id: 'w-formen', type: 'choice', title: 'was, wo oder wer?', navTitle: 'w-Formen',
+      task: 'Welche Form ist richtig?',
+      items: [
+        { q: 'Das ist alles, ___ ich dazu sagen kann.', o: ['was', 'das', 'wo'], a: 0, why: 'nach _alles_ → was' },
+        { q: 'Sie hat sofort geantwortet, ___ mich sehr gefreut hat.', o: ['was', 'das', 'dass'], a: 0,
+          why: 'Bezug auf den ganzen Satz → was' },
+        { q: 'Es gibt da etwas, ___ wir unbedingt reden müssen.', o: ['worüber', 'über was', 'über das'], a: 0 },
+        { q: 'Das ist das Beste, ___ uns passieren konnte.', o: ['was', 'das', 'wie'], a: 0 },
+        { q: 'Das ist die Stadt, ___ ich studiert habe.', o: ['in der', 'die', 'deren'], a: 0,
+          why: 'Ort: _in der_ oder umgangssprachlich _wo_.' },
+        { q: '___ zu spät kommt, bekommt keinen Sitzplatz mehr.', o: ['Wer', 'Der', 'Was'], a: 0 },
+        { q: 'Ich weiß nicht, ___ ich mich wenden soll.', o: ['an wen', 'an den', 'woran'], a: 0,
+          why: 'Person → Präposition + wen.' },
+        { q: 'Der Tag, ___ wir das Büro eröffnet haben, war ein Freitag.', o: ['an dem', 'den', 'dessen'], a: 0 },
+        { q: 'Es gibt nichts, ___ ich hinzuzufügen hätte.', o: ['was', 'das', 'wovon'], a: 0 },
+        { q: 'Das Gebäude, in ___ wir arbeiten, wird saniert.', o: ['dem', 'das', 'denen'], a: 0 }
+      ]
+    },
+    {
+      id: 'verbinden', type: 'transform', title: 'Zwei Sätze verbinden', navTitle: 'Verbinden',
+      task: 'Machen Sie aus dem zweiten Satz einen **Relativsatz**.',
+      items: [
+        { q: 'Das ist die Kollegin. Sie leitet das Projekt.',
+          a: ['Das ist die Kollegin, die das Projekt leitet'] },
+        { q: 'Hier ist der Vertrag. Ich habe ihn gestern unterschrieben.',
+          a: ['Hier ist der Vertrag, den ich gestern unterschrieben habe'] },
+        { q: 'Das ist der Kunde. Wir haben ihm ein Angebot geschickt.',
+          a: ['Das ist der Kunde, dem wir ein Angebot geschickt haben'] },
+        { q: 'Das ist die Firma. Ihr Angebot war am günstigsten.',
+          a: ['Das ist die Firma, deren Angebot am günstigsten war'], h: 'Possessivpronomen → Genitiv' },
+        { q: 'Das ist das Seminar. Ich habe daran teilgenommen.',
+          a: ['Das ist das Seminar, an dem ich teilgenommen habe'] },
+        { q: 'Das sind die Unterlagen. Wir warten seit Wochen darauf.',
+          a: ['Das sind die Unterlagen, auf die wir seit Wochen warten'] },
+        { q: 'Das ist mein Nachbar. Sein Sohn arbeitet bei uns.',
+          a: ['Das ist mein Nachbar, dessen Sohn bei uns arbeitet'] },
+        { q: 'Sie hat die Frist eingehalten. Das hat mich überrascht.',
+          a: ['Sie hat die Frist eingehalten, was mich überrascht hat'] }
+      ]
+    },
+    {
+      id: 'satzbau-rel', type: 'order', title: 'Satzbau mit Relativsatz', navTitle: 'Satzbau',
+      task: 'Bilden Sie den Satz. Der Relativsatz steht direkt hinter seinem Bezugswort.',
+      items: [
+        { cue: 'Relativsatz in der Satzmitte', a: ['Der Kollege, der neben mir sitzt, ist heute krank'] },
+        { cue: 'Relativsatz am Satzende', a: ['Ich suche die Mail, die ich gestern bekommen habe'] },
+        { cue: 'Genitiv im Relativsatz', a: ['Die Kundin, deren Auftrag storniert wurde, ist verärgert'] },
+        { cue: 'Präposition + Relativpronomen', a: ['Das ist das Thema, über das wir noch sprechen müssen'] },
+        { cue: 'generalisierender Relativsatz', a: ['Wer Fragen hat, kann sich jederzeit melden'] }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>

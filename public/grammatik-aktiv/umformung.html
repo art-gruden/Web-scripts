@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Umformung von Sätzen · Grammatik aktiv B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+GA.topic({
+  id: 'umformung',
+  eyebrow: 'Grammatik aktiv B2 · Kapitel 82–86',
+  title: 'Umformung von Sätzen',
+  chapters: 'Kapitel 82–86',
+  lead: 'Dieselbe Aussage in drei Formen: **Präposition + Nomen**, **Nebensatz** oder **Verbindungsadverb**. Dazu Nominalisierung und das Auflösen komplexer Attribute — der Stoff, den die Sprachbausteine im Beruf am häufigsten prüfen.',
+  rules: [
+    { h: 'Die Dreiertabelle',
+      table: [
+        ['Bedeutung', 'Präposition + Nomen', 'Nebensatz-Konnektor', 'Verbindungsadverb / Hauptsatz'],
+        ['temporal: davor', 'vor + D', 'bevor, ehe', 'vorher, davor, zuvor'],
+        ['temporal: danach', 'nach + D', 'nachdem', 'danach, anschließend'],
+        ['temporal: gleichzeitig', 'während + G, bei + D', 'während, als, wenn', 'währenddessen, dabei, gleichzeitig'],
+        ['temporal: seit', 'seit + D', 'seitdem', 'seitdem, seither'],
+        ['kausal', 'wegen + G, aufgrund + G, aus + D', 'weil, da', 'deshalb, deswegen, daher, darum · denn'],
+        ['konsekutiv', 'infolge + G', 'sodass, so …, dass', 'also, folglich, infolgedessen, somit'],
+        ['konzessiv', 'trotz + G, ungeachtet + G', 'obwohl, obgleich, auch wenn', 'trotzdem, dennoch, allerdings'],
+        ['adversativ', 'im Gegensatz zu + D, anstelle von + D', 'während, wohingegen, anstatt dass', 'dagegen, hingegen, jedoch, stattdessen'],
+        ['modal: Methode', 'durch + A, mittels + G', 'indem, dadurch dass', 'dadurch, damit, so'],
+        ['konditional', 'bei + D, im Falle + G, ohne + A', 'wenn, falls, sofern', 'sonst, andernfalls, dann'],
+        ['final: Zweck', 'zu + D, für + A, zwecks + G', 'damit, um … zu', 'dazu, dafür, hierfür']
+      ] },
+    { h: 'Nominalisierung: vom Verb zum Nomen',
+      table: [
+        ['Verb', 'Nomen', 'Beispiel'],
+        ['ankommen', 'die Ankunft', 'nach **der Ankunft** des Zuges'],
+        ['entscheiden', 'die Entscheidung', 'vor **der Entscheidung** des Vorstands'],
+        ['prüfen', 'die Prüfung', 'nach **der Prüfung** der Unterlagen'],
+        ['eintreten', 'der Eintritt', 'bei **Eintritt** des Schadens'],
+        ['beginnen', 'der Beginn', 'vor **Beginn** der Sitzung'],
+        ['jedes Verb', 'Infinitiv als Nomen (das …en)', 'beim **Lesen** des Vertrags'],
+        ['Hinweis', '—', 'Das Subjekt des Nebensatzes wird oft zum **Genitiv** oder zu einem Possessivpronomen: _weil er zu spät kam_ → _wegen **seiner** Verspätung_.']
+      ] },
+    { h: 'Links- und Rechtsattribute auflösen',
+      html: '<p>Die Schriftsprache packt viel vor und hinter das Nomen. Zum Verstehen löst man es in Relativsätze auf:</p>' +
+        '<p class="de">die <em class="hl">im letzten Jahr beschlossene</em> Reform des Vergaberechts <span class="ru">→</span> die Reform des Vergaberechts, die im letzten Jahr beschlossen wurde</p>' +
+        '<p><b>Reihenfolge beim Lesen:</b> erst den Artikel, dann das Nomen suchen (ganz rechts in der Klammer), dann die Attribute davor und danach zuordnen.</p>' }
+  ],
+  sets: [
+    {
+      id: 'dreier', type: 'match', title: 'Zuordnung: dieselbe Bedeutung, drei Formen', navTitle: 'Zuordnung',
+      task: 'Welcher Konnektor gehört zu welcher Präposition?',
+      items: [
+        { q: 'Runde 1 — Präposition → Nebensatzkonnektor', left: 'Präposition', right: 'Konnektor',
+          pairs: [
+            { l: 'wegen + G', r: 'weil' },
+            { l: 'trotz + G', r: 'obwohl' },
+            { l: 'während + G', r: 'während' },
+            { l: 'nach + D', r: 'nachdem' },
+            { l: 'durch + A', r: 'indem' },
+            { l: 'bei + D', r: 'wenn / falls' }
+          ] },
+        { q: 'Runde 2 — Bedeutung → Verbindungsadverb', left: 'Bedeutung', right: 'Adverb im Hauptsatz',
+          pairs: [
+            { l: 'Grund', r: 'deshalb, deswegen, daher' },
+            { l: 'Gegengrund', r: 'trotzdem, dennoch' },
+            { l: 'Folge', r: 'folglich, infolgedessen' },
+            { l: 'Gegensatz', r: 'dagegen, hingegen' },
+            { l: 'Bedingung (negativ)', r: 'sonst, andernfalls' },
+            { l: 'Zweck', r: 'dazu, hierfür' }
+          ] }
+      ]
+    },
+    {
+      id: 'nominal', type: 'transform', title: 'Nebensatz → Präposition + Nomen', navTitle: 'Nominal',
+      task: 'Schreiben Sie den **Nominalstil** — die Präposition steht in Klammern.',
+      items: [
+        { q: 'Weil das Wetter schlecht war, fiel das Fest aus. _(wegen)_',
+          a: ['Wegen des schlechten Wetters fiel das Fest aus'] },
+        { q: 'Obwohl die Kosten hoch sind, lohnt sich die Anschaffung. _(trotz)_',
+          a: ['Trotz der hohen Kosten lohnt sich die Anschaffung'] },
+        { q: 'Bevor die Sitzung beginnt, prüfen wir die Zahlen. _(vor)_',
+          a: ['Vor Beginn der Sitzung prüfen wir die Zahlen',
+              'Vor dem Beginn der Sitzung prüfen wir die Zahlen'] },
+        { q: 'Nachdem der Vertrag unterschrieben worden war, begann die Arbeit. _(nach)_',
+          a: ['Nach der Unterschrift des Vertrags begann die Arbeit',
+              'Nach Unterzeichnung des Vertrags begann die Arbeit'] },
+        { q: 'Während wir verhandelt haben, hat sich der Preis geändert. _(während)_',
+          a: ['Während der Verhandlung hat sich der Preis geändert',
+              'Während der Verhandlungen hat sich der Preis geändert'] },
+        { q: 'Wenn ein Schaden eintritt, informieren Sie bitte sofort die Versicherung. _(bei)_',
+          a: ['Bei Eintritt eines Schadens informieren Sie bitte sofort die Versicherung'] },
+        { q: 'Weil er sich verspätet hatte, verpasste er den Anfang. _(wegen + Possessivpronomen)_',
+          a: ['Wegen seiner Verspätung verpasste er den Anfang'] },
+        { q: 'Indem wir die Abläufe digitalisiert haben, sparen wir Papier. _(durch)_',
+          a: ['Durch die Digitalisierung der Abläufe sparen wir Papier'] },
+        { q: 'Seitdem die neue Software läuft, gibt es weniger Fehler. _(seit)_',
+          a: ['Seit der Einführung der neuen Software gibt es weniger Fehler'],
+          h: 'Nomen zu „läuft“ passt hier nicht — nehmen Sie _die Einführung_.' },
+        { q: 'Obwohl alle gewarnt hatten, wurde das Projekt gestartet. _(ungeachtet / trotz)_',
+          a: ['Trotz aller Warnungen wurde das Projekt gestartet'] }
+      ]
+    },
+    {
+      id: 'verbal', type: 'transform', title: 'Präposition + Nomen → Nebensatz', navTitle: 'Verbal',
+      task: 'Schreiben Sie den **Verbalstil** mit dem Konnektor aus der Klammer.',
+      items: [
+        { q: 'Aufgrund eines technischen Defekts fällt der Zug aus. _(weil)_',
+          a: ['Der Zug fällt aus, weil ein technischer Defekt vorliegt',
+              'Weil ein technischer Defekt vorliegt, fällt der Zug aus'] },
+        { q: 'Trotz des hohen Preises haben wir gekauft. _(obwohl)_',
+          a: ['Obwohl der Preis hoch war, haben wir gekauft',
+              'Wir haben gekauft, obwohl der Preis hoch war'] },
+        { q: 'Nach Prüfung der Unterlagen entscheiden wir. _(nachdem)_',
+          a: ['Nachdem wir die Unterlagen geprüft haben, entscheiden wir'] },
+        { q: 'Bei Rückfragen wenden Sie sich bitte an uns. _(wenn)_',
+          a: ['Wenn Sie Rückfragen haben, wenden Sie sich bitte an uns'] },
+        { q: 'Durch den Einsatz neuer Maschinen stieg die Produktion. _(indem)_',
+          a: ['Die Produktion stieg, indem neue Maschinen eingesetzt wurden',
+              'Indem neue Maschinen eingesetzt wurden, stieg die Produktion'] },
+        { q: 'Vor der Abreise sollten Sie die Fenster schließen. _(bevor)_',
+          a: ['Bevor Sie abreisen, sollten Sie die Fenster schließen'] },
+        { q: 'Im Gegensatz zu seinem Vorgänger entscheidet sie schnell. _(während)_',
+          a: ['Während ihr Vorgänger lange brauchte, entscheidet sie schnell',
+              'Sie entscheidet schnell, während ihr Vorgänger lange brauchte'] },
+        { q: 'Infolge der Umstellung kam es zu Verzögerungen. _(sodass)_',
+          a: ['Es wurde umgestellt, sodass es zu Verzögerungen kam'] }
+      ]
+    },
+    {
+      id: 'adverb', type: 'blanks', title: 'Verbindungsadverb einsetzen', navTitle: 'Adverb',
+      task: 'Ergänzen Sie ein passendes Verbindungsadverb. Denken Sie an die **Verbposition**: direkt danach folgt das Verb.',
+      items: [
+        { t: 'Die Frist war sehr knapp. *Trotzdem|Dennoch* haben wir alles geschafft.' },
+        { t: 'Der Server war überlastet. *Deshalb|Deswegen|Daher|Darum* konnten wir nicht arbeiten.' },
+        { t: 'Die Zahlen sind eindeutig. *Folglich|Also* müssen wir den Plan ändern.' },
+        { t: 'Im Norden regnet es. Im Süden *dagegen|hingegen* scheint die Sonne.' },
+        { t: 'Bitte bestätigen Sie den Termin. *Sonst|Andernfalls* vergeben wir den Platz weiter.' },
+        { t: 'Zuerst klären wir die Finanzierung. *Danach|Anschließend* schreiben wir die Stelle aus.' },
+        { t: 'Wir haben die Abläufe digitalisiert. *Dadurch* sparen wir jeden Monat zwei Arbeitstage.' },
+        { t: 'Sie wollte eigentlich kündigen. *Stattdessen* hat sie sich intern beworben.' }
+      ]
+    },
+    {
+      id: 'form-wahl', type: 'choice', title: 'Welche Form ist grammatisch richtig?', navTitle: 'Formwahl',
+      task: 'Achten Sie darauf, ob ein **Nomen**, ein **Nebensatz** oder ein **Hauptsatz** folgt.',
+      items: [
+        { q: '___ der schlechten Verbindung konnten wir nicht telefonieren.',
+          o: ['Wegen', 'Weil', 'Deshalb'], a: 0, why: 'Vor einem Nomen im Genitiv steht eine Präposition.' },
+        { q: '___ die Verbindung schlecht war, konnten wir nicht telefonieren.',
+          o: ['Weil', 'Wegen', 'Deshalb'], a: 0 },
+        { q: 'Die Verbindung war schlecht. ___ konnten wir nicht telefonieren.',
+          o: ['Deshalb', 'Weil', 'Wegen'], a: 0 },
+        { q: '___ des Streiks fuhren keine Busse, ___ mussten viele zu Fuß gehen.',
+          o: ['Wegen … deswegen', 'Weil … weil', 'Trotz … trotzdem'], a: 0 },
+        { q: '___ wir alles geprüft hatten, gab es trotzdem Fehler.',
+          o: ['Obwohl', 'Trotz', 'Trotzdem'], a: 0 },
+        { q: '___ aller Prüfungen gab es Fehler.',
+          o: ['Trotz', 'Obwohl', 'Dennoch'], a: 0 },
+        { q: 'Wir haben alles geprüft. ___ gab es Fehler.',
+          o: ['Dennoch', 'Obwohl', 'Trotz'], a: 0 },
+        { q: '___ einer Verspätung informieren Sie bitte die Zentrale.',
+          o: ['Im Falle', 'Falls', 'Sonst'], a: 0 }
+      ]
+    },
+    {
+      id: 'attribute', type: 'transform', title: 'Attribute auflösen', navTitle: 'Attribute',
+      task: 'Lösen Sie das Attribut in einen **Relativsatz** auf.',
+      items: [
+        { q: 'die im letzten Jahr beschlossene Reform',
+          a: ['die Reform, die im letzten Jahr beschlossen wurde'] },
+        { q: 'die seit Monaten steigenden Energiekosten',
+          a: ['die Energiekosten, die seit Monaten steigen'] },
+        { q: 'das von der Kommission vorgelegte Gutachten',
+          a: ['das Gutachten, das von der Kommission vorgelegt wurde'] },
+        { q: 'die bis Freitag einzureichenden Unterlagen',
+          a: ['die Unterlagen, die bis Freitag eingereicht werden müssen'] },
+        { q: 'der für die Sicherheit verantwortliche Mitarbeiter',
+          a: ['der Mitarbeiter, der für die Sicherheit verantwortlich ist'] },
+        { q: 'die in der Sitzung besprochenen und anschließend verworfenen Vorschläge',
+          a: ['die Vorschläge, die in der Sitzung besprochen und anschließend verworfen wurden'] }
+      ]
+    },
+    {
+      id: 'nominalisierung', type: 'blanks', title: 'Wortschatz: Verb → Nomen', navTitle: 'Nomen bilden',
+      task: 'Bilden Sie das Nomen mit Artikel.',
+      items: [
+        { t: 'ankommen → *die* *Ankunft*' },
+        { t: 'abfahren → *die* *Abfahrt*' },
+        { t: 'entscheiden → *die* *Entscheidung*' },
+        { t: 'eintreten → *der* *Eintritt*' },
+        { t: 'beginnen → *der* *Beginn*' },
+        { t: 'prüfen → *die* *Prüfung*' },
+        { t: 'einführen → *die* *Einführung*' },
+        { t: 'verspäten → *die* *Verspätung*' },
+        { t: 'liefern → *die* *Lieferung*' },
+        { t: 'wachsen → *das* *Wachstum*' },
+        { t: 'verlieren → *der* *Verlust*' },
+        { t: 'erhöhen → *die* *Erhöhung*' }
+      ]
+    }
+  ]
+});
+</script>
+</body>
+</html>
