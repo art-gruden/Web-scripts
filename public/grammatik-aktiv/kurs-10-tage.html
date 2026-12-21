@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Теорія за 10 днів · розбір і повтор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="engine.css">
+<style>
+  .wrap{max-width:980px}
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:20px}
+  .how div{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+  .how b{display:block;font-family:var(--f-num);font-size:.72rem;color:var(--accent);letter-spacing:.06em;margin-bottom:4px}
+  .how p{margin:0;font-size:.88rem;color:var(--muted)}
+
+  .map{margin-top:22px;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+  .map h2{font-family:var(--f-text);font-size:1.05rem;margin:0 0 10px}
+  .chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}
+  .chain a{text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 11px;background:var(--paper);white-space:nowrap}
+  .chain a:hover{border-color:var(--accent);color:var(--accent)}
+  .chain i{color:var(--muted);font-style:normal}
+  .chain a b{font-family:var(--f-num);font-size:.7rem;color:var(--muted);margin-right:5px;font-weight:500}
+
+  .daynav{position:sticky;top:0;z-index:20;margin-top:20px;padding:10px 0;background:var(--paper);
+    border-bottom:1px solid var(--rule);display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+  .daynav a{flex:0 0 auto;font-size:.8rem;text-decoration:none;border:1px solid var(--rule);background:var(--sheet);
+    border-radius:999px;padding:5px 11px;white-space:nowrap;font-family:var(--f-num)}
+  .daynav a:hover{border-color:var(--accent);color:var(--accent)}
+  .daynav a.ok{border-color:var(--ok);color:var(--ok)}
+
+  .day{margin-top:34px;scroll-margin-top:62px}
+  .dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .dh .num{font-family:var(--f-num);font-size:.75rem;color:var(--accent);letter-spacing:.06em}
+  .dh h2{font-family:var(--f-text);font-weight:600;font-size:1.28rem;margin:0}
+  .dh .done{margin-left:auto;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+  .dh .done input{accent-color:var(--ok);width:15px;height:15px}
+  .src{font-family:var(--f-num);font-size:.74rem;color:var(--muted);margin:7px 0 0}
+  .topics{margin:8px 0 0;color:var(--muted);font-size:.88rem}
+
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;margin-top:14px;align-items:start}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+  .theory{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+  .theory h3{font-family:var(--f-text);font-size:1rem;margin:16px 0 6px}
+  .theory h3:first-child{margin-top:0}
+  .theory p{margin:.4em 0;font-size:.92rem}
+  .theory ul{margin:.4em 0;padding-left:1.15em;font-size:.92rem}
+  .theory li{margin:.28em 0}
+  .de{font-family:var(--f-text)}
+  .ua{color:var(--muted)}
+  em.hl{background:var(--mark);font-style:normal;padding:0 2px;border-radius:2px}
+  code.k{font-family:var(--f-num);font-size:.84em;background:var(--chip);padding:1px 5px;border-radius:4px}
+  table.g{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.87rem;display:block;overflow-x:auto}
+  table.g th,table.g td{border:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}
+  table.g th{background:var(--accent-soft);font-weight:600;font-size:.79rem}
+  .warn{border-left:3px solid var(--bad);background:var(--bad-soft);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:.89rem}
+  .b2{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:.89rem}
+  .b2 b,.warn b{font-weight:600}
+
+  aside.links{display:flex;flex-direction:column;gap:12px;position:sticky;top:60px}
+  @media (max-width:760px){aside.links{position:static}}
+  aside h4{margin:0 0 6px;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .box{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:11px 13px}
+  .tr{display:flex;flex-direction:column;gap:5px}
+  .tr a{text-decoration:none;font-size:.86rem;border:1px solid var(--rule);border-radius:6px;padding:6px 9px;background:var(--paper);
+    display:flex;gap:7px;align-items:baseline}
+  .tr a:hover{border-color:var(--accent);color:var(--accent)}
+  .tr a span{font-family:var(--f-num);font-size:.68rem;color:var(--muted)}
+  .kap{display:flex;flex-wrap:wrap;gap:5px}
+  .kap em{font-style:normal;font-family:var(--f-num);font-size:.73rem;border:1px solid var(--rule);border-radius:4px;
+    padding:2px 7px;color:var(--muted);background:var(--paper)}
+
+  .check{margin-top:12px;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+  .check h4{margin:0 0 8px;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .q{border-top:1px solid var(--rule);padding:8px 0 0;margin-top:8px}
+  .q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  .q p{margin:0;font-family:var(--f-text);font-size:.97rem}
+  .q button{margin-top:6px;border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:4px 11px;
+    cursor:pointer;font-size:.8rem;color:inherit;font-family:var(--f-ui)}
+  .q button:hover{border-color:var(--accent);color:var(--accent)}
+  .q .a{display:none;margin-top:6px;font-family:var(--f-text);font-size:.95rem;color:var(--ok)}
+  .q .a small{display:block;font-family:var(--f-ui);color:var(--muted);font-size:.8rem;margin-top:2px}
+  .q.open .a{display:block}
+  .q.open button{display:none}
+
+  .gap-section{margin-top:40px}
+  .gap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin-top:12px}
+  .gap-grid a{text-decoration:none;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:11px 13px;display:block}
+  .gap-grid a:hover{border-color:var(--accent)}
+  .gap-grid b{display:block;font-size:.95rem;font-family:var(--f-text)}
+  .gap-grid span{font-size:.83rem;color:var(--muted)}
+  .gap-grid em{font-style:normal;font-family:var(--f-num);font-size:.7rem;color:var(--muted);display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../topic.html">← Deutsch B2 Beruf</a>
+  <div class="eyebrow">Конспекти 1–10 · Deutsch Progress · «Повна граматична база»</div>
+  <h1>Теорія за 10 днів · розбір і повтор</h1>
+  <p class="lead">Кожен день курсу — тут у стислому вигляді, з посиланням на <b>потрібний блок тренажера</b> і на <b>розділи Grammatik aktiv</b>,
+  де ця тема відпрацьовується завданнями. Відмічайте дні, які повторили — галочки зберігаються у цьому браузері.</p>
+
+  <div class="how">
+    <div><b>КРОК 1</b><p>Прочитайте стислу теорію дня тут — або відкрийте конспект на вказаних слайдах, якщо щось забулося.</p></div>
+    <div><b>КРОК 2</b><p>Дайте відповідь на «швидку перевірку». Не вийшло — повертайтесь до теорії, вона вище.</p></div>
+    <div><b>КРОК 3</b><p>Відкрийте тренажер — посилання ведуть одразу на потрібний блок вправ, а не на початок сторінки.</p></div>
+    <div><b>КРОК 4</b><p>У підручнику зробіть вказані Kapitel. Теорія вже в голові — залишаються тільки завдання.</p></div>
+  </div>
+
+  <div class="map">
+    <h2>Карта курсу: як 10 днів збираються в речення</h2>
+    <div class="chain">
+      <a href="#d1"><b>1</b>підмет</a><i>→</i>
+      <a href="#d2"><b>2</b>форми дієслова</a><i>→</i>
+      <a href="#d3"><b>3</b>Aktiv · 6 часів</a><i>→</i>
+      <a href="#d4"><b>4</b>Passiv</a><i>→</i>
+      <a href="#d5"><b>5</b>Konjunktiv II</a><i>→</i>
+      <a href="#d6"><b>6</b>Akkusativ</a><i>→</i>
+      <a href="#d7"><b>7</b>Dativ</a><i>→</i>
+      <a href="#d8"><b>8</b>обставини</a><i>→</i>
+      <a href="#d9"><b>9</b>Satzreihe</a><i>→</i>
+      <a href="#d10"><b>10</b>Satzgefüge</a>
+    </div>
+    <p style="margin:10px 0 0;font-size:.87rem;color:var(--muted)">
+      Дні 1–8 будують <b>просте речення</b>: підмет → присудок → додатки → обставини. Дні 9–10 з'єднують прості речення у складні.
+      Нижче, після десятого дня, — <a href="#b2" style="color:var(--accent)">теми, яких у курсі немає</a>, а на іспиті B2 вони є.</p>
+  </div>
+
+  <nav class="daynav" id="daynav"></nav>
+
+  <!-- ───────────────────────── ДЕНЬ 1 ───────────────────────── -->
+  <section class="day" id="d1">
+    <div class="dh"><span class="num">ДЕНЬ 1</span><h2>Карта граматики і підмет</h2>
+      <label class="done"><input type="checkbox" data-day="1"> повторено</label></div>
+    <p class="src">Конспект 1 · слайди 6–17</p>
+    <p class="topics">Паспорт члена речення · підмет завжди Nominativ · 2 типи супроводжуючих · прикметник у Nominativ</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Чотири ролі в реченні</h3>
+        <table class="g">
+          <tr><th>Член речення</th><th>Питання</th><th>Хто визначає форму</th></tr>
+          <tr><td>Підмет</td><td>хто? що?</td><td>ніхто — <b>завжди Nominativ</b></td></tr>
+          <tr><td>Присудок</td><td>що робить?</td><td>підмет — особу; зміст — стан, спосіб, час</td></tr>
+          <tr><td>Додаток</td><td>кого? що? кому?</td><td>дієслово — питанням або керуванням</td></tr>
+          <tr><td>Обставина</td><td>де? коли? як? чому?</td><td>прийменник; прислівник не змінюється</td></tr>
+        </table>
+        <p class="de">Die Frau gibt dem Kind heute einen Apfel.</p>
+        <h3>Іменник «народився» від 3-ї особи</h3>
+        <p>Назвати ім'ям можна лише третю особу — тому рід мають тільки <code class="k">er → der</code>,
+        <code class="k">sie → die</code>, <code class="k">es → das</code>, <code class="k">sie (мн.) → die</code>.</p>
+        <h3>Два типи супроводжуючих</h3>
+        <ul>
+          <li><b>Тип 1</b> — за подобою означеного артикля: <span class="de">der · dieser · jener · jeder · welcher · solcher · mancher · alle · beide</span>. Завжди чітко показують рід.</li>
+          <li><b>Тип 2</b> — за подобою неозначеного: <span class="de">ein · kein · mein · dein · sein · ihr · unser · euer</span>. У ч. р. і с. р. Nominativ рід <b>не показують</b>.</li>
+        </ul>
+        <h3>Прикметник: рід показує хтось один</h3>
+        <table class="g">
+          <tr><th></th><th>ч. р.</th><th>с. р.</th><th>ж. р.</th><th>мн.</th></tr>
+          <tr><td>тип 1</td><td class="de">der neu<b>e</b></td><td class="de">das neu<b>e</b></td><td class="de">die neu<b>e</b></td><td class="de">die neu<b>en</b></td></tr>
+          <tr><td>тип 2</td><td class="de">ein neu<b>er</b></td><td class="de">ein neu<b>es</b></td><td class="de">eine neu<b>e</b></td><td class="de">meine neu<b>en</b></td></tr>
+        </table>
+        <p class="ua">Біля типу 1 прикметник «розслабляється» (-e), біля типу 2 у ч. р. і с. р. він забирає закінчення артикля собі.</p>
+        <div class="b2"><b>Що додається на B2:</b> ті самі закінчення в Dativ і Genitiv, артиклеві слова <span class="de">viele, einige, mehrere</span> (після них прикметник <b>сильний</b>: <span class="de">viele gute Beispiele</span>) і прикметник <b>без</b> супроводжуючого (<span class="de">guter Service</span>).</div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="deklination.html#genus">Рід за закінченням <span>Genus</span></a>
+          <a href="deklination.html#artikel">Артикль чи без артикля <span>Artikel</span></a>
+          <a href="adjektive.html#bestimmt">Прикметник після der <span>тип 1</span></a>
+          <a href="adjektive.html#ein">Прикметник після ein/kein <span>тип 2</span></a>
+          <a href="adjektive.html#ohne">Без супроводжуючого <span>B2</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 47</em><em>Kap. 48</em><em>Kap. 52</em><em>Kap. 55</em><em>Kap. 56</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>ein ___ Tisch · das ___ Buch · meine ___ Lampe <span class="ua">(neu)</span></p>
+        <button>показати</button><div class="a">ein neu<b>er</b> Tisch · das neu<b>e</b> Buch · meine neu<b>e</b> Lampe
+        <small>ein не показує рід у ч. р. → це робить прикметник; das і meine рід уже показали.</small></div></div>
+      <div class="q"><p>Чому <span class="de">ein großer Löffel</span>, але <span class="de">der große Löffel</span>?</p>
+        <button>показати</button><div class="a">Рід має показати хтось один.
+        <small>У <span class="de">der</span> рід уже видно → прикметник нейтральний. У <span class="de">ein</span> не видно → закінчення бере прикметник.</small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 2 ───────────────────────── -->
+  <section class="day" id="d2">
+    <div class="dh"><span class="num">ДЕНЬ 2</span><h2>Форми дієслова</h2>
+      <label class="done"><input type="checkbox" data-day="2"> повторено</label></div>
+    <p class="src">Конспект 2 · слайди 5–14</p>
+    <p class="topics">Піраміда присудка · 3 форми · Partizip II: уся класифікація · допоміжні й модальні</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Фундамент: 3 форми + 3 інструменти</h3>
+        <p class="de">Infinitiv · Präteritum · Partizip II &nbsp;+&nbsp; haben · sein · werden &nbsp;=&nbsp; усі часи, стани і способи</p>
+        <h3>Partizip II — уся класифікація</h3>
+        <table class="g">
+          <tr><th>Випадок</th><th>Приклад</th></tr>
+          <tr><td>ge + основа + t <span class="ua">(за правилом)</span></td><td class="de">malen → gemalt · wohnen → gewohnt</td></tr>
+          <tr><td>ge + основа + en</td><td class="de">geben → gegeben · schlafen → geschlafen</td></tr>
+          <tr><td>ge + нова голосна + en</td><td class="de">sprechen → gesprochen · trinken → getrunken</td></tr>
+          <tr><td>відокремлюваний префікс → <b>ge всередині</b></td><td class="de">aufräumen → aufgeräumt · fernsehen → ferngesehen</td></tr>
+          <tr><td>невідокремлюваний → <b>без ge</b></td><td class="de">beginnen → begonnen · verkaufen → verkauft</td></tr>
+          <tr><td>на -ieren → <b>без ge</b></td><td class="de">telefonieren → telefoniert</td></tr>
+        </table>
+        <h3>Три форми, які треба знати напам'ять</h3>
+        <table class="g">
+          <tr><th>Infinitiv</th><th>Präteritum</th><th>Partizip II</th></tr>
+          <tr><td class="de">haben</td><td class="de">hatte</td><td class="de">gehabt</td></tr>
+          <tr><td class="de">sein</td><td class="de">war</td><td class="de">gewesen</td></tr>
+          <tr><td class="de">werden</td><td class="de">wurde</td><td class="de">geworden</td></tr>
+        </table>
+        <p class="ua">Модальні в Präteritum — як слабкі, але <b>без умлаута</b>: können → konnte, müssen → musste, dürfen → durfte.</p>
+        <div class="warn"><b>Пастка B2:</b> у Пасиві Perfekt замість <span class="de">geworden</span> стоїть <span class="de">worden</span>:
+        <span class="de">Das Haus ist gebaut <em class="hl">worden</em>.</span></div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="zeiten.html#praeteritum">Präteritum <span>форми</span></a>
+          <a href="zeiten.html#haben-sein">Partizip II у Perfekt <span>haben/sein</span></a>
+          <a href="modalverben.html#trennbar">Відокремлювані префікси <span>ge всередині</span></a>
+          <a href="modalverben.html#variabel">durch-, über-, um-, unter- <span>B2</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 36</em><em>Kap. 37</em><em>Kap. 45</em><em>Kap. 46</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>Partizip II: <span class="de">aufstehen · verlieren · fotografieren · fernsehen</span></p>
+        <button>показати</button><div class="a"><span class="de">aufgestanden · verloren · fotografiert · ferngesehen</span>
+        <small>Відокремлюваний → ge всередині; невідокремлюваний і -ieren → без ge.</small></div></div>
+      <div class="q"><p>Чим <span class="de">ist geworden</span> відрізняється від <span class="de">ist … worden</span>?</p>
+        <button>показати</button><div class="a"><span class="de">geworden</span> — «став» (повнозначне дієслово), <span class="de">worden</span> — частина Пасиву в Perfekt.
+        <small><span class="de">Er ist Arzt geworden.</span> / <span class="de">Der Brief ist geschrieben worden.</span></small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 3 ───────────────────────── -->
+  <section class="day" id="d3">
+    <div class="dh"><span class="num">ДЕНЬ 3</span><h2>Активний стан, дійсний спосіб · 6 часів</h2>
+      <label class="done"><input type="checkbox" data-day="3"> повторено</label></div>
+    <p class="src">Конспект 3 · слайди 6–29</p>
+    <p class="topics">Präsens: 6 випадків · Präteritum: 4 випадки · Perfekt і Plusquamperfekt · haben чи sein · Futur I і II</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Лише два часи утворюються самі</h3>
+        <table class="g">
+          <tr><th>Час</th><th>Як утворюється</th><th>Приклад</th></tr>
+          <tr><td>Präsens</td><td>сам — від Infinitiv</td><td class="de">ich mache</td></tr>
+          <tr><td>Präteritum</td><td>сам — від 2-ї форми</td><td class="de">ich machte · ich ging</td></tr>
+          <tr><td>Perfekt</td><td>haben / sein + Partizip II</td><td class="de">ich habe gemacht</td></tr>
+          <tr><td>Plusquamperfekt</td><td>hatte / war + Partizip II</td><td class="de">ich hatte gemacht</td></tr>
+          <tr><td>Futur I</td><td>werden + Infinitiv</td><td class="de">ich werde machen</td></tr>
+          <tr><td>Futur II</td><td>werden + Partizip II + haben/sein</td><td class="de">ich werde gemacht haben</td></tr>
+        </table>
+        <h3>Коли який минулий</h3>
+        <ul>
+          <li><b>Perfekt</b> — усне мовлення, листи, результат: <span class="de">Ich habe die Datei geschickt.</span></li>
+          <li><b>Präteritum</b> — письмові тексти, новини, історії; усно — для <span class="de">sein, haben, модальних, wissen</span>.</li>
+          <li><b>Plusquamperfekt</b> — дія раніше за іншу минулу: <span class="de">Nachdem ich gegessen hatte, ging ich spazieren.</span></li>
+        </ul>
+        <h3>Perfekt із sein</h3>
+        <p>Рух і зміна місця (<span class="de">gehen, fahren, fliegen, kommen, laufen, reisen</span>), зміна стану
+        (<span class="de">aufstehen, aufwachen, einschlafen, wachsen, sterben</span>) та окремі
+        (<span class="de">sein, werden, bleiben, passieren, begegnen, gelingen</span>).</p>
+        <div class="warn"><b>Пастка:</b> те саме дієслово з додатком в Akkusativ бере haben:
+        <span class="de">Ich <em class="hl">bin</em> nach Dresden gefahren.</span> / <span class="de">Ich <em class="hl">habe</em> den Wagen gefahren.</span></div>
+        <div class="b2"><b>Що додається на B2:</b> Futur II як <b>припущення про минуле</b>
+        (<span class="de">Er wird den Zug verpasst haben</span>), а також Perfekt модальних і <span class="de">lassen, sehen, hören</span>
+        з <b>двома інфінітивами</b>: <span class="de">Ich habe länger bleiben <em class="hl">müssen</em>.</span></div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="zeiten.html#haben-sein">haben чи sein <span>Perfekt</span></a>
+          <a href="zeiten.html#praeteritum">Präteritum <span>текст-звіт</span></a>
+          <a href="zeiten.html#plusquam">nachdem + Plusquamperfekt <span>вправа</span></a>
+          <a href="zeiten.html#gebrauch">Який час доречний <span>вибір</span></a>
+          <a href="zeiten.html#futur">Futur I і II <span>B2</span></a>
+          <a href="zeiten.html#ersatzinfinitiv">hat gehen müssen <span>B2</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 36</em><em>Kap. 37</em><em>Kap. 38</em><em>Kap. 39</em><em>Kap. 40</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>Поставте в Perfekt: <span class="de">Ich fahre nach Berlin.</span> · <span class="de">Ich fahre den Transporter.</span></p>
+        <button>показати</button><div class="a"><span class="de">Ich <b>bin</b> nach Berlin gefahren.</span> · <span class="de">Ich <b>habe</b> den Transporter gefahren.</span>
+        <small>Є додаток в Akkusativ → haben.</small></div></div>
+      <div class="q"><p>Що означає <span class="de">Sie wird schon gegangen sein</span>?</p>
+        <button>показати</button><div class="a">«Вона, мабуть, уже пішла» — припущення про минуле.
+        <small>Futur II = werden + Partizip II + haben/sein. Це тема Kapitel 39.</small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 4 ───────────────────────── -->
+  <section class="day" id="d4">
+    <div class="dh"><span class="num">ДЕНЬ 4</span><h2>Пасивний стан</h2>
+      <label class="done"><input type="checkbox" data-day="4"> повторено</label></div>
+    <p class="src">Конспект 4 · слайди 7–27</p>
+    <p class="topics">werden-Passiv: 3 часи · sein-Passiv: стан · дія чи результат · Пасив із модальними · як Aktiv стає Пасивом</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Час показує тільки допоміжне</h3>
+        <p>Partizip II незмінний — <span class="de">gebaut</span> завжди <span class="de">gebaut</span>. «Годинник» Пасиву — це <span class="de">werden</span> або <span class="de">sein</span>.</p>
+        <table class="g">
+          <tr><th>Час</th><th>werden-Passiv · процес</th><th>sein-Passiv · стан</th></tr>
+          <tr><td>Präsens</td><td class="de">Das Haus <b>wird</b> gebaut.</td><td class="de">Die Tür <b>ist</b> geöffnet.</td></tr>
+          <tr><td>Präteritum</td><td class="de">Das Haus <b>wurde</b> gebaut.</td><td class="de">Die Tür <b>war</b> geöffnet.</td></tr>
+          <tr><td>Perfekt</td><td class="de">Das Haus <b>ist</b> gebaut <b>worden</b>.</td><td>—</td></tr>
+        </table>
+        <p class="ua"><b>Лайфхак перекладу:</b> werden → українське дієслово («зачиняють, забронювали»), sein → «який?» («зачинені, заброньований»).</p>
+        <h3>Пасив із модальними</h3>
+        <p>Модальне показує час, далі <span class="de">Partizip II + werden</span> (що треба <b>зробити</b>) або <span class="de">+ sein</span> (яким це має <b>бути</b>):</p>
+        <ul>
+          <li class="de">Die Rechnung muss bezahlt <b>werden</b>. <span class="ua">— рахунок треба оплатити</span></li>
+          <li class="de">Die Unterlagen müssen bei der Abgabe unterschrieben <b>sein</b>. <span class="ua">— вже мають бути підписані</span></li>
+        </ul>
+        <h3>Як Aktiv стає Пасивом</h3>
+        <p>Додаток в Akkusativ стає підметом у Nominativ; виконавець — через <span class="de">von + Dativ</span> або зникає.</p>
+        <p class="de">Klaus repariert <em class="hl">den Computer</em>. → <em class="hl">Der Computer</em> wird (von Klaus) repariert.</p>
+        <div class="b2"><b>Що додається на B2:</b> причина через <span class="de">durch + Akkusativ</span>; <b>заміни Пасиву</b>
+        (<span class="de">lässt sich lösen · ist einzureichen · ist verschiebbar</span>); <b>Пасив без підмета</b>
+        (<span class="de">Hier wird gearbeitet</span>) і випадки, коли Пасив неможливий (<span class="de">haben, kennen, kosten, es gibt</span>).</div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="passiv.html#zeiten">Пасив в усіх часах <span>форми</span></a>
+          <a href="passiv.html#aktiv-passiv">Aktiv → Passiv <span>умформунг</span></a>
+          <a href="passiv.html#modalpassiv">З модальними <span>werden</span></a>
+          <a href="passiv.html#zustand">Дія чи стан <span>sein-Passiv</span></a>
+          <a href="passiv.html#ersatz">Заміни Пасиву <span>B2</span></a>
+          <a href="passiv.html#ohne-subjekt">Пасив без підмета <span>B2</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 14</em><em>Kap. 15</em><em>Kap. 16</em><em>Kap. 17</em><em>Kap. 18</em><em>Kap. 19</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>У Perfekt: <span class="de">Der Brief wird geschrieben.</span></p>
+        <button>показати</button><div class="a"><span class="de">Der Brief <b>ist</b> geschrieben <b>worden</b>.</span>
+        <small>Не «geworden» — у Пасиві ge- зникає.</small></div></div>
+      <div class="q"><p>Різниця: <span class="de">Das Geschäft wird um 20 Uhr geschlossen.</span> / <span class="de">Das Geschäft ist ab 20 Uhr geschlossen.</span></p>
+        <button>показати</button><div class="a">Перше — дія (о 20:00 його зачиняють), друге — стан (з 20:00 воно зачинене).
+        <small>werden = процес, sein = результат. Вони не взаємозамінні.</small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 5 ───────────────────────── -->
+  <section class="day" id="d5">
+    <div class="dh"><span class="num">ДЕНЬ 5</span><h2>Умовний спосіб · Konjunktiv II</h2>
+      <label class="done"><input type="checkbox" data-day="5"> повторено</label></div>
+    <p class="src">Конспект 5 · слайди 7–18</p>
+    <p class="topics">Де потрібен K II · würde + Infinitiv · власні форми hätte, wäre, модальні · минулий час · конструктор присудка</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Два часи — і все</h3>
+        <table class="g">
+          <tr><th>Теперішній</th><th>Минулий</th></tr>
+          <tr><td class="de">würde + Infinitiv<br>hätte · wäre · könnte …</td><td class="de">hätte / wäre + Partizip II</td></tr>
+          <tr><td class="de">Ich würde kommen.</td><td class="de">Ich wäre gekommen.</td></tr>
+        </table>
+        <p class="ua">Де в Perfekt стоїть haben — там hätte; де sein — там wäre.</p>
+        <h3>Власні форми (без würde)</h3>
+        <p class="de">hatte → <b>hätte</b> · war → <b>wäre</b> · konnte → <b>könnte</b> · musste → <b>müsste</b> · durfte → <b>dürfte</b> · sollte · wollte · möchte</p>
+        <h3>Де потрібен</h3>
+        <ul>
+          <li>бажання: <span class="de">Ich hätte gern einen Termin.</span></li>
+          <li>ввічливе прохання: <span class="de">Könnten Sie mir helfen?</span></li>
+          <li>порада: <span class="de">Du solltest mehr schlafen.</span> / <span class="de">An deiner Stelle würde ich …</span></li>
+          <li>нереальна умова: <span class="de">Wenn ich Zeit hätte, würde ich kommen.</span></li>
+          <li>шкодування: <span class="de">Hätte ich das nur gewusst!</span></li>
+        </ul>
+        <div class="b2"><b>Що додається на B2:</b> <b>докір</b> із двома інфінітивами
+        (<span class="de">Du hättest früher Bescheid sagen <em class="hl">sollen</em></span>), умова <b>без wenn</b>
+        (<span class="de">Hätte ich Zeit gehabt, …</span>), ірреальне порівняння <span class="de">als ob</span> і наслідок
+        <span class="de">zu …, als dass</span>.</div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="konjunktiv-2.html#formen-gegenwart">Форми теперішнього <span>K II</span></a>
+          <a href="konjunktiv-2.html#funktion">Яка це функція <span>вибір</span></a>
+          <a href="konjunktiv-2.html#ratschlaege">Поради й пропозиції <span>умформунг</span></a>
+          <a href="konjunktiv-2.html#vorwuerfe">Докори про минуле <span>B2</span></a>
+          <a href="konjunktiv-2.html#bedingungen">Ірреальні умови <span>drag</span></a>
+          <a href="konjunktiv-2.html#vergleiche">als ob <span>B2</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 9</em><em>Kap. 10</em><em>Kap. 11</em><em>Kap. 12</em><em>Kap. 13</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>«Ми б прийшли раніше» — у минулому.</p>
+        <button>показати</button><div class="a"><span class="de">Wir <b>wären</b> früher <b>gekommen</b>.</span>
+        <small>kommen іде з sein → wäre.</small></div></div>
+      <div class="q"><p>Чим відрізняються <span class="de">Du solltest ihn anrufen</span> і <span class="de">Du hättest ihn anrufen sollen</span>?</p>
+        <button>показати</button><div class="a">Перше — порада на зараз, друге — докір про минуле: не подзвонив, і вже не зміниш.
+        <small>Минулий K II з модальним: hätte + Infinitiv + модальне в Infinitiv.</small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 6 ───────────────────────── -->
+  <section class="day" id="d6">
+    <div class="dh"><span class="num">ДЕНЬ 6</span><h2>Додаток в Akkusativ</h2>
+      <label class="done"><input type="checkbox" data-day="6"> повторено</label></div>
+    <p class="src">Конспект 6 · слайди 6–26</p>
+    <p class="topics">2 випадки Akkusativ · займенники · тип 1 і тип 2 · прикметник · n-Deklination · керування · wo(r)- і da(r)-</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Звідки береться Akkusativ</h3>
+        <ul>
+          <li><b>Випадок 1</b> — дієслово ставить питання <span class="de">wen? was?</span>: <span class="de">Ich sehe <em class="hl">den Hund</em>.</span></li>
+          <li><b>Випадок 2</b> — керування: дієслово + <b>свій</b> прийменник + відмінок: <span class="de">Ich warte <em class="hl">auf den Bus</em>.</span></li>
+        </ul>
+        <h3>Змінюється лише чоловічий рід</h3>
+        <table class="g">
+          <tr><th></th><th>ч. р.</th><th>с. р.</th><th>ж. р.</th><th>мн.</th></tr>
+          <tr><td>тип 1</td><td class="de"><b>den</b> / diesen / jeden</td><td class="de">das</td><td class="de">die</td><td class="de">die</td></tr>
+          <tr><td>тип 2</td><td class="de"><b>einen</b> / keinen / meinen</td><td class="de">ein</td><td class="de">eine</td><td class="de">meine</td></tr>
+          <tr><td>прикметник</td><td class="de">-en</td><td class="de">як у Nom.</td><td class="de">як у Nom.</td><td class="de">-en</td></tr>
+        </table>
+        <p class="de">mich · dich · ihn · sie · es · uns · euch · sie · Sie</p>
+        <h3>n-Deklination</h3>
+        <p>Іменники ч. р. на <span class="de">-e</span> (Kollege, Kunde, Junge), на <span class="de">-ent, -ant, -ist, -at</span>
+        (Student, Praktikant, Tourist, Soldat) та окремі (<span class="de">Mensch, Herr, Nachbar</span>) отримують <b>-(e)n</b>:
+        <span class="de">Ich frage den Kolleg<b>en</b>.</span></p>
+        <h3>Питання і коротка відповідь</h3>
+        <ul>
+          <li>річ: <span class="de">wo(r) + прийменник</span> → <span class="de">Woran denkst du?</span> · відповідь <span class="de">daran</span></li>
+          <li>людина: <span class="de">прийменник + wen</span> → <span class="de">Auf wen wartest du?</span> · відповідь <span class="de">auf ihn</span></li>
+        </ul>
+        <div class="b2"><b>Що додається на B2:</b> довгий список керувань із фіксованими прийменниками (вчити трійкою: дієслово + прийменник + відмінок) і
+        <span class="de">da(r)-</span> як <b>анонс підрядного речення</b>: <span class="de">Ich warte <em class="hl">darauf</em>, dass er anruft.</span></div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="verben-praepositionen.html#karten">Картки керувань <span>48 карток</span></a>
+          <a href="verben-praepositionen.html#praep-einsetzen">Який прийменник <span>вправа</span></a>
+          <a href="verben-praepositionen.html#kasus">Прийменник + відмінок <span>Akk/Dat</span></a>
+          <a href="verben-praepositionen.html#da-wo">da(r)- і wo(r)- <span>питання</span></a>
+          <a href="verben-praepositionen.html#dass-saetze">darauf, dass … <span>B2</span></a>
+          <a href="deklination.html#n-deklination">n-Deklination <span>закінчення</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 31</em><em>Kap. 33</em><em>Kap. 34</em><em>Kap. 50</em><em>Kap. 80</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>«Ти знаєш цього студента?» · «Я чекаю на свого брата.»</p>
+        <button>показати</button><div class="a"><span class="de">Kennst du <b>diesen Studenten</b>?</span> · <span class="de">Ich warte <b>auf meinen Bruder</b>.</span>
+        <small>n-Deklination + керування warten auf + Akk.</small></div></div>
+      <div class="q"><p>Поставте питання до: <span class="de">Ich interessiere mich für Fotografie.</span></p>
+        <button>показати</button><div class="a"><span class="de"><b>Wofür</b> interessierst du dich?</span>
+        <small>Річ → wo(r) + прийменник. Якби була людина: <span class="de">Für wen …?</span></small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 7 ───────────────────────── -->
+  <section class="day" id="d7">
+    <div class="dh"><span class="num">ДЕНЬ 7</span><h2>Додаток в Dativ</h2>
+      <label class="done"><input type="checkbox" data-day="7"> повторено</label></div>
+    <p class="src">Конспект 7 · слайди 4–25</p>
+    <p class="topics">Звідки береться Dativ · Dativ + Akkusativ разом · займенники · прикметник завжди -en · керування з Dativ</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Форми</h3>
+        <table class="g">
+          <tr><th></th><th>ч. р.</th><th>с. р.</th><th>ж. р.</th><th>мн.</th></tr>
+          <tr><td>тип 1</td><td class="de">dem</td><td class="de">dem</td><td class="de">der</td><td class="de">den …-<b>n</b></td></tr>
+          <tr><td>тип 2</td><td class="de">einem</td><td class="de">einem</td><td class="de">einer</td><td class="de">meinen …-<b>n</b></td></tr>
+          <tr><td>прикметник</td><td class="de">-en</td><td class="de">-en</td><td class="de">-en</td><td class="de">-en</td></tr>
+        </table>
+        <p class="de">mir · dir · ihm · ihr · ihm · uns · euch · ihnen · Ihnen</p>
+        <p class="ua">У множині Dativ іменник теж отримує <b>-n</b>: <span class="de">den alten Leute<b>n</b></span> (якщо його ще немає).</p>
+        <h3>Типові дієслова з Dativ</h3>
+        <p class="de">helfen · danken · gehören · gefallen · passen · schmecken · antworten · glauben · folgen · zuhören</p>
+        <h3>Два додатки разом</h3>
+        <p class="de">Ich gebe <em class="hl">dem Kind</em> <em class="hl">einen Apfel</em>. <span class="ua">— кому? + що?</span></p>
+        <div class="b2"><b>Що додається на B2 (Kapitel 3):</b> порядок об'єктів.
+        Два іменники — <b>Dativ перед Akkusativ</b>; два займенники — <b>навпаки</b>; змішано — <b>займенник перед іменником</b>:
+        <span class="de">Ich gebe <em class="hl">es ihm</em>. · Ich gebe <em class="hl">es dem Kind</em>. · Ich gebe <em class="hl">ihm den Apfel</em>.</span></div>
+        <h3>Керування з Dativ</h3>
+        <p class="de">sprechen mit · sich treffen mit · anfangen mit · helfen bei · teilnehmen an · arbeiten an · leiden an ·
+        suchen nach · fragen nach · Angst haben vor · abhängen von · gehören zu</p>
+        <p>Питання: річ — <span class="de">Woran arbeitest du?</span>, людина — <span class="de">Mit wem sprichst du?</span>; відповідь — <span class="de">daran · mit ihm</span>.</p>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="verben-praepositionen.html#karten">Картки керувань <span>Dativ теж</span></a>
+          <a href="verben-praepositionen.html#kasus">Прийменник + відмінок <span>вправа</span></a>
+          <a href="verben-praepositionen.html#zuordnung">Дієслово ↔ прийменник <span>пари</span></a>
+          <a href="wortstellung.html#objekte">Dativ і Akkusativ: порядок <span>B2</span></a>
+          <a href="deklination.html#n-deklination">n-Deklination <span>dem Kollegen</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 3</em><em>Kap. 31</em><em>Kap. 35</em><em>Kap. 50</em><em>Kap. 80</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>Замініть обидва додатки займенниками: <span class="de">Ich gebe der Kollegin die Unterlagen.</span></p>
+        <button>показати</button><div class="a"><span class="de">Ich gebe <b>sie ihr</b>.</span>
+        <small>Два займенники — Akkusativ перед Dativ.</small></div></div>
+      <div class="q"><p>«Я допомагаю старим людям» · «Вона шукає нову квартиру»</p>
+        <button>показати</button><div class="a"><span class="de">Ich helfe <b>den alten Leuten</b>.</span> · <span class="de">Sie sucht <b>nach einer neuen Wohnung</b>.</span>
+        <small>Dativ множини: -n і в артикля, і в іменника. suchen nach + Dativ — керування.</small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 8 ───────────────────────── -->
+  <section class="day" id="d8">
+    <div class="dh"><span class="num">ДЕНЬ 8</span><h2>Обставини і прийменники</h2>
+      <label class="done"><input type="checkbox" data-day="8"> повторено</label></div>
+    <p class="src">Конспект 8 · слайди 5–17</p>
+    <p class="topics">4 види обставин · конструкція прийменника · головна помилка українців · 4 групи прийменників</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Чотири питання</h3>
+        <p class="de">📍 wo? wohin? woher? · ⏰ wann? wie lange? · ✨ wie? womit? · 💡 warum?</p>
+        <div class="warn"><b>Головна помилка:</b> відмінок переноситься з української.
+        Але відмінок задає <b>сам прийменник</b>: <span class="de">mit</span> — завжди Dativ, <span class="de">für</span> — завжди Akkusativ.
+        Питання «з ким? для кого?» тут не працює.</div>
+        <h3>Чотири групи</h3>
+        <table class="g">
+          <tr><th>+ Akkusativ</th><th>+ Dativ</th><th>Akk або Dat</th><th>+ Genitiv</th></tr>
+          <tr><td class="de">durch, für, gegen, ohne, um, bis, entlang</td>
+              <td class="de">aus, bei, mit, nach, seit, von, zu, gegenüber</td>
+              <td class="de">an, auf, hinter, in, neben, über, unter, vor, zwischen</td>
+              <td class="de">wegen, während, trotz, statt, aufgrund, innerhalb, außerhalb</td></tr>
+        </table>
+        <p class="ua">Wechselpräpositionen: <b>wohin? → Akkusativ</b> (<span class="de">in den Park</span>),
+        <b>wo? → Dativ</b> (<span class="de">im Park</span>). Звідси ж пари <span class="de">stellen/stehen, legen/liegen, setzen/sitzen, hängen/hängen</span>.</p>
+        <p>Конструкція завжди однакова: <b>прийменник → супроводжуюче (у його відмінку) → іменник стоїть незмінно</b>;
+        або <b>прийменник → займенник</b> одразу в потрібному відмінку (<span class="de">mit mir, für mich</span>).</p>
+        <div class="b2"><b>Що додається на B2:</b> значення прийменників (<span class="de">aus Angst</span> проти <span class="de">vor Angst</span>,
+        <span class="de">wegen</span> проти <span class="de">aufgrund</span> і <span class="de">infolge</span>), Genitiv-прийменники в письмовому стилі
+        та <b>порядок обставин TeKaMoLo</b>: час → причина → спосіб → місце.</div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="praepositionen.html#wechsel">Wechselpräpositionen <span>wohin/wo</span></a>
+          <a href="praepositionen.html#stellen-stehen">stellen / stehen <span>пари</span></a>
+          <a href="praepositionen.html#temporal">Час <span>am, im, seit, ab</span></a>
+          <a href="praepositionen.html#kausal">Причина <span>B2</span></a>
+          <a href="praepositionen.html#genitiv-praep">Genitiv-прийменники <span>B2</span></a>
+          <a href="praepositionen.html#kasus-zuordnung">Прийменник ↔ відмінок <span>пари</span></a>
+          <a href="wortstellung.html#tekamolo">TeKaMoLo <span>порядок</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 4</em><em>Kap. 20</em><em>Kap. 21</em><em>Kap. 23</em><em>Kap. 25</em><em>Kap. 29</em><em>Kap. 30</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p><span class="de">Ich gehe ___ Park</span> (йду в парк) · <span class="de">Ich jogge ___ Park</span> (бігаю в парку)</p>
+        <button>показати</button><div class="a"><span class="de">in <b>den</b> Park</span> · <span class="de"><b>im</b> Park</span>
+        <small>wohin? → Akkusativ, wo? → Dativ.</small></div></div>
+      <div class="q"><p>Розставте: <span class="de">mit dem Zug · morgen · wegen eines Termins · nach Berlin</span></p>
+        <button>показати</button><div class="a"><span class="de">Ich fahre <b>morgen wegen eines Termins mit dem Zug nach Berlin</b>.</span>
+        <small>TeKaMoLo: час → причина → спосіб → місце.</small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 9 ───────────────────────── -->
+  <section class="day" id="d9">
+    <div class="dh"><span class="num">ДЕНЬ 9</span><h2>Складне речення · Satzreihe</h2>
+      <label class="done"><input type="checkbox" data-day="9"> повторено</label></div>
+    <p class="src">Конспект 9 · слайди 6–17</p>
+    <p class="topics">Hauptsatz чи Nebensatz · 3 способи з'єднати два Hauptsätze · тест на переставляння</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Три способи — різниця лише в позиції</h3>
+        <table class="g">
+          <tr><th>Спосіб</th><th>Слова</th><th>Позиція</th><th>Приклад</th></tr>
+          <tr><td>nebenordnende Konjunktionen</td><td class="de">und, aber, oder, denn, sondern, doch</td><td><b>0</b></td>
+              <td class="de">Ich lerne Deutsch <b>und</b> ich gehe ins Kino.</td></tr>
+          <tr><td>mehrteilige Konjunktionen</td><td class="de">entweder … oder, weder … noch, zwar … aber, nicht nur … sondern auch</td><td><b>0 або 1</b></td>
+              <td class="de"><b>Weder</b> war er da, <b>noch</b> hat er angerufen.</td></tr>
+          <tr><td>Konjunktionaladverbien</td><td class="de">deshalb, deswegen, trotzdem, dennoch, außerdem, also, dann, sonst</td><td><b>1</b></td>
+              <td class="de">Es regnet, <b>trotzdem gehen</b> wir spazieren.</td></tr>
+        </table>
+        <h3>Тест: чи можна «переставити» слово?</h3>
+        <ul>
+          <li><span class="de">und · oder · denn</span> усередину речення не запхнеш → позиція <b>0</b>, далі звичайний порядок.</li>
+          <li><span class="de">trotzdem · deshalb · außerdem</span> переставляються, як будь-яке слово → це <b>повноцінний член речення</b>,
+          позиція 1, і дієслово йде одразу після нього.</li>
+        </ul>
+        <p class="de">Ich bin müde, <em class="hl">trotzdem arbeite</em> ich weiter. = Ich bin müde, ich arbeite <em class="hl">trotzdem</em> weiter.</p>
+        <div class="b2"><b>Що додається на B2:</b> <span class="de">je … desto</span> (перша частина — <b>підрядне</b> речення!),
+        <span class="de">einerseits … andererseits</span>, <span class="de">mal … mal</span>, а також уміння <b>переписати</b> ту саму думку
+        трьома способами: прийменник → підрядне → сполучникове прислівник.</div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="konnektoren.html#doppel">Подвійні сполучники <span>вправа</span></a>
+          <a href="konnektoren.html#doppel-bau">Їхній порядок слів <span>Satzbau</span></a>
+          <a href="wortstellung.html#verbposition">Позиція дієслова <span>0 / 1 / кінець</span></a>
+          <a href="umformung.html#adverb">Сполучникові прислівники <span>B2</span></a>
+          <a href="umformung.html#form-wahl">Прийменник / сполучник / прислівник <span>B2</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 1</em><em>Kap. 2</em><em>Kap. 73</em><em>Kap. 84</em><em>Kap. 85</em><em>Kap. 86</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>Доповніть: <span class="de">Der Drucker ist kaputt, deshalb ___</span></p>
+        <button>показати</button><div class="a"><span class="de">… deshalb <b>müssen wir</b> die Unterlagen kopieren lassen.</span>
+        <small>deshalb займає позицію 1 → дієслово одразу після нього, підмет — після дієслова.</small></div></div>
+      <div class="q"><p>Чому <span class="de">Ich bleibe zu Hause, denn ich bin müde</span>, а не <span class="de">denn bin ich müde</span>?</p>
+        <button>показати</button><div class="a"><span class="de">denn</span> стоїть на позиції 0 і місця не займає.
+        <small>Після нього — звичайний Hauptsatz: підмет, потім дієслово.</small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── ДЕНЬ 10 ──────────────────────── -->
+  <section class="day" id="d10">
+    <div class="dh"><span class="num">ДЕНЬ 10</span><h2>Складне речення · Satzgefüge</h2>
+      <label class="done"><input type="checkbox" data-day="10"> повторено</label></div>
+    <p class="src">Конспект 10 · слайди 6–27</p>
+    <p class="topics">4 види Nebensatz · підрядні сполучники за значенням · Relativsatz · Infinitivsatz · непряме питання</p>
+    <div class="cols">
+      <div class="theory">
+        <h3>Формула для всіх підрядних</h3>
+        <p class="de">Hauptsatz , <b>сполучник</b> + підмет + решта + <b>дієслово в кінці</b></p>
+        <p class="de">Ich bleibe zu Hause, <b>weil</b> es heute <em class="hl">regnet</em>.</p>
+        <h3>Сполучники за значенням</h3>
+        <table class="g">
+          <tr><th>Значення</th><th>Сполучники</th></tr>
+          <tr><td>причина</td><td class="de">weil · da</td></tr>
+          <tr><td>умова</td><td class="de">wenn · falls · sofern</td></tr>
+          <tr><td>мета</td><td class="de">damit · um … zu</td></tr>
+          <tr><td>наслідок</td><td class="de">sodass · so … dass</td></tr>
+          <tr><td>спосіб</td><td class="de">indem · dadurch, dass</td></tr>
+          <tr><td>час</td><td class="de">als · wenn · bevor · nachdem · während · seit(dem) · bis · sobald · solange</td></tr>
+          <tr><td>протиставлення</td><td class="de">während · wohingegen · anstatt dass</td></tr>
+          <tr><td>допуст</td><td class="de">obwohl · obgleich · auch wenn</td></tr>
+          <tr><td>що? чи?</td><td class="de">dass · ob</td></tr>
+        </table>
+        <h3>Relativsatz · «продукт співпраці»</h3>
+        <p><b>Рід</b> беремо з головного речення, <b>відмінок</b> — з підрядного:</p>
+        <p class="de">Das ist die Frau, ___ ich jeden Tag helfe. → die Frau = ж. р. + helfen = wem? Dativ → <em class="hl">der</em></p>
+        <table class="g">
+          <tr><th></th><th>ч. р.</th><th>с. р.</th><th>ж. р.</th><th>мн.</th></tr>
+          <tr><td>Nominativ</td><td class="de">der</td><td class="de">das</td><td class="de">die</td><td class="de">die</td></tr>
+          <tr><td>Akkusativ</td><td class="de">den</td><td class="de">das</td><td class="de">die</td><td class="de">die</td></tr>
+          <tr><td>Dativ</td><td class="de">dem</td><td class="de">dem</td><td class="de">der</td><td class="de"><b>denen</b></td></tr>
+        </table>
+        <p class="ua">Прийменник стає <b>перед</b> Relativpronomen, і відмінок задає вже він:
+        <span class="de">die Kollegin, <em class="hl">mit der</em> ich gearbeitet habe</span>.</p>
+        <h3>Infinitivsatz · коли потрібен</h3>
+        <ul>
+          <li class="de">es ist + прикметник: Es ist wichtig, pünktlich <b>zu</b> sein.</li>
+          <li class="de">haben + іменник (Lust, Zeit, Angst): Hast du Lust, einen Kaffee <b>zu</b> trinken?</li>
+          <li class="de">hoffen, versuchen, anfangen, vergessen, vorhaben: Ich hoffe, bald fertig <b>zu</b> sein.</li>
+          <li class="de">um / statt / ohne … zu: Ich lerne Deutsch, <b>um</b> hier <b>zu</b> leben.</li>
+        </ul>
+        <p class="ua">Префікс — <span class="de">zu</span> всередину: <span class="de">auf<b>zu</b>stehen</span>. <span class="de">sich</span> — одразу після коми.</p>
+        <div class="b2"><b>Що додається на B2:</b> Relativpronomen у <b>Genitiv</b> (<span class="de">dessen · deren</span>),
+        форми з <b>w-</b> (<span class="de">was, wo, wer, worüber</span>), вибір <b>dass-речення чи zu-інфінітив</b> за підметом,
+        а також <span class="de">ohne dass</span> і <span class="de">anstatt dass</span>.</div>
+      </div>
+      <aside class="links">
+        <div class="box"><h4>Тренажери</h4><div class="tr">
+          <a href="nebensaetze.html#als-wenn">als / wenn / wann <span>вправа</span></a>
+          <a href="nebensaetze.html#logik">Причина, наслідок, умова <span>вибір</span></a>
+          <a href="nebensaetze.html#infinitiv">Інфінітив із zu і без <span>вправа</span></a>
+          <a href="nebensaetze.html#dass-zu">dass чи zu-Infinitiv <span>B2</span></a>
+          <a href="nebensaetze.html#final">um … zu / damit <span>мета</span></a>
+          <a href="relativsaetze.html#grundformen">Relativpronomen <span>Nom/Akk/Dat</span></a>
+          <a href="relativsaetze.html#praeposition">Прийменник + займенник <span>вправа</span></a>
+          <a href="relativsaetze.html#genitiv">dessen / deren <span>B2</span></a>
+        </div></div>
+        <div class="box"><h4>Grammatik aktiv</h4><div class="kap">
+          <em>Kap. 62</em><em>Kap. 63</em><em>Kap. 64</em><em>Kap. 65</em><em>Kap. 66</em><em>Kap. 67</em><em>Kap. 68</em><em>Kap. 69</em><em>Kap. 70</em><em>Kap. 71</em><em>Kap. 72</em>
+        </div></div>
+      </aside>
+    </div>
+    <div class="check"><h4>Швидка перевірка</h4>
+      <div class="q"><p>Вставте займенник: <span class="de">Das ist der Kunde, ___ Rechnung noch offen ist.</span></p>
+        <button>показати</button><div class="a"><span class="de">der Kunde, <b>dessen</b> Rechnung noch offen ist</span>
+        <small>Genitiv: чия рахунок — його → ч. р. dessen. Іменник далі стоїть <b>без артикля</b>.</small></div></div>
+      <div class="q"><p>Об'єднайте: <span class="de">Ich hoffe. + Mein Kollege ist bald fertig.</span></p>
+        <button>показати</button><div class="a"><span class="de">Ich hoffe, <b>dass</b> mein Kollege bald fertig ist.</span>
+        <small>Підмети різні → тільки dass. Якби підмет був той самий: <span class="de">Ich hoffe, bald fertig zu sein.</span></small></div></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────── ЧОГО НЕМАЄ В КУРСІ ───────────────── -->
+  <section class="day gap-section" id="b2">
+    <div class="dh"><span class="num">ПІСЛЯ 10 ДНІВ</span><h2>Чого в конспектах немає — а на B2 потрібно</h2></div>
+    <p class="topics">Десять днів дають базу від A1 до B2. Ці теми підручник розбирає окремо, і саме вони найчастіше трапляються в Sprachbausteine.</p>
+    <div class="gap-grid">
+      <a href="indirekte-rede.html"><b>Indirekte Rede · Konjunktiv 1</b><span>er sei, er habe, er komme — мова новин, звітів і переказу чужих слів.</span><em>Kap. 59–61</em></a>
+      <a href="umformung.html"><b>Umformung · номіналізація</b><span>Одна думка трьома способами: wegen des Streiks ↔ weil … ↔ deshalb. Основа Sprachbausteine.</span><em>Kap. 82–86</em></a>
+      <a href="besondere-woerter.html"><b>Funktionsverbgefüge</b><span>eine Entscheidung treffen, in Kraft treten, zur Verfügung stellen — мова документів.</span><em>Kap. 78–79</em></a>
+      <a href="besondere-woerter.html#es"><b>es: коли потрібне, коли ні</b><span>Es wurde diskutiert → Gestern wurde diskutiert. Дрібниця, яку щоразу перевіряють.</span><em>Kap. 77</em></a>
+      <a href="besondere-woerter.html#partikeln"><b>Модальні частки</b><span>doch, ja, mal, denn, eben, wohl — те, що робить мову живою, а не підручниковою.</span><em>Kap. 81</em></a>
+      <a href="modalverben.html#vermutung"><b>Друге значення модальних</b><span>Sie muss krank sein · Er will nichts gewusst haben — припущення й чутки.</span><em>Kap. 42–43</em></a>
+      <a href="konnektoren.html#negation"><b>Negationswörter та irgend…</b><span>nie, nirgends, keineswegs, irgendjemand — і чому «niemand hat nichts» неправильно.</span><em>Kap. 74–75</em></a>
+      <a href="adjektive.html#komparation"><b>Komparation і Partizipien</b><span>einer der schönsten Tage, je … desto, die steigenden Kosten, die zu klärenden Fragen.</span><em>Kap. 57–58</em></a>
+      <a href="passiv.html#ersatz"><b>Заміни Пасиву</b><span>lässt sich lösen, ist einzureichen, verschiebbar — улюблене завдання на переписування.</span><em>Kap. 16–17</em></a>
+      <a href="wortstellung.html#nicht"><b>Позиція nicht і фокус-частки</b><span>Куди ставити nicht, auch, nur — і як від цього змінюється зміст.</span><em>Kap. 6–7</em></a>
+    </div>
+  </section>
+
+  <div class="summary" style="margin-top:36px">
+    <h2>Порядок, у якому це працює найкраще</h2>
+    <div class="rows">
+      <div class="r"><span><b>1.</b> День за днем 1–10: теорія тут → швидка перевірка → тренажер за посиланням.</span></div>
+      <div class="r"><span><b>2.</b> Після кожного дня — відповідні Kapitel у підручнику. Теорію вже знаєте, залишаються лише завдання.</span></div>
+      <div class="r"><span><b>3.</b> Коли всі 10 днів відмічені — переходьте до блоку <a href="#b2" style="color:var(--accent)">«чого немає в конспектах»</a>: це рівно те, що відрізняє базу від іспиту B2.</span></div>
+      <div class="r"><span><b>4.</b> Щодня 5 хвилин — <a href="verben-praepositionen.html#karten" style="color:var(--accent)">картки керувань</a>. Вони не вчаться логікою, лише повторенням.</span></div>
+    </div>
+    <div class="actions"><button class="btn ghost" id="reset">Зняти всі галочки</button></div>
+  </div>
+
+  <footer>Теорія переказана стисло своїми словами за конспектами курсу «Повна граматична база» · Deutsch Progress ·
+  посилання ведуть на тренажери в цій же папці · галочки зберігаються лише у цьому браузері</footer>
+</div>
+
+<script>
+const KEY = 'ga:kurs10:done';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+let state = load();
+
+// Sprungleiste aus den Tagen aufbauen
+const nav = document.getElementById('daynav');
+document.querySelectorAll('section.day[id^="d"]').forEach(sec => {
+  const n = sec.id.slice(1);
+  const a = document.createElement('a');
+  a.href = '#' + sec.id;
+  a.textContent = 'День ' + n;
+  a.dataset.day = n;
+  nav.appendChild(a);
+});
+const b2 = document.createElement('a');
+b2.href = '#b2'; b2.textContent = '+ теми B2'; nav.appendChild(b2);
+
+function paint() {
+  document.querySelectorAll('.dh input[data-day]').forEach(cb => {
+    cb.checked = !!state[cb.dataset.day];
+  });
+  document.querySelectorAll('.daynav a[data-day]').forEach(a => {
+    a.classList.toggle('ok', !!state[a.dataset.day]);
+  });
+}
+document.querySelectorAll('.dh input[data-day]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    state[cb.dataset.day] = cb.checked;
+    save(state); paint();
+  });
+});
+document.getElementById('reset').onclick = () => { state = {}; save(state); paint(); };
+
+// „показати“ bei den Kontrollfragen
+document.querySelectorAll('.q button').forEach(b => {
+  b.onclick = () => b.closest('.q').classList.add('open');
+});
+
+paint();
+</script>
+</body>
+</html>
