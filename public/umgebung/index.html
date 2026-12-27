@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мій німецький день · Deutsch jeden Tag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="umgebung.css">
+</head>
+<body data-page="index">
+<div class="wrap">
+  <a class="back" href="../topic.html">← Deutsch B2 Beruf</a>
+  <div class="eyebrow">Deutsch jeden Tag · B1–B2</div>
+  <h1>Мій німецький день</h1>
+  <p class="lead">Щоденне німецьке середовище, складене зі звичайних справ: новини до кави, подкаст у дорозі, відео ввечері. Оберіть, скільки маєте часу, і відмічайте зроблене.</p>
+  <nav class="nav" id="nav" aria-label="Сторінки розділу"></nav>
+  <section id="heute" style="margin-top:22px">
+    <div class="panel">
+      <div class="bar">
+        <h2 id="dayTitle">Сьогодні</h2>
+        <div class="chips" id="mins" role="group" aria-label="Скільки часу є"></div>
+      </div>
+      <div class="days" id="days" role="group" aria-label="День тижня"></div>
+      <div class="slots" id="slots"></div>
+      <div class="sum"><span id="sum"></span><span class="dots" id="dots" role="img"></span><span class="note" id="streak" style="margin:0"></span></div>
+    </div>
+  </section>
+
+  <section id="pins">
+    <div class="sh"><h2>Мої джерела</h2><p>Те, що ви позначили зірочкою на інших сторінках</p></div>
+    <div class="pins" id="pinList"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Усі сторінки розділу</h2></div>
+    <div class="grid" id="pages"></div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="panel">
+        <h2>Налаштувати один раз</h2>
+        <p class="note">Після цього німецька з’являтиметься сама, без сили волі.</p>
+        <ul class="checks" id="setup"></ul>
+      </div>
+      <div class="panel" id="phrases">
+        <h2>Фрази тижня</h2>
+        <p class="note">Почули живу фразу у відео чи подкасті? Запишіть. У суботу скопіюйте список і вставте його в імпорт <a href="/vocab">/vocab</a>: формат уже правильний.</p>
+        <form class="form" id="phForm" style="margin-top:12px">
+          <input class="field" id="phDe" placeholder="Німецькою" aria-label="Фраза німецькою" lang="de" required>
+          <input class="field" id="phTr" placeholder="Переклад" aria-label="Переклад">
+          <button class="btn main">Додати</button>
+        </form>
+        <ul class="phr" id="phList"></ul>
+        <div class="row"><button class="btn" id="phCopy">Скопіювати для /vocab</button><button class="btn" id="phClear">Очистити список</button><span class="note" id="phMsg" role="status" style="margin:0"></span></div>
+      </div>
+    </div>
+  </section>
+  <footer>Основа добірки: описи з матеріалів Stellas Deutsch, відібрано лише B1–B2, тексти написано наново, частину джерел додано. Відео й подкасти перевірено 27.12.2026. Позначки й фрази зберігаються лише в цьому браузері.</footer>
+</div>
+<script src="data.js"></script>
+<script src="umgebung.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Говорити й писати · Deutsch jeden Tag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="umgebung.css">
+</head>
+<body data-page="sprechen-schreiben">
+<div class="wrap">
+  <a class="back" href="index.html">← Мій німецький день</a>
+  <div class="eyebrow">Deutsch jeden Tag · B1–B2</div>
+  <h1>Говорити й писати щодня</h1>
+  <p class="lead">Слухання саме в мовлення не переходить. Тут дві короткі вправи: сперечатися вголос чотири хвилини та писати десять.</p>
+  <nav class="nav" id="nav" aria-label="Сторінки розділу"></nav>
+  <section id="sprechen" style="--c:var(--c-sprechen)">
+    <div class="sh"><h2>Чотири хвилини вголос</h2><p>Дві хвилини за, дві проти. Обидві сторони захищаєте ви</p></div>
+    <div class="panel">
+      <div class="chips" id="spLv" role="group" aria-label="Рівень теми"></div>
+      <p class="topicq" id="spQ" lang="de"></p>
+      <div class="row"><button class="btn main" id="spGo">Почати</button><button class="btn" id="spNext">Інша тема</button><span class="clock" id="spClock">2:00</span><span id="spPhase" role="status"></span></div>
+    </div>
+    <div class="panel" style="margin-top:12px"><h3 style="margin:0 0 6px">Каркас аргументу</h3><div class="scroll"><table class="t" id="frame"></table></div>
+    <p class="note">Робочі теми для Forumsbeitrag лежать окремо: <a href="../Themenkarten_B2_1.html">Themenkarten B2 Beruf</a>. Вправи в парі: <a href="../Smalltalk_zu_zweit.html">Smalltalk</a>, <a href="../Teil3_zu_zweit.html">Teil 3</a>.</p></div>
+  </section>
+  <section id="schreiben" style="--c:var(--c-schreiben)">
+    <div class="sh"><h2>Десять хвилин письма</h2><p>Пишіть без зупинок. Немає слова, ставте ___ і йдіть далі</p></div>
+    <div class="panel">
+      <div class="chips" id="wrLv" role="group" aria-label="Рівень завдання"></div>
+      <p class="topicq" id="wrQ" lang="de"></p>
+      <div class="row"><button class="btn main" id="wrGo">Запустити таймер</button><button class="btn" id="wrNext">Інше завдання</button><span class="clock" id="wrClock">10:00</span></div>
+      <textarea class="field" id="wrText" lang="de" spellcheck="false" aria-label="Ваш текст" placeholder="Hier schreiben …"></textarea>
+      <div class="row"><span id="wrCount"></span><button class="btn" id="wrCopy">Скопіювати текст</button><span class="note" id="wrMsg" role="status" style="margin:0"></span></div>
+    </div>
+    <div class="panel" style="margin-top:12px"><h3 style="margin:0">Перевірка наступного дня</h3><ul class="checks" id="wrChecks"></ul></div>
+  </section>
+  <footer>Основа добірки: описи з матеріалів Stellas Deutsch, відібрано лише B1–B2, тексти написано наново, частину джерел додано. Відео й подкасти перевірено 27.12.2026. Позначки й фрази зберігаються лише в цьому браузері.</footer>
+</div>
+<script src="data.js"></script>
+<script src="umgebung.js"></script>
+</body>
+</html>
