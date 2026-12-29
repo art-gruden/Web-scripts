@@ -34,6 +34,8 @@ export default function Home() {
   // Device identity (browser fingerprint) — one progress profile per device
   const [userId, setUserId] = useState<string>("");
   const [deviceLabel, setDeviceLabel] = useState<string>("");
+  // Після входу прогрес ведеться на акаунт, а не на відбиток браузера
+  const [isAccount, setIsAccount] = useState(false);
   const [showDevices, setShowDevices] = useState(false);
   const [devices, setDevices] = useState<DeviceUser[]>([]);
   const [legacy, setLegacy] = useState<{ userId: string; knownCount: number } | null>(null);
@@ -81,8 +83,13 @@ export default function Home() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const identity = await resolveDeviceIdentity();
+      const [device, account] = await Promise.all([
+        resolveDeviceIdentity(),
+        fetch("/api/auth/me").then((r) => r.json()).then((d) => d.user).catch(() => null),
+      ]);
       if (cancelled) return;
+      const identity = account ? { id: account.id as string, label: account.name as string } : device;
+      setIsAccount(!!account);
       setUserId(identity.id);
       setDeviceLabel(identity.label);
       try {
@@ -230,7 +237,7 @@ export default function Home() {
   const myKnownOnServer = devices.find((d) => d.userId === userId)?.knownCount ?? 0;
   const showAdoptHint =
     !!legacy && legacy.knownCount > 0 && myKnownOnServer === 0 &&
-    userId !== legacy.userId && !legacyAdoptOffered();
+    !isAccount && userId !== legacy.userId && !legacyAdoptOffered();
 
   async function adoptLegacy() {
     if (!legacy) return;
@@ -251,7 +258,7 @@ export default function Home() {
   }
 
   async function resetMyProgress() {
-    if (!confirm("Сбросить прогресс этого устройства? Слова останутся, отметки «выучено» исчезнут.")) return;
+    if (!confirm("Сбросить ваш прогресс? Слова останутся, отметки «выучено» исчезнут.")) return;
     setDevBusy(true);
     try {
       await fetch("/api/users", {
@@ -660,7 +667,7 @@ export default function Home() {
           {/* Device / profile chip — progress is stored per browser fingerprint */}
           <button
             onClick={() => setShowDevices((v) => !v)}
-            title="Профиль этого устройства"
+            title={isAccount ? "Ваш аккаунт" : "Профиль этого устройства"}
             style={{
               display: "flex",
               alignItems: "center",
@@ -680,9 +687,11 @@ export default function Home() {
             <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {deviceLabel || "Устройство"}
             </span>
-            <span style={{ fontFamily: "var(--mono)", color: "var(--text3)", fontSize: ".68rem" }}>
-              {userId ? shortId(userId) : "…"}
-            </span>
+            {!isAccount && (
+              <span style={{ fontFamily: "var(--mono)", color: "var(--text3)", fontSize: ".68rem" }}>
+                {userId ? shortId(userId) : "…"}
+              </span>
+            )}
           </button>
         </div>
 
@@ -754,6 +763,7 @@ export default function Home() {
           <DevicePanel
             userId={userId}
             deviceLabel={deviceLabel}
+            isAccount={isAccount}
             devices={devices}
             busy={devBusy}
             legacy={legacy}
@@ -1939,11 +1949,12 @@ function shortId(id: string): string {
 
 // ─── Device / profile panel ─────────────────────────────────────────────
 function DevicePanel({
-  userId, deviceLabel, devices, busy, legacy, onAdopt,
+  userId, deviceLabel, isAccount, devices, busy, legacy, onAdopt,
   onClose, onSaveName, onReset, onSwitch, onRefresh,
 }: {
   userId: string;
   deviceLabel: string;
+  isAccount: boolean;
   devices: DeviceUser[];
   busy: boolean;
   legacy: { userId: string; knownCount: number } | null;
@@ -1993,7 +2004,10 @@ function DevicePanel({
       </div>
 
       <p style={{ fontSize: ".78rem", color: "var(--text3)", marginBottom: 14, lineHeight: 1.5 }}>
-        Словарь общий для всех, а отметки «выучено» — у каждого свои. Устройство узнаётся по отпечатку браузера, без регистрации.
+        Словарь общий для всех, а отметки «выучено» — у каждого свои. {" "}
+        {isAccount
+          ? "Вы вошли в аккаунт: прогресс один на всех ваших устройствах."
+          : <>Устройство узнаётся по отпечатку браузера. <a href="/login?mode=register&next=/vocab" style={{ color: "var(--accent)" }}>Создайте аккаунт</a>, чтобы прогресс был общим на всех ваших устройствах.</>}
       </p>
 
       {/* This device */}
@@ -2014,7 +2028,7 @@ function DevicePanel({
           </span>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
+        {!isAccount && <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
           <code style={{
             flex: 1,
             fontFamily: "var(--mono)",
@@ -2029,10 +2043,10 @@ function DevicePanel({
           <button onClick={copyId} style={{ ...btnGhost, padding: "5px 9px" }} title="Скопировать ID">
             {copied ? <Check size={13} color="var(--green)" /> : <Copy size={13} />}
           </button>
-        </div>
+        </div>}
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <input
+          {!isAccount && <><input
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Имя (напр. «Дима — MacBook»)"
@@ -2052,7 +2066,7 @@ function DevicePanel({
           <button onClick={() => onSaveName(name)} disabled={busy} style={btnPrimary}>
             <Save size={12} style={{ marginRight: 5, verticalAlign: "-2px" }} />
             Сохранить
-          </button>
+          </button></>}
           <button onClick={onReset} disabled={busy} style={{ ...btnGhost, color: "var(--red)", borderColor: "var(--red)" }}>
             Сбросить прогресс
           </button>
@@ -2112,7 +2126,7 @@ function DevicePanel({
       )}
 
       {/* Manual profile switch */}
-      <details>
+      {!isAccount && <details>
         <summary style={{ cursor: "pointer", fontSize: ".76rem", color: "var(--text3)" }}>
           Продолжить под другим ID (объединить браузеры)
         </summary>
@@ -2144,7 +2158,7 @@ function DevicePanel({
         <p style={{ fontSize: ".72rem", color: "var(--text3)", marginTop: 8, lineHeight: 1.5 }}>
           Введите ID с другого своего устройства, чтобы тренироваться с тем же прогрессом. Страница перезагрузится.
         </p>
-      </details>
+      </details>}
     </div>
   );
 }

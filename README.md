@@ -140,3 +140,18 @@ if (existing === null || score > existing) {
   await redis.zadd(KEY, { score, member });
 }
 ```
+
+---
+
+## Акаунти: реєстрація, вхід, прогрес
+
+`/` — індекс, `/login` — вхід і реєстрація, `/topic.html` — завдання (лише після входу, див. `middleware.ts`).
+Акаунти, сесії та прогрес лежать у тій самій базі Upstash, що й `/vocab` (`VOCAB_KV_REST_API_URL`, `VOCAB_KV_REST_API_TOKEN`).
+
+Вхід через Google вмикається, коли у Vercel задано обидві змінні (без них кнопка схована):
+
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+
+Authorized redirect URI в Google Cloud: `https://german-mauve.vercel.app/api/auth/google/callback`
+(для локальної розробки ще `http://localhost:3000/api/auth/google/callback`).

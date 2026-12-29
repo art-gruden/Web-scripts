@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis, KEYS, isValidUserId, LEGACY_USER_ID } from "@/lib/redis";
+import { mayUseProfile, forbidden } from "@/lib/auth";
 import { Word, CardBrief } from "@/lib/types";
 import { Card, CardKind, newCard, cardRetrievability, LEECH_THRESHOLD } from "@/lib/fsrs";
 import { randomUUID } from "crypto";
@@ -13,6 +14,7 @@ export async function GET(req: NextRequest) {
   const topic = searchParams.get("topic") || "";
   const userIdParam = searchParams.get("userId") || "";
   const userId = isValidUserId(userIdParam) ? userIdParam : "";
+  if (!(await mayUseProfile(req, userId))) return forbidden();
 
   // Get all word IDs sorted by creation time (newest first)
   const wordIds = await redis.zrange(KEYS.wordsList, 0, -1, { rev: true }) as string[];

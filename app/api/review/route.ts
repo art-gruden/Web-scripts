@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis, KEYS, isValidUserId, MATURE_DAYS } from "@/lib/redis";
+import { mayUseProfile, forbidden } from "@/lib/auth";
 import { DayStats, DueSummary } from "@/lib/types";
 import {
   Card, CardKind, Grade, newCard, review, isDue,
@@ -74,6 +75,7 @@ export async function POST(req: NextRequest) {
   if (!isValidUserId(userId)) {
     return NextResponse.json({ error: "valid userId required" }, { status: 400 });
   }
+  if (!(await mayUseProfile(req, userId))) return forbidden();
   if (!wordId || typeof wordId !== "string") {
     return NextResponse.json({ error: "wordId required" }, { status: 400 });
   }
@@ -140,6 +142,7 @@ export async function GET(req: NextRequest) {
   if (!isValidUserId(userId)) {
     return NextResponse.json({ error: "valid userId required" }, { status: 400 });
   }
+  if (!(await mayUseProfile(req, userId))) return forbidden();
 
   const now = Date.now();
   const [rawCards, rawDays] = await Promise.all([

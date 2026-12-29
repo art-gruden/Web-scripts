@@ -6,24 +6,22 @@ import { Redis } from "@upstash/redis";
  * KV_* variables of a different database. Resolve the names explicitly,
  * newest naming first, and fall back to the standard ones for local use.
  */
-function pickEnv(...names: string[]): string | undefined {
-  for (const name of names) {
-    const value = process.env[name];
-    if (value && value.trim()) return value.trim();
-  }
-  return undefined;
+function firstSet(...values: (string | undefined)[]): string | undefined {
+  return values.map((v) => v?.trim()).find(Boolean);
 }
 
 function createClient(): Redis {
-  const url = pickEnv(
-    "VOCAB_KV_REST_API_URL",
-    "UPSTASH_REDIS_REST_URL",
-    "KV_REST_API_URL",
+  // Written out in full, not process.env[name]: this module also runs in
+  // middleware (edge runtime), where only static references are guaranteed.
+  const url = firstSet(
+    process.env.VOCAB_KV_REST_API_URL,
+    process.env.UPSTASH_REDIS_REST_URL,
+    process.env.KV_REST_API_URL,
   );
-  const token = pickEnv(
-    "VOCAB_KV_REST_API_TOKEN",
-    "UPSTASH_REDIS_REST_TOKEN",
-    "KV_REST_API_TOKEN",
+  const token = firstSet(
+    process.env.VOCAB_KV_REST_API_TOKEN,
+    process.env.UPSTASH_REDIS_REST_TOKEN,
+    process.env.KV_REST_API_TOKEN,
   );
 
   if (!url || !token) {
@@ -63,6 +61,16 @@ export const KEYS = {
   userCards: (userId: string) => `user:${userId}:cards`,     // Hash: wordId -> JSON Card
   // Учёт времени и объёма по дням, ключ — YYYY-MM-DD
   userDaily: (userId: string) => `user:${userId}:daily`,     // Hash: день -> JSON DayStats
+
+  // Акаунти (реєстрація поштою або через Google)
+  account: (id: string) => `account:${id}`,                  // Hash: email, name, passHash?, googleSub?, createdAt
+  accountByEmail: (email: string) => `account:email:${email}`, // String: accountId
+  accountByGoogle: (sub: string) => `account:google:${sub}`,   // String: accountId
+  session: (tokenHash: string) => `session:${tokenHash}`,      // String з TTL: accountId
+  userSessions: (userId: string) => `user:${userId}:sessions`, // Set: tokenHash
+  // Матеріали з topic.html; поля "n:<файл>" відкриттів, "l:<файл>" востаннє, "d:<файл>" готово
+  userMaterials: (userId: string) => `user:${userId}:materials`,
+  rate: (name: string) => `rate:${name}`,
 };
 
 /** Интервал, с которого слово считается выученным (как «зрелая» карточка). */

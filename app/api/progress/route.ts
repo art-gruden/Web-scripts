@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis, KEYS, isValidUserId } from "@/lib/redis";
+import { mayUseProfile, forbidden } from "@/lib/auth";
 
 // POST /api/progress
 // Body: { userId, wordId, action: "know" | "unsee" | "seen" }
@@ -10,6 +11,7 @@ export async function POST(req: NextRequest) {
   if (!isValidUserId(userId)) {
     return NextResponse.json({ error: "valid userId required" }, { status: 400 });
   }
+  if (!(await mayUseProfile(req, userId))) return forbidden();
   if (!wordId || !action) {
     return NextResponse.json({ error: "wordId and action required" }, { status: 400 });
   }
@@ -42,6 +44,7 @@ export async function GET(req: NextRequest) {
   if (!isValidUserId(userId)) {
     return NextResponse.json({ error: "valid userId required" }, { status: 400 });
   }
+  if (!(await mayUseProfile(req, userId))) return forbidden();
 
   const [known, progress] = await Promise.all([
     redis.smembers(KEYS.userKnown(userId)),

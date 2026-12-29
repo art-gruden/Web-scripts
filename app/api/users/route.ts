@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis, KEYS, isValidUserId, parseUserRecord, LEGACY_USER_ID, UserRecord } from "@/lib/redis";
+import { mayUseProfile, forbidden, isAccountId, getSessionUserId } from "@/lib/auth";
 import { DeviceUser } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -10,9 +11,11 @@ export const dynamic = "force-dynamic";
  * learned-word counts, plus whether progress from the old shared profile
  * is still lying around and could be taken over.
  */
-export async function GET() {
+export async function GET(req: NextRequest) {
   const raw = ((await redis.hgetall(KEYS.users)) || {}) as Record<string, unknown>;
-  const ids = Object.keys(raw);
+  // Акаунти інших людей (ім'я, id) не показуємо — лише пристрої та власний акаунт
+  const me = await getSessionUserId(req);
+  const ids = Object.keys(raw).filter((id) => !isAccountId(id) || id === me);
 
   const users: DeviceUser[] = [];
   if (ids.length) {
@@ -60,6 +63,7 @@ export async function POST(req: NextRequest) {
   if (!isValidUserId(userId)) {
     return NextResponse.json({ error: "valid userId required" }, { status: 400 });
   }
+  if (!(await mayUseProfile(req, userId))) return forbidden();
 
   if (action === "reset") {
     await redis.pipeline()
@@ -72,6 +76,7 @@ export async function POST(req: NextRequest) {
 
   if (action === "adopt") {
     const source = isValidUserId(from) ? from : LEGACY_USER_ID;
+    if (!(await mayUseProfile(req, source))) return forbidden();
     if (source === userId) {
       return NextResponse.json({ error: "cannot adopt from itself" }, { status: 400 });
     }
