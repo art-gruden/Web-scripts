@@ -148,6 +148,12 @@ if (existing === null || score > existing) {
 `/` — індекс, `/login` — вхід і реєстрація, `/topic.html` — завдання (лише після входу, див. `middleware.ts`).
 Акаунти, сесії та прогрес лежать у тій самій базі Upstash, що й `/vocab` (`VOCAB_KV_REST_API_URL`, `VOCAB_KV_REST_API_TOKEN`).
 
+`/admin` — користувачі та їхня активність. Сторінки немає в жодному меню; дані бачить лише адміністратор
+(`ADMIN_EMAIL` у `lib/admin.ts`), він же єдиний редагує словник. Перший вхід — за посиланням `/admin#setup=<ключ>`.
+
+`public/menu.js` — меню й облік відкриттів і часу. Нову сторінку додайте в дані `public/topic.html`
+і вставте в неї перед `</body>`: `<script src="/menu.js" defer></script>`.
+
 Вхід через Google вмикається, коли у Vercel задано обидві змінні (без них кнопка схована):
 
 - `GOOGLE_CLIENT_ID`

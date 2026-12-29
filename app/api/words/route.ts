@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis, KEYS, isValidUserId, LEGACY_USER_ID } from "@/lib/redis";
 import { mayUseProfile, forbidden } from "@/lib/auth";
+import { denyUnlessAdmin } from "@/lib/admin";
 import { Word, CardBrief } from "@/lib/types";
 import { Card, CardKind, newCard, cardRetrievability, LEECH_THRESHOLD } from "@/lib/fsrs";
 import { randomUUID } from "crypto";
@@ -85,8 +86,11 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ words: withProgress, topics });
 }
 
-// POST /api/words - add single word
+// POST /api/words - add single word (admin only)
 export async function POST(req: NextRequest) {
+  const denied = await denyUnlessAdmin(req);
+  if (denied) return denied;
+
   const body = await req.json();
   const { de, ru, synonyms, explanation, topic } = body;
 
@@ -123,6 +127,9 @@ export async function POST(req: NextRequest) {
 // counters would stay wrong. progress=1 clears those sets as well; the device
 // profiles themselves (ids and names) are kept.
 export async function DELETE(req: NextRequest) {
+  const denied = await denyUnlessAdmin(req);
+  if (denied) return denied;
+
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
   const all = searchParams.get("all");

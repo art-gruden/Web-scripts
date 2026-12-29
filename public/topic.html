@@ -157,6 +157,8 @@ const store = { get(k,d){try{const v=localStorage.getItem('dbh:'+k);return v?JSO
 // Прогрес акаунта: {файл: {opens, last, done}}; null, доки сервер не відповів
 let P = null;
 const track = (file, action) => fetch('/api/materials', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({file, action}), keepalive:true});
+// Позначка в sessionStorage каже menu.js на новій сторінці, що відкриття вже записано
+const logOpen = (e, file) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; try { sessionStorage.setItem('dbh:logged', file); } catch(err) { return; } track(file, 'open').catch(() => {}); };
 const toLogin = () => location.replace('/login?next=/topic.html');
 const byFile = {}; D.sections.forEach(s => s.items.forEach(i => byFile[i.f] = i));
 
@@ -178,9 +180,7 @@ function render(){
       const a = document.createElement('a');
       a.className = 'card'; a.href = i.f;
       a.innerHTML = `<div class="top"><span class="kind">${esc(i.k)}</span><span class="date" title="Оновлено">${esc(i.u)}</span></div><h3>${hl(i.t,q)}</h3><p>${hl(i.d,q)}</p><span class="file">${esc(i.f)}</span>`;
-      a.addEventListener('click', () => { const r = store.get('recent', []).filter(x => x!==i.f); r.unshift(i.f); store.set('recent', r.slice(0,5)); track(i.f, 'open').catch(() => {}); });
-      // середня кнопка миші відкриває в новій вкладці без події click
-      a.addEventListener('auxclick', e => { if (e.button===1) track(i.f, 'open').catch(() => {}); });
+      a.addEventListener('click', e => { const r = store.get('recent', []).filter(x => x!==i.f); r.unshift(i.f); store.set('recent', r.slice(0,5)); logOpen(e, i.f); });
       const cell = document.createElement('div'); cell.className = 'cell'; cell.appendChild(a);
       if (P) addState(cell, i);
       g.appendChild(cell);
@@ -248,7 +248,7 @@ function renderRecent(){
   const box = document.getElementById('recent');
   if (!r.length) return;
   box.hidden = false;
-  r.forEach(f => { const a = document.createElement('a'); a.href = f; a.textContent = byFile[f].t; box.appendChild(a); });
+  r.forEach(f => { const a = document.createElement('a'); a.href = f; a.textContent = byFile[f].t; a.addEventListener('click', e => logOpen(e, f)); box.appendChild(a); });
 }
 
 function renderAudio(){
@@ -270,5 +270,6 @@ render(); renderAudio(); loadAccount();
 // «Назад» у браузері повертає сторінку з кешу: оновлюємо лічильники
 window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 </script>
+<script src="/menu.js" defer></script>
 </body>
 </html>

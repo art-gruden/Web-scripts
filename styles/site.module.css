@@ -81,3 +81,21 @@
   .toc span { grid-column: 1; grid-row: 2; }
   .actions a, .vocab a { flex: 1 1 100%; }
 }
+
+.admin h1 { font-family: var(--f-text); font-weight: 600; font-size: 1.9rem; margin: 0; }
+.totals { margin: 10px 0 28px; color: var(--muted); }
+.scroll { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; }
+.table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.table th { text-align: left; font-weight: 500; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.table th, .table td { padding: 11px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.table tbody:last-child tr:last-child td { border-bottom: 0; }
+.table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table .date { white-space: nowrap; }
+.who { font: inherit; text-align: left; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.who b { font-weight: 600; display: block; }
+.who:hover b { color: var(--accent); }
+.who span { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.pages { background: var(--paper); }
+.pages table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.pages th, .pages td { padding: 6px 10px; }
+.pages tr:last-child td { border-bottom: 0; }

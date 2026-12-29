@@ -9,6 +9,7 @@
 import fs from 'fs';
 import path from 'path';
 import { useEffect, useState } from 'react';
+import { readSections } from '../lib/materials';
 import SiteShell from '../components/SiteShell';
 import s from '../styles/site.module.css';
 
@@ -116,9 +117,7 @@ export async function getStaticProps() {
   const publicDir = path.join(process.cwd(), 'public');
   const files = fs.readdirSync(publicDir).filter((file) => /\.(html|jsx)$/i.test(file));
 
-  const html = fs.readFileSync(path.join(publicDir, 'topic.html'), 'utf8');
-  const json = html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);
-  const sections = JSON.parse(json[1]).sections.map(({ id, title, sub, items }) => ({
+  const sections = readSections().map(({ id, title, sub, items }) => ({
     id, title, sub, count: items.length,
   }));
 

@@ -36,6 +36,8 @@ export default function Home() {
   const [deviceLabel, setDeviceLabel] = useState<string>("");
   // Після входу прогрес ведеться на акаунт, а не на відбиток браузера
   const [isAccount, setIsAccount] = useState(false);
+  // Добавлять, импортировать и удалять слова может только администратор (проверяет и сервер)
+  const [canEdit, setCanEdit] = useState(false);
   const [showDevices, setShowDevices] = useState(false);
   const [devices, setDevices] = useState<DeviceUser[]>([]);
   const [legacy, setLegacy] = useState<{ userId: string; knownCount: number } | null>(null);
@@ -90,6 +92,7 @@ export default function Home() {
       if (cancelled) return;
       const identity = account ? { id: account.id as string, label: account.name as string } : device;
       setIsAccount(!!account);
+      setCanEdit(!!account?.admin);
       setUserId(identity.id);
       setDeviceLabel(identity.label);
       try {
@@ -700,8 +703,7 @@ export default function Home() {
           {([
             ["flashcards", Brain, "Карточки"],
             ["list", List, "Все слова"],
-            ["add", Plus, "Добавить"],
-            ["import", Upload, "Импорт"],
+            ...(canEdit ? [["add", Plus, "Добавить"], ["import", Upload, "Импорт"]] : []),
           ] as [Tab, React.ComponentType<{ size: number }>, string][]).map(([id, Icon, label]) => (
             <button
               key={id}
@@ -828,7 +830,7 @@ export default function Home() {
                 words={filteredWords}
                 search={search}
                 onSearch={setSearch}
-                onDelete={handleDelete}
+                onDelete={canEdit ? handleDelete : undefined}
                 onToggleKnown={async (w) => {
                   await markProgress(w.id, w.known ? "unsee" : "know");
                 }}
@@ -1350,7 +1352,7 @@ function FlashcardView({
         <div style={{ textAlign: "center", padding: 60, color: "var(--text3)" }}>
           <Brain size={48} style={{ opacity: .3, marginBottom: 16 }} />
           <p>Нет слов для изучения</p>
-          <p style={{ fontSize: ".82rem", marginTop: 8 }}>Добавьте слова или переключите фильтр</p>
+          <p style={{ fontSize: ".82rem", marginTop: 8 }}>Переключите фильтр или тему</p>
         </div>
       )}
     </div>
@@ -1364,7 +1366,7 @@ function ListView({
   words: WordWithProgress[];
   search: string;
   onSearch: (s: string) => void;
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
   onToggleKnown: (w: WordWithProgress) => void;
 }) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -1453,7 +1455,7 @@ function ListView({
                   {w.known ? <Check size={13} /> : <EyeOff size={13} />}
                 </button>
 
-                <button
+                {onDelete && <button
                   onClick={(e) => { e.stopPropagation(); onDelete(w.id); }}
                   style={{
                     width: 28, height: 28,
@@ -1467,7 +1469,7 @@ function ListView({
                   }}
                 >
                   <Trash2 size={13} />
-                </button>
+                </button>}
               </div>
 
               {/* Expanded details */}

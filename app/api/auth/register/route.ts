@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { clientIp, rateLimited, startSession } from "@/lib/auth";
+import { ADMIN_EMAIL } from "@/lib/admin";
 import { createAccount, findByEmail, hashPassword, normalizeEmail, PASSWORD_MAX, PASSWORD_MIN } from "@/lib/accounts";
 
 // POST /api/auth/register  { email, password, name?, deviceId? }
@@ -11,6 +12,9 @@ export async function POST(req: NextRequest) {
 
     if (!email) {
       return NextResponse.json({ error: "Перевірте адресу пошти.", field: "email" }, { status: 400 });
+    }
+    if (email === ADMIN_EMAIL) {
+      return NextResponse.json({ error: "Для цієї пошти пароль задається за окремим посиланням адміністратора.", field: "email" }, { status: 403 });
     }
     if (typeof password !== "string" || password.length < PASSWORD_MIN || password.length > PASSWORD_MAX) {
       return NextResponse.json({ error: `Пароль має містити щонайменше ${PASSWORD_MIN} символів.`, field: "password" }, { status: 400 });

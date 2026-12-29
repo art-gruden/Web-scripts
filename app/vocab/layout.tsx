@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./vocab.css";
 
 export const metadata: Metadata = {
@@ -11,5 +12,10 @@ export default function VocabLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <Script src="/menu.js" strategy="afterInteractive" />
+    </>
+  );
 }

@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis, KEYS } from "@/lib/redis";
+import { denyUnlessAdmin } from "@/lib/admin";
 import { Word, ImportResult } from "@/lib/types";
 import { randomUUID } from "crypto";
 
-// POST /api/import
+// POST /api/import (лише адміністратор)
 // Body: { text: string }
 // Format per line: немецкое слово/перевод/синонимы/объяснение/тема
 export async function POST(req: NextRequest) {
+  const denied = await denyUnlessAdmin(req);
+  if (denied) return denied;
+
   const { text } = await req.json();
 
   if (!text) {

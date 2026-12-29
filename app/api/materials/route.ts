@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { redis, KEYS } from "@/lib/redis";
 import { getSessionUserId } from "@/lib/auth";
+import { parseMaterials } from "@/lib/activity";
 
 export const dynamic = "force-dynamic";
 
-const FILE_RE = /^[A-Za-z0-9][A-Za-z0-9_\-/.]{0,118}\.html$/;
-const MAX_FIELDS = 1500; // ~500 матеріалів на акаунт
-
-type Item = { opens: number; last: number; done: number };
+// Файли з public і сторінки самого застосунку
+const PAGE_RE = /^(?:vocab|forum|[A-Za-z0-9][A-Za-z0-9_\-/.]{0,118}\.html)$/;
+const MAX_FIELDS = 2000; // ~500 сторінок на акаунт
+const MAX_SECONDS = 120; // menu.js надсилає час щохвилини
 
 // GET /api/materials -> прогрес акаунта по матеріалах topic.html і підсумок словника
 export async function GET(req: NextRequest) {
@@ -18,26 +19,21 @@ export async function GET(req: NextRequest) {
     .hgetall(KEYS.userMaterials(userId))
     .scard(KEYS.userKnown(userId))
     .hlen(KEYS.userProgress(userId))
-    .exec() as [Record<string, unknown> | null, number, number];
+    .exec() as [unknown, number, number];
 
-  const items: Record<string, Item> = {};
-  for (const [field, value] of Object.entries(raw || {})) {
-    const file = field.slice(2);
-    const item = (items[file] ||= { opens: 0, last: 0, done: 0 });
-    if (field[0] === "n") item.opens = Number(value) || 0;
-    if (field[0] === "l") item.last = Number(value) || 0;
-    if (field[0] === "d") item.done = Number(value) || 0;
-  }
-  return NextResponse.json({ items, vocab: { known, seen } }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json(
+    { items: parseMaterials(raw), vocab: { known, seen } },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
-// POST /api/materials  { file, action: "open" | "done" | "undone" }
+// POST /api/materials  { file, action: "open" | "done" | "undone" | "time", seconds? }
 export async function POST(req: NextRequest) {
   const userId = await getSessionUserId(req);
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
-  const { file, action } = await req.json().catch(() => ({}));
-  if (typeof file !== "string" || !FILE_RE.test(file) || !["open", "done", "undone"].includes(action)) {
+  const { file, action, seconds } = await req.json().catch(() => ({}));
+  if (typeof file !== "string" || !PAGE_RE.test(file) || !["open", "done", "undone", "time"].includes(action)) {
     return NextResponse.json({ error: "file and action required" }, { status: 400 });
   }
 
@@ -51,7 +47,15 @@ export async function POST(req: NextRequest) {
   }
 
   const now = Date.now();
-  if (action === "done") await redis.hset(key, { [`d:${file}`]: now });
-  else await redis.pipeline().hincrby(key, `n:${file}`, 1).hset(key, { [`l:${file}`]: now }).exec();
+  const pipeline = redis.pipeline();
+  if (action === "done") pipeline.hset(key, { [`d:${file}`]: now });
+  if (action === "open") pipeline.hincrby(key, `n:${file}`, 1).hset(key, { [`l:${file}`]: now });
+  if (action === "time") {
+    const add = Math.min(MAX_SECONDS, Math.round(Number(seconds) || 0));
+    if (add <= 0) return NextResponse.json({ error: "seconds required" }, { status: 400 });
+    pipeline.hincrby(key, `t:${file}`, add);
+  }
+  pipeline.hset(KEYS.account(userId), { lastSeen: now });
+  await pipeline.exec();
   return NextResponse.json({ ok: true });
 }

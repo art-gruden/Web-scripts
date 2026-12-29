@@ -149,6 +149,11 @@ export default function Login() {
           <button type="submit" className={s.primary} disabled={busy}>
             {busy ? 'Зачекайте…' : register ? 'Створити акаунт' : 'Увійти'}
           </button>
+          {register && (
+            <p className={s.hint} style={{ margin: 0 }}>
+              Адміністратор сайту бачить ваше ім’я, пошту, відкриті сторінки та приблизний час занять.
+            </p>
+          )}
         </form>
 
         <p className={s.switch}>
